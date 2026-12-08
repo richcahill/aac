@@ -41,156 +41,175 @@ export default function Home() {
   return (
     <div
       data-theme="optics"
-      className="relative isolate mx-auto flex w-full max-w-page flex-col overflow-hidden"
+      className="relative isolate flex w-full flex-col overflow-hidden"
     >
       <Backdrop />
-      <SiteHeader />
+      <div className="mx-auto flex w-full max-w-page flex-col">
+        <SiteHeader />
 
-      <Hero />
+        <Hero />
 
-      <section className={`mt-11 ${inset} pr-gutter`}>
-        <p className="max-w-[67.4rem] type-intro text-ink">
-          We see changes coming. With ambitious innovators, we turn undefined
-          problems into tangible products and experiences that shape how people
-          work, live and play.
-          <br />
-          <br />
-          Bring us your engineering problem.
-        </p>
-        <Link
-          href="/contact"
-          aria-label="Bring us your engineering problem"
-          className="mt-4 inline-flex text-ink-strong hover:opacity-70"
-        >
-          <ArrowCircle />
-        </Link>
-      </section>
+        <section className={`mt-11 ${inset} pr-gutter`}>
+          <p className="max-w-[67.4rem] type-intro text-ink">
+            We see changes coming. With ambitious innovators, we turn undefined
+            problems into tangible products and experiences that shape how
+            people work, live and play.
+            <br />
+            <br />
+            Bring us your engineering problem.
+          </p>
+          <Link
+            href="/contact"
+            aria-label="Bring us your engineering problem"
+            className="mt-4 inline-flex text-ink-strong hover:opacity-70"
+          >
+            <ArrowCircle />
+          </Link>
+        </section>
 
-      <section className="mt-32">
-        <SectionIntro
-          number="1."
-          title="Start with what you're building."
-          className="pl-[12.75rem]"
-        >
-          Cars, glasses, phones, robots and the machines that run AI each have
-          their own limits of space, heat and sound. Find yours, and the
-          engineers who work on it.
-        </SectionIntro>
-        <div className="mt-12">
-          <Carousel label="solutions" inset={inset}>
-            {solutions.map((card) => (
-              <li key={card.title} className="snap-start">
-                <Link
-                  href={card.href}
-                  className={`group flex h-[55.875rem] w-[28rem] flex-col ${card.caption}`}
-                >
-                  <div className="relative h-[48.4375rem] overflow-hidden">
+        <section className="mt-32">
+          <SectionIntro
+            number="1."
+            title="Start with what you're building."
+            className="pl-[12.75rem]"
+          >
+            Cars, glasses, phones, robots and the machines that run AI each have
+            their own limits of space, heat and sound. Find yours, and the
+            engineers who work on it.
+          </SectionIntro>
+          <div className="mt-12">
+            <Carousel label="solutions" inset={inset}>
+              {solutions.map((card) => (
+                <li key={card.title} className="snap-start">
+                  <Link
+                    href={card.href}
+                    className={`group flex h-[55.875rem] w-[28rem] flex-col ${card.caption}`}
+                  >
+                    <div className="relative h-[48.4375rem] overflow-hidden">
+                      <Image
+                        src={card.image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 64rem) 32vw, 28rem"
+                        className="object-cover opacity-95"
+                        style={{ objectPosition: card.position }}
+                      />
+                    </div>
+                    <div className="flex flex-col items-start gap-2 px-[1.9rem] pt-[1.7rem] text-ink-strong">
+                      <span className="type-h3">{card.title}</span>
+                      <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </Carousel>
+          </div>
+        </section>
+
+        <section className="mt-[13.4rem]">
+          <SectionIntro
+            number="2."
+            title="Where disciplines meet."
+            className="pl-[12.35rem]"
+          >
+            The hardest problems in a product sit where sound, sight, touch and
+            heat compete for the same small space. We design across all of them.
+            <br />
+            Know what you need? Start with a technology.
+          </SectionIntro>
+          <div className="mt-[4.95rem]">
+            <Carousel label="technologies" inset={inset}>
+              <TechnologyCard
+                title="Acoustics"
+                href="/technologies/acoustics"
+                caption="bg-[#ede8da]"
+                description="Micro speakers, MEMS microphones and tuning, from a phone's earpiece to a 32-speaker car cabin."
+              >
+                <Layer
+                  src="/images/acoustics/background.png"
+                  className="-scale-x-100"
+                />
+                <Layer
+                  src="/images/acoustics/texture-overlay.png"
+                  className="-rotate-90 opacity-75 mix-blend-overlay"
+                />
+                <Product
+                  src="/images/home/acoustics-product.png"
+                  className="object-cover object-bottom opacity-90"
+                />
+              </TechnologyCard>
+              <TechnologyCard
+                title="Optics"
+                href="/technologies/optics"
+                caption="bg-[#d9e1e6]"
+                description="Glass, plastic and hybrid lenses, camera modules and waveguides, engineered from wafer to module."
+              >
+                <Layer
+                  src="/images/home/optics-background.png"
+                  className="rotate-180 object-bottom"
+                />
+                <Layer
+                  src="/images/home/optics-texture.png"
+                  className="-rotate-90 -scale-y-100 object-bottom opacity-50 mix-blend-color-burn"
+                />
+                <div className="absolute top-[6.7rem] left-[6.5rem] h-[14.75rem] w-[15.08rem] overflow-hidden mix-blend-luminosity">
+                  <div className="absolute top-[-76.37%] left-[-94.26%] h-[428.31%] w-[418.62%]">
                     <Image
-                      src={card.image}
+                      src="/images/optics/hardware.png"
                       alt=""
                       fill
-                      sizes="(min-width: 64rem) 32vw, 28rem"
-                      className="object-cover opacity-95"
-                      style={{ objectPosition: card.position }}
+                      sizes="(min-width: 64rem) 72vw, 64rem"
                     />
                   </div>
-                  <div className="flex flex-col items-start gap-2 px-[1.9rem] pt-[1.7rem] text-ink-strong">
-                    <span className="type-h3">{card.title}</span>
-                    <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+                </div>
+              </TechnologyCard>
+              <TechnologyCard
+                title="Thermal"
+                href="/technologies/thermal"
+                caption="bg-[#e4c7a4]"
+                description="Ultra-thin vapour chambers, micro fans, liquid cold plates and coolant distribution units, engineered from chip to rack."
+              >
+                <Layer
+                  src="/images/thermal/background.png"
+                  className="-scale-x-100"
+                />
+                <Layer
+                  src="/images/home/thermal-texture.png"
+                  className="opacity-60 mix-blend-color-burn"
+                />
+                <div className="absolute top-[6.825rem] left-[6.45rem] flex h-[14.8rem] w-[15.15rem] items-center justify-center">
+                  <div className="relative h-[15.15rem] w-[14.8rem] rotate-90">
+                    <Image
+                      src="/images/home/thermal-product.png"
+                      alt=""
+                      fill
+                      sizes="(min-width: 64rem) 18vw, 16rem"
+                      className="object-cover object-bottom"
+                    />
                   </div>
-                </Link>
-              </li>
-            ))}
-          </Carousel>
-        </div>
-      </section>
-
-      <section className="mt-[13.4rem]">
-        <SectionIntro
-          number="2."
-          title="Where disciplines meet."
-          className="pl-[12.35rem]"
-        >
-          The hardest problems in a product sit where sound, sight, touch and
-          heat compete for the same small space. We design across all of them.
-          <br />
-          Know what you need? Start with a technology.
-        </SectionIntro>
-        <div className="mt-[4.95rem]">
-          <Carousel label="technologies" inset={inset}>
-            <TechnologyCard
-              title="Acoustics"
-              href="/technologies/acoustics"
-              caption="bg-[#ede8da]"
-              description="Micro speakers, MEMS microphones and tuning, from a phone's earpiece to a 32-speaker car cabin."
-            >
-              <Layer src="/images/acoustics/background.png" className="-scale-x-100" />
-              <Layer
-                src="/images/acoustics/texture-overlay.png"
-                className="-rotate-90 opacity-75 mix-blend-overlay"
-              />
-              <Product
-                src="/images/home/acoustics-product.png"
-                className="object-cover object-bottom opacity-90"
-              />
-            </TechnologyCard>
-            <TechnologyCard
-              title="Optics"
-              href="/technologies/optics"
-              caption="bg-[#d9e1e6]"
-              description="Glass, plastic and hybrid lenses, camera modules and waveguides, engineered from wafer to module."
-            >
-              <Layer
-                src="/images/home/optics-background.png"
-                className="rotate-180 object-bottom"
-              />
-              <Layer
-                src="/images/home/optics-texture.png"
-                className="-rotate-90 -scale-y-100 object-bottom opacity-50 mix-blend-color-burn"
-              />
-              <div className="absolute top-[6.7rem] left-[6.5rem] h-[14.75rem] w-[15.08rem] overflow-hidden mix-blend-luminosity">
-                <div className="absolute top-[-76.37%] left-[-94.26%] h-[428.31%] w-[418.62%]">
-                  <Image src="/images/optics/hardware.png" alt="" fill sizes="(min-width: 64rem) 72vw, 64rem" />
                 </div>
-              </div>
-            </TechnologyCard>
-            <TechnologyCard
-              title="Thermal"
-              href="/technologies/thermal"
-              caption="bg-[#e4c7a4]"
-              description="Ultra-thin vapour chambers, micro fans, liquid cold plates and coolant distribution units, engineered from chip to rack."
-            >
-              <Layer src="/images/thermal/background.png" className="-scale-x-100" />
-              <Layer
-                src="/images/home/thermal-texture.png"
-                className="opacity-60 mix-blend-color-burn"
-              />
-              <div className="absolute top-[6.825rem] left-[6.45rem] flex h-[14.8rem] w-[15.15rem] items-center justify-center">
-                <div className="relative h-[15.15rem] w-[14.8rem] rotate-90">
-                  <Image
-                    src="/images/home/thermal-product.png"
-                    alt=""
-                    fill
-                    sizes="(min-width: 64rem) 18vw, 16rem"
-                    className="object-cover object-bottom"
-                  />
-                </div>
-              </div>
-            </TechnologyCard>
-          </Carousel>
-        </div>
-      </section>
+              </TechnologyCard>
+            </Carousel>
+          </div>
+        </section>
 
-      <section className="mt-[9.5rem] mb-40 pl-[57.625rem]">
-        <ClosingCta problem="engineering" />
-      </section>
+        <section className="mt-[9.5rem] mb-40 pl-[57.625rem]">
+          <ClosingCta problem="engineering" />
+        </section>
+      </div>
 
       <SiteFooter theme="optics" />
     </div>
   );
 }
 
-/** Full-page texture layers behind everything. */
+/*
+ * Full-page texture layers behind everything. The layer sits outside the
+ * 1440 frame and spans the viewport; each band is placed as a share of the
+ * page height (the Figma offsets over its 3968px frame), covers its box and
+ * fades out at its ends, so the textures hold at any width and page length
+ * without a visible seam where a crop cuts through them.
+ */
 function Backdrop() {
   return (
     <div aria-hidden className="absolute inset-0 -z-10">
@@ -201,28 +220,27 @@ function Backdrop() {
         sizes="100vw"
         className="object-cover"
       />
-      <div className="absolute inset-x-0 top-0 h-[100.9rem] rotate-180 overflow-hidden mix-blend-lighten">
-        <div className="absolute top-[-2.41%] left-0 h-[115.82%] w-full">
-          <Image
-            src="/images/optics/footer-texture.png"
-            alt=""
-            fill
-            sizes="100vw"
-          />
-        </div>
+      <div className="absolute inset-x-0 top-0 h-[40.68%] rotate-180 [mask-image:linear-gradient(to_bottom,transparent,black_12%)] mix-blend-lighten">
+        <Image
+          src="/images/optics/footer-texture.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
       </div>
-      <div className="absolute top-[87.7rem] left-[-0.2rem] flex h-[93.6rem] w-[90.2rem] items-center justify-center mix-blend-overlay">
-        <div className="relative h-[90.2rem] w-[93.6rem] flex-none rotate-90 -scale-y-100">
+      <div className="absolute inset-x-0 top-[35.35%] h-[37.73%] [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)] mix-blend-overlay [container-type:size]">
+        <div className="absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 rotate-90 -scale-y-100">
           <Image
             src="/images/home/texture-cards.png"
             alt=""
             fill
-            sizes="100vw"
+            sizes="100vh"
             className="object-cover"
           />
         </div>
       </div>
-      <div className="absolute top-[199.5rem] left-[-0.85rem] h-[48.6rem] w-[91.1rem] mix-blend-lighten">
+      <div className="absolute inset-x-0 top-[80.42%] bottom-0 [mask-image:linear-gradient(to_bottom,transparent,black_12%)] mix-blend-lighten">
         <Image
           src="/images/acoustics/texture-overlay.png"
           alt=""
@@ -307,7 +325,10 @@ function TechnologyCard({
 }) {
   return (
     <li className="snap-start">
-      <Link href={href} className={`group flex w-[28.05rem] flex-col ${caption}`}>
+      <Link
+        href={href}
+        className={`group flex w-[28.05rem] flex-col ${caption}`}
+      >
         <div className="relative isolate h-[28.2rem] overflow-hidden">
           {children}
         </div>
@@ -340,7 +361,13 @@ function Layer({ src, className }: { src: string; className: string }) {
 function Product({ src, className }: { src: string; className: string }) {
   return (
     <div className="absolute top-[6.7rem] left-[6.45rem] h-[14.75rem] w-[15.15rem]">
-      <Image src={src} alt="" fill sizes="(min-width: 64rem) 18vw, 16rem" className={className} />
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="(min-width: 64rem) 18vw, 16rem"
+        className={className}
+      />
     </div>
   );
 }

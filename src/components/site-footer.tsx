@@ -20,7 +20,7 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
   return (
     <footer
       data-theme={theme}
-      className="relative isolate flex h-footer items-center justify-between overflow-hidden bg-footer px-gutter text-footer-ink"
+      className="relative isolate h-footer overflow-hidden bg-footer text-footer-ink"
     >
       <div aria-hidden className="absolute inset-0 [container-type:size]">
         <div
@@ -39,12 +39,14 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
           />
         </div>
       </div>
-      <Logo className="relative w-[10.25rem]" />
-      <p className="relative flex flex-col font-mono text-[1.125rem] leading-[1.08] tracking-[0.05em]">
-        <span>sensing</span>
-        <span className="pl-[2.5em]">what’s</span>
-        <span className="pl-[5em]">next</span>
-      </p>
+      <div className="relative mx-auto flex h-full w-full max-w-page items-center justify-between px-gutter">
+        <Logo className="w-[10.25rem]" />
+        <p className="flex flex-col font-mono text-[1.125rem] leading-[1.08] tracking-[0.05em]">
+          <span>sensing</span>
+          <span className="pl-[2.5em]">what’s</span>
+          <span className="pl-[5em]">next</span>
+        </p>
+      </div>
     </footer>
   );
 }
