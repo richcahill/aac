@@ -1,24 +1,141 @@
 /*
- * Design tokens: the single source of truth for the design system.
+ * Design tokens, from the AAC Figma board (Technology and Spec pages).
  *
- * Everything declared in this @theme block becomes a Tailwind utility
- * (--color-accent -> bg-accent / text-accent / border-accent, and so on)
- * and is listed automatically on the /design-system page. `static` makes
- * Tailwind emit every token as a CSS variable, used by a class or not.
+ * The board is drawn at 2x a 1440px layout, so every size here is the
+ * Figma value halved (Figma "Mono/H1 80" -> 40px). Letter spacing in Figma
+ * is a percentage (3 -> 0.03em).
  *
- * PLACEHOLDER VALUES. None of these come from the Figma file yet; they are
- * neutral stand-ins so the pipeline works end to end. Replace them (and add
- * the type scale, spacing, radii, shadows) with the real values from Figma.
+ * Every token becomes a Tailwind utility (--color-ink -> text-ink,
+ * --spacing-gutter -> px-gutter, --text-h1 -> text-h1) and is listed on the
+ * /design-system page. `static` emits every token as a CSS variable.
  */
 @theme static {
-  /* Colour */
-  --color-background: #ffffff;
-  --color-foreground: #111111;
-  --color-muted: #6b6b6b;
-  --color-border: #e5e5e5;
-  --color-accent: #111111;
+  /* Ink: text, icons and rules. Fixed across every technology theme. */
+  --color-ink: #13205e;
+  --color-ink-strong: #011051;
+  --color-paper: #dcdcdc;
 
-  /* Typography: system stacks until the brand typefaces are known. */
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typefaces: loaded with next/font in src/app/layout.tsx. */
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  /* Type scale. Prefer the type-* styles below, which add family and weight. */
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: 0.03em;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: 0.03em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.08;
+  --text-h3--letter-spacing: 0.03em;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.03em;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.3;
+  --text-button: 1rem;
+  --text-button--line-height: 1.2;
+  --text-button--letter-spacing: 0.01em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.3;
+  --text-small--letter-spacing: 0.01em;
+
+  /* Layout. Measured from the 1440px frames. */
+  --spacing-gutter: 2.25rem; /* header and footer side inset */
+  --spacing-inset: 5rem; /* hero and content side inset */
+  --spacing-bar: 4.625rem; /* tile caption bar height */
+  --spacing-arrow: 1.75rem; /* circled arrow diameter */
+  --spacing-footer: 7.5rem; /* footer band height */
+  --container-page: 90rem;
+}
+
+/*
+ * Theme-dependent colours. Each technology sets its own values in
+ * src/styles/themes.css; these utilities follow the nearest data-theme.
+ */
+@theme inline {
+  --color-surface: var(--theme-surface);
+  --color-accent: var(--theme-accent);
+  --color-tile: var(--theme-tile);
+  --color-tile-1: var(--theme-tile-1);
+  --color-tile-2: var(--theme-tile-2);
+  --color-tile-3: var(--theme-tile-3);
+  --color-tile-4: var(--theme-tile-4);
+  --color-on-tile-1: var(--theme-on-tile-1);
+  --color-footer: var(--theme-footer);
+  --color-footer-ink: var(--theme-footer-ink);
+}
+
+/* Type styles: one class per Figma text style. */
+@utility type-h1 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--text-h1--letter-spacing);
+}
+
+@utility type-h2 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+}
+
+@utility type-h3 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--text-h3--letter-spacing);
+}
+
+@utility type-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+@utility type-body-strong {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  letter-spacing: 0.01em;
+}
+
+@utility type-button {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  letter-spacing: var(--text-button--letter-spacing);
+}
+
+@utility type-small {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  letter-spacing: var(--text-small--letter-spacing);
+}
+
+@utility type-small-strong {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-small);
+  line-height: var(--text-small--line-height);
+  letter-spacing: var(--text-small--letter-spacing);
 }

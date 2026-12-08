@@ -1,11 +1,31 @@
 import type { Metadata } from "next";
-import { readTokens, type Token } from "@/lib/tokens";
+import { Accordion, AccordionItem } from "@/components/accordion";
+import { ArrowLink } from "@/components/arrow";
+import { ClosingCta } from "@/components/closing-cta";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { TextLink } from "@/components/text-link";
+import { Tile } from "@/components/tile";
+import {
+  readThemes,
+  readTokens,
+  readTypeStyles,
+  type Token,
+} from "@/lib/tokens";
 
 export const metadata: Metadata = {
-  title: "Design system · AAC",
+  title: "Design system · AAC Technologies",
 };
 
-/** Token namespaces, in display order, with how each one is previewed. */
+/** Closing-block wording per technology, as written on the Figma board. */
+const problems: Record<string, string> = {
+  acoustics: "sound",
+  optics: "optics",
+  haptics: "haptic",
+  thermal: "thermal",
+};
+
+/** Token groups, in display order. Previews use the token's own value. */
 const groups: {
   prefix: string;
   title: string;
@@ -14,19 +34,14 @@ const groups: {
   {
     prefix: "--color-",
     title: "Colour",
-    preview: (token) => (
-      <div
-        className="h-16 w-full rounded border border-border"
-        style={{ backgroundColor: `var(${token.name})` }}
-      />
-    ),
+    preview: (token) => <Swatch value={token.value} />,
   },
   {
     prefix: "--font-",
     title: "Typefaces",
     preview: (token) => (
-      <p className="text-3xl" style={{ fontFamily: `var(${token.name})` }}>
-        The quick brown fox jumps over the lazy dog
+      <p className="text-3xl" style={{ fontFamily: token.value }}>
+        Sound, at every scale.
       </p>
     ),
   },
@@ -34,8 +49,8 @@ const groups: {
     prefix: "--text-",
     title: "Type scale",
     preview: (token) => (
-      <p className="truncate" style={{ fontSize: `var(${token.name})` }}>
-        The quick brown fox
+      <p className="truncate" style={{ fontSize: token.value }}>
+        Aa
       </p>
     ),
   },
@@ -43,88 +58,195 @@ const groups: {
     prefix: "--spacing-",
     title: "Spacing",
     preview: (token) => (
-      <div
-        className="h-4 bg-foreground"
-        style={{ width: `var(${token.name})` }}
-      />
-    ),
-  },
-  {
-    prefix: "--radius-",
-    title: "Radii",
-    preview: (token) => (
-      <div
-        className="size-16 border border-foreground"
-        style={{ borderRadius: `var(${token.name})` }}
-      />
-    ),
-  },
-  {
-    prefix: "--shadow-",
-    title: "Shadows",
-    preview: (token) => (
-      <div
-        className="size-16 bg-background"
-        style={{ boxShadow: `var(${token.name})` }}
-      />
+      <div className="h-4 bg-ink" style={{ width: token.value }} />
     ),
   },
 ];
 
 export default function DesignSystemPage() {
-  const tokens = readTokens();
-  // Sub-properties such as --text-lg--line-height belong to their parent token.
-  const primary = tokens.filter((token) => !token.name.slice(2).includes("--"));
-  const grouped = groups
-    .map((group) => ({
-      ...group,
-      tokens: primary.filter((token) => token.name.startsWith(group.prefix)),
-    }))
-    .filter((group) => group.tokens.length > 0);
-  const ungrouped = primary.filter(
-    (token) => !groups.some((group) => token.name.startsWith(group.prefix)),
+  // Sub-properties such as --text-h1--line-height belong to their parent token.
+  const tokens = readTokens().filter(
+    (token) => !token.name.slice(2).includes("--"),
   );
+  const typeStyles = readTypeStyles();
+  const themes = readThemes();
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-6 py-16">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-4xl font-medium">Design system</h1>
-        <p className="text-muted">
-          Generated from <code className="font-mono">src/styles/tokens.css</code>.
-        </p>
-      </header>
+    <main className="flex flex-col">
+      <div className="mx-auto flex w-full max-w-page flex-col gap-20 px-inset py-16">
+        <header className="flex flex-col gap-3">
+          <p className="type-label">AAC Technologies</p>
+          <h1 className="type-h1">Design system</h1>
+          <p className="max-w-[48ch] type-body">
+            Read from <code className="font-mono">src/styles/tokens.css</code>{" "}
+            and <code className="font-mono">src/styles/themes.css</code>. Sizes
+            are the Figma values halved: the board is drawn at 2× a 1440px
+            layout.
+          </p>
+        </header>
 
-      {grouped.map((group) => (
-        <section key={group.prefix} className="flex flex-col gap-6">
-          <h2 className="border-b border-border pb-2 text-xl font-medium">
-            {group.title}
-          </h2>
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-6">
-            {group.tokens.map((token) => (
-              <li key={token.name} className="flex flex-col gap-2">
-                {group.preview(token)}
-                <TokenLabel token={token} />
+        {groups.map((group) => {
+          const members = tokens.filter((t) => t.name.startsWith(group.prefix));
+          if (members.length === 0) return null;
+          return (
+            <Section key={group.prefix} title={group.title}>
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(12rem,1fr))] gap-6">
+                {members.map((token) => (
+                  <li key={token.name} className="flex flex-col gap-2">
+                    {group.preview(token)}
+                    <TokenLabel token={token} />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          );
+        })}
+
+        <Section title="Type styles">
+          <ul className="flex flex-col gap-8">
+            {typeStyles.map((type) => (
+              <li
+                key={type.name}
+                className="grid grid-cols-[12rem_1fr] items-baseline gap-6"
+              >
+                <code className="font-mono text-xs">{type.name}</code>
+                <p style={type.style}>Bring us your sound problem.</p>
               </li>
             ))}
           </ul>
-        </section>
-      ))}
+        </Section>
 
-      {ungrouped.length > 0 && (
-        <section className="flex flex-col gap-6">
-          <h2 className="border-b border-border pb-2 text-xl font-medium">
-            Other
-          </h2>
-          <ul className="flex flex-col gap-2">
-            {ungrouped.map((token) => (
-              <li key={token.name}>
-                <TokenLabel token={token} />
-              </li>
+        <Section title="Themes">
+          <p className="max-w-[56ch] type-body">
+            Each technology sets its palette on a{" "}
+            <code className="font-mono">data-theme</code> wrapper. Surface,
+            accent, tile and footer utilities follow it.
+          </p>
+          <div className="grid grid-cols-2 gap-6">
+            {themes.map((theme) => (
+              <div
+                key={theme.name}
+                data-theme={theme.name}
+                className="flex flex-col gap-6 bg-surface p-6"
+              >
+                <p className="type-label">{theme.name}</p>
+                <ul className="grid grid-cols-5 gap-2">
+                  {theme.tokens.map((token) => (
+                    <li key={token.name} title={`${token.name}: ${token.value}`}>
+                      <Swatch value={token.value} small />
+                      <p className="mt-1 truncate font-mono text-[0.625rem]">
+                        {token.name.replace("--theme-", "")}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <div className="grid grid-cols-2">
+                  <Tile href="#" title="Hardware" tone={1} className="h-56" />
+                  <Tile href="#" title="Systems" tone={2} className="h-56" />
+                </div>
+                <ClosingCta problem={problems[theme.name] ?? theme.name} href="#" />
+              </div>
             ))}
-          </ul>
-        </section>
-      )}
+          </div>
+        </Section>
+
+        <Section title="Components">
+          <Specimen name="SiteHeader">
+            <SiteHeader />
+          </Specimen>
+
+          <Specimen name="Hero intro: type-h1, type-body, ArrowLink">
+            <div className="flex max-w-[34rem] flex-col gap-5 p-inset">
+              <h1 className="type-h1">
+                AAC Acoustics.
+                <br />
+                Sound, at every scale.
+              </h1>
+              <p className="type-body">
+                Micro speakers, coaxial speakers, MEMS microphones and tuning
+                algorithms, engineered from component to system to help phones,
+                earphones and cars hear and be heard.
+              </p>
+              <p className="type-body">Bring us your sound problem.</p>
+              <ArrowLink href="#" label="Start a conversation" />
+            </div>
+          </Specimen>
+
+          <Specimen name="Spec feature: type-label, type-h1, list, TextLink">
+            <div className="flex max-w-[34rem] flex-col gap-4 p-inset">
+              <p className="type-label">Feature</p>
+              <h2 className="type-h1">Master-Level SLS</h2>
+              <p className="type-body">
+                The flagship of our Super Linear Speaker platform. Built for
+                flagship phones, foldables and AR/VR.
+              </p>
+              <ul className="list-disc pl-6 type-body">
+                <li>Xmax 0.65mm</li>
+                <li>Tmax 110°C · 50% smaller</li>
+              </ul>
+              <TextLink href="#">Enquire</TextLink>
+            </div>
+          </Specimen>
+
+          <Specimen name="Accordion">
+            <Accordion>
+              <AccordionItem title="Micro speakers" defaultOpen>
+                <p className="type-body">Expanded content.</p>
+              </AccordionItem>
+              <AccordionItem title="Coaxial speakers">
+                <p className="type-body">Expanded content.</p>
+              </AccordionItem>
+              <AccordionItem title="Microphones and voice pickup">
+                <p className="type-body">Expanded content.</p>
+              </AccordionItem>
+            </Accordion>
+          </Specimen>
+
+          <Specimen name="SiteFooter">
+            <SiteFooter />
+          </Specimen>
+        </Section>
+      </div>
     </main>
+  );
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-8">
+      <h2 className="border-b border-ink/30 pb-3 type-h2">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Specimen({
+  name,
+  children,
+}: {
+  name: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <figure className="flex flex-col gap-2">
+      <figcaption className="font-mono text-xs">{name}</figcaption>
+      <div className="bg-surface">{children}</div>
+    </figure>
+  );
+}
+
+function Swatch({ value, small = false }: { value: string; small?: boolean }) {
+  return (
+    <div
+      className={`${small ? "h-8" : "h-16"} w-full border border-ink/15`}
+      style={{ backgroundColor: value }}
+    />
   );
 }
 
@@ -132,7 +254,7 @@ function TokenLabel({ token }: { token: Token }) {
   return (
     <div className="font-mono text-xs">
       <div>{token.name}</div>
-      <div className="text-muted">{token.value}</div>
+      <div className="opacity-60">{token.value}</div>
     </div>
   );
 }

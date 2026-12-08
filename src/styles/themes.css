@@ -1,0 +1,59 @@
+/*
+ * Technology themes. Wrap a page or section in data-theme="..." and the
+ * surface, accent, tile, footer colours switch to that technology.
+ * Acoustics is also the default.
+ *
+ * Tiles are the caption bars on landing-page tiles, numbered in page order.
+ */
+:root,
+[data-theme="acoustics"] {
+  --theme-surface: #ddd6c4;
+  --theme-accent: #ae8025;
+  --theme-tile: #ddd6c4;
+  --theme-tile-1: #e5e3db; /* Hardware */
+  --theme-tile-2: #ddd6c4; /* Systems */
+  --theme-tile-3: #c3ad81; /* Software & Tuning */
+  --theme-tile-4: #a5987e; /* Brand Services */
+  --theme-on-tile-1: #011051;
+  --theme-footer: #b9ae98;
+  --theme-footer-ink: #d9ddc3;
+}
+
+[data-theme="optics"] {
+  --theme-surface: #d5d5d9;
+  --theme-accent: #284cea;
+  --theme-tile: #a5b5ce;
+  --theme-tile-1: #bfc9d2; /* Hardware */
+  --theme-tile-2: #a7bfd4; /* Systems */
+  --theme-tile-3: #8eacc5; /* Design & Integration */
+  --theme-tile-4: #8eacc5;
+  --theme-on-tile-1: #011051;
+  --theme-footer: #004c72;
+  --theme-footer-ink: #c2c7d3;
+}
+
+[data-theme="haptics"] {
+  --theme-surface: #bfbfb4;
+  --theme-accent: #ae8025;
+  --theme-tile: #aeac97;
+  --theme-tile-1: #e5e3db; /* Hardware */
+  --theme-tile-2: #c9c9c7; /* Systems */
+  --theme-tile-3: #aaada8; /* Software */
+  --theme-tile-4: #b4b6b9; /* Services */
+  --theme-on-tile-1: #011051;
+  --theme-footer: #b9ae98;
+  --theme-footer-ink: #d9ddc3;
+}
+
+[data-theme="thermal"] {
+  --theme-surface: #e5b986;
+  --theme-accent: #ac3f08;
+  --theme-tile: #e6c9a9;
+  --theme-tile-1: #923a0d; /* Hardware */
+  --theme-tile-2: #d2a270; /* Systems */
+  --theme-tile-3: #d2a270;
+  --theme-tile-4: #d2a270;
+  --theme-on-tile-1: #ffffff;
+  --theme-footer: #b9ae98;
+  --theme-footer-ink: #d9ddc3;
+}

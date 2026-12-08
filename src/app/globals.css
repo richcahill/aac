@@ -1,10 +1,13 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/themes.css";
 
 @layer base {
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    /* Figma sets DM Sans at optical size 14 throughout. */
+    font-variation-settings: "opsz" 14;
   }
 }
