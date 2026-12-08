@@ -4,13 +4,16 @@ import { TextLink } from "./text-link";
 export function ClosingCta({
   problem,
   href = "/contact",
+  gap = "1.5rem",
 }: {
   /** The word before "problem", e.g. "sound". */
   problem: string;
   href?: string;
+  /** Space between the heading and the link. */
+  gap?: string;
 }) {
   return (
-    <div className="flex flex-col items-start gap-6">
+    <div className="flex flex-col items-start" style={{ gap }}>
       <h2 className="type-h2 text-ink">
         Bring us your
         <br />

@@ -137,7 +137,10 @@ export default function DesignSystemPage() {
                 <p className="type-label">{theme.name}</p>
                 <ul className="grid grid-cols-5 gap-2">
                   {theme.tokens.map((token) => (
-                    <li key={token.name} title={`${token.name}: ${token.value}`}>
+                    <li
+                      key={token.name}
+                      title={`${token.name}: ${token.value}`}
+                    >
                       <Swatch value={token.value} small />
                       <p className="mt-1 truncate font-mono text-[0.625rem]">
                         {token.name.replace("--theme-", "")}
@@ -149,7 +152,10 @@ export default function DesignSystemPage() {
                   <Tile href="#" title="Hardware" tone={1} className="h-56" />
                   <Tile href="#" title="Systems" tone={2} className="h-56" />
                 </div>
-                <ClosingCta problem={problems[theme.name] ?? theme.name} href="#" />
+                <ClosingCta
+                  problem={problems[theme.name] ?? theme.name}
+                  href="#"
+                />
               </div>
             ))}
           </div>
@@ -223,9 +229,10 @@ export default function DesignSystemPage() {
 
         <Section title="Imagery">
           <p className="max-w-[56ch] type-body">
-            Exported from Figma into <code className="font-mono">public/images</code>.
-            Several layers are flipped, rotated or blended in the design; those
-            are applied in each page, not baked into the files.
+            Exported from Figma into{" "}
+            <code className="font-mono">public/images</code>. Several layers are
+            flipped, rotated or blended in the design; those are applied in each
+            page, not baked into the files.
           </p>
           {images.map((group) => (
             <div key={group.folder} className="flex flex-col gap-3">

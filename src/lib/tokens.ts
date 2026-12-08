@@ -6,10 +6,10 @@ export type TypeStyle = { name: string; style: Record<string, string> };
 export type Theme = { name: string; tokens: Token[] };
 
 function read(file: string) {
-  return readFileSync(path.join(process.cwd(), "src/styles", file), "utf8").replace(
-    /\/\*[\s\S]*?\*\//g,
-    "",
-  );
+  return readFileSync(
+    path.join(process.cwd(), "src/styles", file),
+    "utf8",
+  ).replace(/\/\*[\s\S]*?\*\//g, "");
 }
 
 function declarations(block: string): Token[] {
@@ -40,24 +40,26 @@ export function readTokens(): Token[] {
 
 /** The type-* utilities declared in tokens.css, as inline style objects. */
 export function readTypeStyles(): TypeStyle[] {
-  return blocks(read("tokens.css"), /@utility\s+(type-[\w-]+)\s*\{([^}]*)\}/g).map(
-    (block) => ({
-      name: block.head,
-      style: Object.fromEntries(
-        declarations(block.body).map((d) => [
-          d.name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()),
-          d.value,
-        ]),
-      ),
-    }),
-  );
+  return blocks(
+    read("tokens.css"),
+    /@utility\s+(type-[\w-]+)\s*\{([^}]*)\}/g,
+  ).map((block) => ({
+    name: block.head,
+    style: Object.fromEntries(
+      declarations(block.body).map((d) => [
+        d.name.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase()),
+        d.value,
+      ]),
+    ),
+  }));
 }
 
 /** Each [data-theme="…"] block of themes.css. */
 export function readThemes(): Theme[] {
-  return blocks(read("themes.css"), /\[data-theme="([\w-]+)"\]\s*\{([^}]*)\}/g).map(
-    (block) => ({ name: block.head, tokens: declarations(block.body) }),
-  );
+  return blocks(
+    read("themes.css"),
+    /\[data-theme="([\w-]+)"\]\s*\{([^}]*)\}/g,
+  ).map((block) => ({ name: block.head, tokens: declarations(block.body) }));
 }
 
 /** Every image under public/images, grouped by folder. */

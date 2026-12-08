@@ -29,7 +29,7 @@
   --theme-tile-3: #8eacc5; /* Design & Integration */
   --theme-tile-4: #8eacc5;
   --theme-on-tile-1: #011051;
-  --theme-footer: #113e58; /* Figma #004c72 layers; tuned to match its render */
+  --theme-footer: #365b74; /* Figma: #004c72 multiplied twice at 50% over the page; the texture then burns it darker */
   --theme-footer-ink: #c2c7d3;
   --theme-footer-height: 6.5625rem;
 }

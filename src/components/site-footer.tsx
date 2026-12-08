@@ -3,49 +3,99 @@ import type { ThemeName } from "@/lib/themes";
 import { Logo } from "./logo";
 
 /**
- * Footer textures from Figma, multiplied over the theme's footer colour.
- * The shared streak texture is turned 90° in the design and softened to
- * match its colour-burn render there.
+ * Footer variants from Figma.
+ *
+ * Optics (and the homepage) lays its texture over the footer colour with
+ * Figma's "linear burn", and sets a smaller logo inset and tagline. The
+ * other themes turn the shared streak texture 90° and multiply it,
+ * softened to match its colour-burn render in the design.
  */
-const textures: Record<ThemeName, { src: string; rotate: boolean }> = {
-  acoustics: { src: "/images/shared/footer-texture.png", rotate: true },
-  optics: { src: "/images/optics/footer-texture.png", rotate: false },
-  haptics: { src: "/images/shared/footer-texture.png", rotate: true },
-  thermal: { src: "/images/shared/footer-texture.png", rotate: true },
+const variants: Record<
+  ThemeName,
+  { src: string; blend: "linear-burn" | "multiply-rotated"; compact: boolean }
+> = {
+  acoustics: {
+    src: "/images/shared/footer-texture.png",
+    blend: "multiply-rotated",
+    compact: false,
+  },
+  optics: {
+    src: "/images/optics/footer-texture.png",
+    blend: "linear-burn",
+    compact: true,
+  },
+  haptics: {
+    src: "/images/shared/footer-texture.png",
+    blend: "multiply-rotated",
+    compact: false,
+  },
+  thermal: {
+    src: "/images/shared/footer-texture.png",
+    blend: "multiply-rotated",
+    compact: false,
+  },
 };
 
 /** Footer band: logo on the left, staggered "sensing what's next" on the right. */
 export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
-  const texture = textures[theme];
+  const { src, blend, compact } = variants[theme];
   return (
     <footer
       data-theme={theme}
       className="relative isolate h-footer overflow-hidden bg-footer text-footer-ink"
     >
-      <div aria-hidden className="absolute inset-0 [container-type:size]">
-        <div
-          className={`absolute mix-blend-multiply ${
-            texture.rotate
-              ? "top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 -rotate-90 opacity-60"
-              : "inset-0"
-          }`}
-        >
+      {blend === "linear-burn" ? (
+        /*
+         * CSS has no linear burn (base + texture - 1). Inverting both
+         * layers, adding them with plus-lighter and inverting the result
+         * gives the same sum.
+         */
+        <div aria-hidden className="absolute inset-0 invert">
+          <div className="absolute inset-0 bg-footer invert" />
           <Image
-            src={texture.src}
+            src={src}
             alt=""
             fill
             sizes="100vw"
-            className="object-cover"
+            className="object-cover mix-blend-plus-lighter invert"
           />
         </div>
-      </div>
-      <div className="relative mx-auto flex h-full w-full max-w-page items-center justify-between px-gutter">
-        <Logo className="w-[10.25rem]" />
-        <p className="flex flex-col font-mono text-[1.125rem] leading-[1.08] tracking-[0.05em]">
-          <span>sensing</span>
-          <span className="pl-[2.5em]">what’s</span>
-          <span className="pl-[5em]">next</span>
-        </p>
+      ) : (
+        <div aria-hidden className="absolute inset-0 [container-type:size]">
+          <div className="absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 -rotate-90 opacity-60 mix-blend-multiply">
+            <Image
+              src={src}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      )}
+      <div
+        className={`relative mx-auto flex h-full w-full max-w-page justify-between ${
+          compact ? "px-[1.975rem]" : "items-center px-gutter"
+        }`}
+      >
+        <Logo
+          className={
+            compact ? "mt-[1.83rem] w-[10.302rem] self-start" : "w-[10.25rem]"
+          }
+        />
+        {compact ? (
+          <p className="mt-[1.49rem] flex flex-col self-start font-mono text-[0.908rem] leading-[1.08] tracking-[0.05em]">
+            <span>sensing</span>
+            <span className="mt-[0.364rem] pl-[3.699rem]">what’s</span>
+            <span className="mt-[0.132rem] pl-[6.819rem]">next</span>
+          </p>
+        ) : (
+          <p className="flex flex-col font-mono text-[1.125rem] leading-[1.08] tracking-[0.05em]">
+            <span>sensing</span>
+            <span className="pl-[2.5em]">what’s</span>
+            <span className="pl-[5em]">next</span>
+          </p>
+        )}
       </div>
     </footer>
   );

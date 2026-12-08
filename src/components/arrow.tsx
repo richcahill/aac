@@ -1,14 +1,21 @@
 import Link from "next/link";
 
-/** The circled arrow used on hero intros and tile caption bars. */
+/**
+ * The circled arrow used on hero intros and card captions. Drawn as an SVG
+ * so the ring and arrow keep their Figma stroke weights at any size.
+ */
 export function ArrowCircle({ className = "" }: { className?: string }) {
   return (
-    <span
+    <svg
       aria-hidden
-      className={`inline-flex size-arrow shrink-0 items-center justify-center rounded-full border-[1.3px] border-current text-[1.125rem] leading-none ${className}`}
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      className={`size-arrow shrink-0 ${className}`}
     >
-      →
-    </span>
+      <circle cx="14" cy="14" r="13.36" strokeWidth="1.28" />
+      <path d="M7.5 14h12.2M13.9 8.3l5.8 5.7-5.8 5.7" strokeWidth="1.8" />
+    </svg>
   );
 }
 

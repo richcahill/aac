@@ -17,7 +17,9 @@ export function AccordionItem({
     <details open={defaultOpen} className="group border-b border-rule">
       <summary className="flex h-[4.5rem] cursor-pointer list-none items-center gap-6 px-gutter text-ink-strong [&::-webkit-details-marker]:hidden">
         {icon && (
-          <span className="flex size-8 items-center justify-center">{icon}</span>
+          <span className="flex size-8 items-center justify-center">
+            {icon}
+          </span>
         )}
         <span className="flex-1 type-body-strong">{title}</span>
         <span
