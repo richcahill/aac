@@ -11,8 +11,10 @@ export function ClosingCta({
 }) {
   return (
     <div className="flex flex-col items-start gap-6">
-      <h2 className="max-w-[14ch] type-h2 text-ink">
-        Bring us your {problem} problem.
+      <h2 className="type-h2 text-ink">
+        Bring us your
+        <br />
+        {problem} problem.
       </h2>
       <TextLink href={href}>Start a conversation</TextLink>
     </div>

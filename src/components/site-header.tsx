@@ -12,12 +12,12 @@ export const primaryNav = [
 
 export function SiteHeader() {
   return (
-    <header className="flex items-center justify-between px-gutter py-6 text-ink-strong">
+    <header className="relative flex h-header items-center justify-between px-gutter text-ink-strong">
       <Link href="/" aria-label="AAC Technologies home">
         <Logo />
       </Link>
       <nav aria-label="Primary">
-        <ul className="flex gap-12 type-button">
+        <ul className="flex gap-[4.5rem] type-button">
           {primaryNav.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="hover:underline">

@@ -38,16 +38,19 @@
   --text-button: 1rem;
   --text-button--line-height: 1.2;
   --text-button--letter-spacing: 0.01em;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.08;
+  --text-lead--letter-spacing: 0.03em;
   --text-small: 0.875rem;
   --text-small--line-height: 1.3;
   --text-small--letter-spacing: 0.01em;
 
   /* Layout. Measured from the 1440px frames. */
-  --spacing-gutter: 2.25rem; /* header and footer side inset */
+  --spacing-gutter: 2.5rem; /* header and footer side inset */
+  --spacing-header: 8.875rem; /* header height */
   --spacing-inset: 5rem; /* hero and content side inset */
   --spacing-bar: 4.625rem; /* tile caption bar height */
   --spacing-arrow: 1.75rem; /* circled arrow diameter */
-  --spacing-footer: 7.5rem; /* footer band height */
   --container-page: 90rem;
 }
 
@@ -66,6 +69,7 @@
   --color-on-tile-1: var(--theme-on-tile-1);
   --color-footer: var(--theme-footer);
   --color-footer-ink: var(--theme-footer-ink);
+  --spacing-footer: var(--theme-footer-height);
 }
 
 /* Type styles: one class per Figma text style. */
@@ -100,6 +104,24 @@
   line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
+}
+
+/* Homepage intro paragraph. */
+@utility type-intro {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  letter-spacing: 0.04em;
+}
+
+/* Homepage section and card copy. */
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  letter-spacing: var(--text-lead--letter-spacing);
 }
 
 @utility type-body {
