@@ -1,0 +1,24 @@
+/*
+ * Design tokens: the single source of truth for the design system.
+ *
+ * Everything declared in this @theme block becomes a Tailwind utility
+ * (--color-accent -> bg-accent / text-accent / border-accent, and so on)
+ * and is listed automatically on the /design-system page. `static` makes
+ * Tailwind emit every token as a CSS variable, used by a class or not.
+ *
+ * PLACEHOLDER VALUES. None of these come from the Figma file yet; they are
+ * neutral stand-ins so the pipeline works end to end. Replace them (and add
+ * the type scale, spacing, radii, shadows) with the real values from Figma.
+ */
+@theme static {
+  /* Colour */
+  --color-background: #ffffff;
+  --color-foreground: #111111;
+  --color-muted: #6b6b6b;
+  --color-border: #e5e5e5;
+  --color-accent: #111111;
+
+  /* Typography: system stacks until the brand typefaces are known. */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
