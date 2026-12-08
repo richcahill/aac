@@ -89,7 +89,7 @@ export default function Home() {
                       src={card.image}
                       alt=""
                       fill
-                      sizes="28rem"
+                      sizes="(min-width: 64rem) 32vw, 28rem"
                       className="object-cover opacity-95"
                       style={{ objectPosition: card.position }}
                     />
@@ -150,7 +150,7 @@ export default function Home() {
               />
               <div className="absolute top-[6.7rem] left-[6.5rem] h-[14.75rem] w-[15.08rem] overflow-hidden mix-blend-luminosity">
                 <div className="absolute top-[-76.37%] left-[-94.26%] h-[428.31%] w-[418.62%]">
-                  <Image src="/images/optics/hardware.png" alt="" fill sizes="64rem" />
+                  <Image src="/images/optics/hardware.png" alt="" fill sizes="(min-width: 64rem) 72vw, 64rem" />
                 </div>
               </div>
             </TechnologyCard>
@@ -171,7 +171,7 @@ export default function Home() {
                     src="/images/home/thermal-product.png"
                     alt=""
                     fill
-                    sizes="16rem"
+                    sizes="(min-width: 64rem) 18vw, 16rem"
                     className="object-cover object-bottom"
                   />
                 </div>
@@ -330,7 +330,7 @@ function Layer({ src, className }: { src: string; className: string }) {
       src={src}
       alt=""
       fill
-      sizes="28rem"
+      sizes="(min-width: 64rem) 32vw, 28rem"
       className={`object-cover ${className}`}
     />
   );
@@ -340,7 +340,7 @@ function Layer({ src, className }: { src: string; className: string }) {
 function Product({ src, className }: { src: string; className: string }) {
   return (
     <div className="absolute top-[6.7rem] left-[6.45rem] h-[14.75rem] w-[15.15rem]">
-      <Image src={src} alt="" fill sizes="16rem" className={className} />
+      <Image src={src} alt="" fill sizes="(min-width: 64rem) 18vw, 16rem" className={className} />
     </div>
   );
 }

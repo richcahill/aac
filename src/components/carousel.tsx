@@ -22,9 +22,11 @@ export function Carousel({
   const scroll = (direction: 1 | -1) => {
     const el = row.current;
     if (!el) return;
-    const card = el.firstElementChild?.firstElementChild as HTMLElement | null;
+    const list = el.firstElementChild as HTMLElement | null;
+    const card = list?.firstElementChild as HTMLElement | null;
+    const gap = list ? parseFloat(getComputedStyle(list).columnGap) || 0 : 0;
     el.scrollBy({
-      left: direction * ((card?.offsetWidth ?? 400) + 9),
+      left: direction * ((card?.offsetWidth ?? 400) + gap),
       behavior: "smooth",
     });
   };

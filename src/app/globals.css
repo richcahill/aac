@@ -3,6 +3,19 @@
 @import "../styles/themes.css";
 
 @layer base {
+  /*
+   * The design is drawn on a 1440px frame and every size is in rem, so on
+   * desktop the root size tracks the viewport: 1rem = 1/90 of the width.
+   * The frame then scales as a whole from 1024px up to 1920px (where it
+   * stops growing) instead of clipping or floating in grey margins.
+   * Below 1024px the root stays at 16px; that range needs its own layout.
+   */
+  @media (min-width: 64rem) {
+    html {
+      font-size: min(100vw / 90, 1920px / 90);
+    }
+  }
+
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
