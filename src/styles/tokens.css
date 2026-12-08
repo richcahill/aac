@@ -55,6 +55,34 @@
 }
 
 /*
+ * Below the 1024px desktop frame the root size stays at 16px, so the type
+ * and the side insets step down here instead of scaling. Pages that
+ * override a token for one frame do it from the `lg` breakpoint up.
+ */
+@media (width < 64rem) {
+  :root {
+    --text-h1: 2rem;
+    --text-h2: 1.625rem;
+    --text-h3: 1.25rem;
+    --text-lead: 1.125rem;
+    --spacing-gutter: 2rem;
+    --spacing-header: 5rem;
+    --spacing-inset: 2rem;
+  }
+}
+
+@media (width < 40rem) {
+  :root {
+    --text-h1: 1.75rem;
+    --text-h2: 1.5rem;
+    --text-lead: 1.0625rem;
+    --spacing-gutter: 1.25rem;
+    --spacing-header: 4.5rem;
+    --spacing-inset: 1.25rem;
+  }
+}
+
+/*
  * Theme-dependent colours. Each technology sets its own values in
  * src/styles/themes.css; these utilities follow the nearest data-theme.
  */

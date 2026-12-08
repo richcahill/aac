@@ -6,6 +6,9 @@ import { useRef } from "react";
  * Horizontal card row with the boxed "<  >" controls from the homepage.
  * The row starts at the page inset and runs off the right edge; the
  * controls scroll it by one card.
+ *
+ * The lengths passed in are the desktop frame's and apply from 1024px up.
+ * Below that the row starts at the page inset and swipes.
  */
 export function Carousel({
   label,
@@ -41,18 +44,28 @@ export function Carousel({
   };
 
   return (
-    <div className="flex flex-col" style={{ gap }}>
-      <div style={{ paddingLeft: controlsInset }}>
+    <div
+      className="flex flex-col gap-5 lg:gap-(--gap)"
+      style={
+        {
+          "--inset": inset,
+          "--controls-inset": controlsInset,
+          "--gap": gap,
+          "--card-gap": cardGap,
+        } as React.CSSProperties
+      }
+    >
+      <div className="pl-inset lg:pl-(--controls-inset)">
         <div
           role="group"
           aria-label={`${label} controls`}
-          className="flex h-[2.0375rem] w-[5.4625rem] items-center justify-between px-[0.8rem] pt-[0.125rem] text-ink shadow-[inset_0_0_0_0.12rem_currentColor]"
+          className="flex h-10 w-[6.25rem] items-center justify-between px-4 text-ink shadow-[inset_0_0_0_0.12rem_currentColor] lg:h-[2.0375rem] lg:w-[5.4625rem] lg:px-[0.8rem] lg:pt-[0.125rem]"
         >
           <button
             type="button"
             aria-label={`Previous ${label}`}
             onClick={() => scroll(-1)}
-            className="cursor-pointer hover:opacity-60"
+            className="relative cursor-pointer after:absolute after:-inset-x-4 after:-inset-y-3.5 hover:opacity-60"
           >
             <Chevron className="-scale-x-100" />
           </button>
@@ -60,7 +73,7 @@ export function Carousel({
             type="button"
             aria-label={`Next ${label}`}
             onClick={() => scroll(1)}
-            className="cursor-pointer hover:opacity-60"
+            className="relative cursor-pointer after:absolute after:-inset-x-4 after:-inset-y-3.5 hover:opacity-60"
           >
             <Chevron />
           </button>
@@ -69,10 +82,9 @@ export function Carousel({
       <div
         ref={row}
         aria-label={label}
-        className="snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        style={{ paddingLeft: inset, scrollPaddingLeft: inset }}
+        className="snap-x snap-mandatory scroll-pl-inset overflow-x-auto pl-inset [scrollbar-width:none] lg:scroll-pl-(--inset) lg:pl-(--inset) [&::-webkit-scrollbar]:hidden"
       >
-        <ul className="flex w-max pr-gutter" style={{ columnGap: cardGap }}>
+        <ul className="flex w-max gap-x-2.5 pr-inset lg:gap-x-(--card-gap) lg:pr-gutter">
           {children}
         </ul>
       </div>

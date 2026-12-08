@@ -75,22 +75,28 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
       )}
       <div
         className={`relative mx-auto flex h-full w-full max-w-page justify-between ${
-          compact ? "px-[1.975rem]" : "items-center px-gutter"
+          compact ? "px-inset lg:px-[1.975rem]" : "items-center px-gutter"
         }`}
       >
         <Logo
           className={
-            compact ? "mt-[1.83rem] w-[10.302rem] self-start" : "w-[10.25rem]"
+            compact
+              ? "mt-[2.05rem] w-[7.75rem] self-start lg:mt-[1.83rem] lg:w-[10.302rem]"
+              : "w-[7.75rem] lg:w-[10.25rem]"
           }
         />
         {compact ? (
           <p className="mt-[1.49rem] flex flex-col self-start font-mono text-[0.908rem] leading-[1.08] tracking-[0.05em]">
             <span>sensing</span>
-            <span className="mt-[0.364rem] pl-[3.699rem]">what’s</span>
-            <span className="mt-[0.132rem] pl-[6.819rem]">next</span>
+            <span className="mt-[0.364rem] pl-[2.6rem] lg:pl-[3.699rem]">
+              what’s
+            </span>
+            <span className="mt-[0.132rem] pl-[4.8rem] lg:pl-[6.819rem]">
+              next
+            </span>
           </p>
         ) : (
-          <p className="flex flex-col font-mono text-[1.125rem] leading-[1.08] tracking-[0.05em]">
+          <p className="flex flex-col font-mono text-[0.9375rem] leading-[1.08] tracking-[0.05em] lg:text-[1.125rem]">
             <span>sensing</span>
             <span className="pl-[2.5em]">what’s</span>
             <span className="pl-[5em]">next</span>
