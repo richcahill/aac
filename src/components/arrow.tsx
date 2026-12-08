@@ -5,7 +5,7 @@ export function ArrowCircle({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={`inline-flex size-arrow shrink-0 items-center justify-center rounded-full border border-current text-[1.125rem] leading-none ${className}`}
+      className={`inline-flex size-arrow shrink-0 items-center justify-center rounded-full border-[1.3px] border-current text-[1.125rem] leading-none ${className}`}
     >
       →
     </span>

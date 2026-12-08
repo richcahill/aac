@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export type Token = { name: string; value: string };
@@ -58,4 +58,27 @@ export function readThemes(): Theme[] {
   return blocks(read("themes.css"), /\[data-theme="([\w-]+)"\]\s*\{([^}]*)\}/g).map(
     (block) => ({ name: block.head, tokens: declarations(block.body) }),
   );
+}
+
+/** Every image under public/images, grouped by folder. */
+export function readImages(): { folder: string; files: string[] }[] {
+  const root = path.join(process.cwd(), "public/images");
+  const groups = new Map<string, string[]>();
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(png|jpe?g|webp|svg)$/.test(entry.name)) {
+        const folder = path.relative(root, dir) || ".";
+        groups.set(folder, [
+          ...(groups.get(folder) ?? []),
+          "/" + path.relative(path.join(process.cwd(), "public"), full),
+        ]);
+      }
+    }
+  };
+  walk(root);
+  return [...groups]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([folder, files]) => ({ folder, files: files.sort() }));
 }

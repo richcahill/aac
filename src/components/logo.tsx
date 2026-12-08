@@ -1,15 +1,14 @@
 /**
- * TEMPORARY wordmark. The real logo is an SVG in Figma (layer "Group 1007"
- * in the header, "Group 1045" in the footer) and replaces this once
- * exported into /public.
+ * AAC Technologies logo, from Figma ("Group 1007"). Drawn as a CSS mask so
+ * it takes the current text colour: navy in the header, the theme's
+ * footer ink in the footer.
  */
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "w-[10.6875rem]" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex flex-col font-sans text-[1.0625rem] leading-none font-medium tracking-tight ${className}`}
-    >
-      <span>AAC</span>
-      <span>Technologies</span>
-    </span>
+      role="img"
+      aria-label="AAC Technologies"
+      className={`block aspect-[341.855/97.0582] bg-current [mask:url(/images/logo.svg)_center/contain_no-repeat] ${className}`}
+    />
   );
 }

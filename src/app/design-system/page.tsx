@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Accordion, AccordionItem } from "@/components/accordion";
+import { Logo } from "@/components/logo";
 import { ArrowLink } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { TextLink } from "@/components/text-link";
 import { Tile } from "@/components/tile";
+import { themeNames } from "@/lib/themes";
 import {
+  readImages,
   readThemes,
   readTokens,
   readTypeStyles,
@@ -70,6 +74,7 @@ export default function DesignSystemPage() {
   );
   const typeStyles = readTypeStyles();
   const themes = readThemes();
+  const images = readImages();
 
   return (
     <main className="flex flex-col">
@@ -151,6 +156,13 @@ export default function DesignSystemPage() {
         </Section>
 
         <Section title="Components">
+          <Specimen name="Logo: takes the current text colour">
+            <div className="flex items-center gap-12 p-inset">
+              <Logo className="w-[10.6875rem] text-ink-strong" />
+              <Logo className="w-[10.6875rem] text-accent" />
+            </div>
+          </Specimen>
+
           <Specimen name="SiteHeader">
             <SiteHeader />
           </Specimen>
@@ -202,9 +214,42 @@ export default function DesignSystemPage() {
             </Accordion>
           </Specimen>
 
-          <Specimen name="SiteFooter">
-            <SiteFooter />
-          </Specimen>
+          {themeNames.map((theme) => (
+            <Specimen key={theme} name={`SiteFooter theme="${theme}"`}>
+              <SiteFooter theme={theme} />
+            </Specimen>
+          ))}
+        </Section>
+
+        <Section title="Imagery">
+          <p className="max-w-[56ch] type-body">
+            Exported from Figma into <code className="font-mono">public/images</code>.
+            Several layers are flipped, rotated or blended in the design; those
+            are applied in each page, not baked into the files.
+          </p>
+          {images.map((group) => (
+            <div key={group.folder} className="flex flex-col gap-3">
+              <p className="type-label">{group.folder}</p>
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-4">
+                {group.files.map((src) => (
+                  <li key={src} className="flex flex-col gap-1">
+                    <div className="relative aspect-square bg-surface">
+                      <Image
+                        src={src}
+                        alt=""
+                        fill
+                        sizes="10rem"
+                        className="object-contain"
+                      />
+                    </div>
+                    <code className="truncate font-mono text-[0.625rem]">
+                      {src.replace("/images/", "")}
+                    </code>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </Section>
       </div>
     </main>

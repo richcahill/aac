@@ -22,5 +22,8 @@ so every size in code is the Figma value halved.
   `text-accent`, `bg-tile-1`, `bg-footer` and the rest switch with it.
 - `src/components/`: site header and footer, tile, closing CTA, accordion,
   text link and circled arrow.
+- `public/images/`: the logo and every photo and texture from the Figma
+  frames, grouped by technology. Flips, rotations and blend modes from the
+  design are applied in code, not baked into the files.
 - `/design-system` renders all of the above, read straight from the
   stylesheets so it cannot drift.
