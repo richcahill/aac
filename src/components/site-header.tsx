@@ -19,9 +19,16 @@ export const primaryNav = [
  * Below that the header is a bar with the logo and a "Menu" button; the
  * nav opens underneath it.
  */
-export function SiteHeader() {
+export function SiteHeader({
+  className = "",
+}: {
+  /** Extra classes, e.g. a text colour for a header laid over a photo. */
+  className?: string;
+}) {
   return (
-    <header className="relative grid grid-cols-[1fr_auto] items-center px-inset text-ink-strong lg:flex lg:h-header lg:justify-between lg:px-[2.7025rem]">
+    <header
+      className={`relative grid grid-cols-[1fr_auto] items-center px-inset text-ink-strong lg:flex lg:h-header lg:justify-between lg:px-[2.7025rem] ${className}`}
+    >
       <Link
         href="/"
         aria-label="AAC Technologies home"
