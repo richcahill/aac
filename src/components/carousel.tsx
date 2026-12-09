@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Horizontal card row with the boxed "<  >" controls from the homepage.
- * The row starts at the page inset; when the cards run past its right
- * edge the controls scroll it by one card, and when they all fit the
- * controls are left out.
+ * The row starts at the page inset and runs on to the window's right edge,
+ * past the page column, so cards waiting off the row stay in view. When
+ * the cards run past that edge the controls scroll the row by one card,
+ * and when they all fit the controls are left out.
  *
  * The lengths passed in are the desktop frame's and apply from 1024px up.
  * Below that the row starts at the page inset and swipes.
@@ -94,7 +95,7 @@ export function Carousel({
       <div
         ref={row}
         aria-label={label}
-        className="snap-x snap-mandatory scroll-pl-inset overflow-x-auto pl-inset [scrollbar-width:none] lg:scroll-pl-(--inset) lg:pl-(--inset) [&::-webkit-scrollbar]:hidden"
+        className="mr-[calc((100%_-_100vw)_/_2)] snap-x snap-mandatory scroll-pl-inset overflow-x-auto pl-inset [scrollbar-width:none] lg:scroll-pl-(--inset) lg:pl-(--inset) [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-x-2.5 pr-inset lg:gap-x-(--card-gap) lg:pr-gutter">
           {children}
