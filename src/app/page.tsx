@@ -1,8 +1,9 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
 import { ClosingCta } from "@/components/closing-cta";
+import { DitherFlow } from "@/components/dither-flow";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -193,6 +194,7 @@ export default function Home() {
                       className="opacity-75 mix-blend-overlay"
                       turn="-rotate-90"
                       fit="object-cover"
+                      dither={{ flow: 0.03, flowScale: 0.9 }}
                     />
                   </div>
                   <div className="absolute top-[23.787%] left-[23.008%] h-[52.312%] w-[53.983%] opacity-90 mix-blend-plus-lighter invert">
@@ -221,6 +223,7 @@ export default function Home() {
                   className="opacity-50 mix-blend-color-burn"
                   turn="-rotate-90 -scale-y-100"
                   fit="object-fill"
+                  dither={{ flow: 0.035, flowScale: 1.1 }}
                 />
                 <div className="absolute top-[23.897%] left-[23.119%] h-[52.312%] w-[53.762%] overflow-hidden mix-blend-luminosity">
                   <div className="absolute top-[-76.37%] left-[-94.26%] h-[428.31%] w-[418.62%]">
@@ -243,9 +246,11 @@ export default function Home() {
                   src="/images/thermal/background.png"
                   className="-scale-x-100 object-cover"
                 />
-                <Layer
+                <Flowing
                   src="/images/home/thermal-texture.png"
-                  className="object-cover opacity-60 mix-blend-color-burn"
+                  fit="cover"
+                  className="opacity-60 mix-blend-color-burn"
+                  dither={{ flow: 0.02, flowScale: 1.2 }}
                 />
                 <div className="absolute top-[24.229%] left-[23.008%] h-[52.532%] w-[53.983%]">
                   <Turned
@@ -488,13 +493,16 @@ function Turned({
   src,
   turn,
   fit,
+  dither,
   className = "",
 }: {
   src: string;
   /** Rotation and flip classes, e.g. "-rotate-90 -scale-y-100". */
   turn: string;
   /** "object-cover", or "object-fill" for an image Figma has pre-cropped. */
-  fit: string;
+  fit: "object-cover" | "object-fill";
+  /** Set to let the layer drift under a soft dither. */
+  dither?: Dither;
   className?: string;
 }) {
   return (
@@ -502,14 +510,60 @@ function Turned({
       <div
         className={`absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 ${turn}`}
       >
-        <Image
-          src={src}
-          alt=""
-          fill
-          sizes="(min-width: 64rem) 32vw, 28rem"
-          className={fit}
-        />
+        {dither ? (
+          <Flowing
+            src={src}
+            fit={fit === "object-fill" ? "fill" : "cover"}
+            dither={dither}
+          />
+        ) : (
+          <Image
+            src={src}
+            alt=""
+            fill
+            sizes="(min-width: 64rem) 32vw, 28rem"
+            className={fit}
+          />
+        )}
       </div>
+    </div>
+  );
+}
+
+type Dither = Omit<React.ComponentProps<typeof DitherFlow>, "src" | "fit">;
+
+/**
+ * An image layer that drifts slowly under a soft dither (see DitherFlow).
+ * The plain image is what the server sends and what stays where WebGL is
+ * missing; once the shader has its canvas, the image steps aside so a
+ * part-transparent texture is not drawn twice.
+ */
+function Flowing({
+  src,
+  fit,
+  dither,
+  className = "",
+}: {
+  src: string;
+  fit: "cover" | "fill";
+  dither: Dither;
+  className?: string;
+}) {
+  // The shader takes the same optimised file the browser would be sent.
+  const texture = getImageProps({ src, alt: "", width: 540, height: 540 }).props
+    .src;
+  return (
+    <div
+      className={`absolute inset-0 [&:has(canvas)>img]:invisible ${className}`}
+    >
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="(min-width: 64rem) 32vw, 28rem"
+        className={fit === "fill" ? "object-fill" : "object-cover"}
+      />
+      <DitherFlow src={texture} fit={fit} {...dither} />
     </div>
   );
 }
