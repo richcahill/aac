@@ -50,6 +50,7 @@ function CategoryIcon({ theme, cell }: { theme: string; cell: number }) {
 }
 
 function Specs({ items, className }: { items: string[]; className: string }) {
+  if (items.length === 0) return null;
   return (
     <ul className={`list-disc ${className}`}>
       {items.map((item) => (

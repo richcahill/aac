@@ -32,22 +32,22 @@ export async function generateMetadata({
 
 /** Reading order of the tiles once the columns interleave. */
 const order = ["order-2", "order-3", "order-4", "order-5"];
-const tones = [1, 2, 3, 4] as const;
 
 export default async function TechnologyLanding({
   params,
 }: PageProps<"/technologies/[slug]">) {
   const technology = getTechnology((await params).slug);
   if (!technology) notFound();
-  const { slug, portrait, pages } = technology;
+  const { slug, portrait, pages, extra, closing } = technology;
 
   const tiles = pages.map((page, index) => (
     <Tile
       key={page.slug}
       href={`/technologies/${slug}/${page.slug}`}
       title={page.title}
-      tone={tones[index % tones.length]}
-      className={`${order[index]} lg:order-none`}
+      tone={page.tone}
+      className={`${order[index]} lg:order-none lg:ml-auto lg:w-(--tile)`}
+      style={{ "--tile": page.width ?? "100%" } as React.CSSProperties}
     >
       <Image
         src={page.image.src}
@@ -59,6 +59,20 @@ export default async function TechnologyLanding({
       />
     </Tile>
   ));
+
+  const closingBlock =
+    "relative order-6 flex flex-1 items-end px-inset pt-24 pb-4 lg:order-none lg:px-0";
+  const closingContent = (
+    <>
+      <TintedTexture
+        src={technology.texture}
+        className="inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)] opacity-40 lg:-bottom-[7.2rem]"
+      />
+      <div className="relative">
+        <ClosingCta problem={technology.problem} gap="1.25rem" />
+      </div>
+    </>
+  );
 
   return (
     <div
@@ -102,7 +116,7 @@ export default async function TechnologyLanding({
          * the columns dissolve and the tiles take their reading order.
          */}
         <div className="flex flex-col lg:grid lg:grid-cols-2 lg:items-start">
-          <div className="contents lg:flex lg:flex-col">
+          <div className="contents lg:flex lg:h-full lg:flex-col">
             <Image
               src={portrait.src}
               alt={portrait.alt}
@@ -110,21 +124,42 @@ export default async function TechnologyLanding({
               height={portrait.height}
               priority
               sizes="(min-width: 64rem) 31vw, 100vw"
-              className="order-1 h-auto w-full lg:order-none lg:ml-auto lg:w-[67.4%]"
+              className="order-1 h-auto w-full lg:order-none lg:mt-(--offset) lg:ml-auto lg:w-(--share)"
+              style={
+                {
+                  "--share": portrait.share,
+                  "--offset": portrait.offset,
+                } as React.CSSProperties
+              }
             />
             {tiles.filter((_, index) => index % 2 === 1)}
+            {closing === "left" && (
+              <div
+                className={`${closingBlock} lg:pt-[15.6rem] lg:pb-[8rem] lg:pl-[6.8rem]`}
+              >
+                {closingContent}
+              </div>
+            )}
           </div>
           <div className="contents lg:flex lg:h-full lg:flex-col">
             {tiles.filter((_, index) => index % 2 === 0)}
-            <div className="relative order-6 flex flex-1 items-end px-inset pt-24 pb-4 lg:order-none lg:px-0 lg:pb-[16.5rem] lg:pl-[15.4rem]">
-              <TintedTexture
-                src={`/images/${slug}/texture-lower.png`}
-                className="inset-0 opacity-40 lg:-bottom-[7.2rem]"
+            {extra && (
+              <Image
+                src={extra.src}
+                alt=""
+                width={extra.width}
+                height={extra.height}
+                sizes="(min-width: 64rem) 45vw, 100vw"
+                className="order-5 h-auto w-full lg:order-none"
               />
-              <div className="relative">
-                <ClosingCta problem={technology.problem} gap="1.25rem" />
+            )}
+            {closing === "right" && (
+              <div
+                className={`${closingBlock} lg:items-end lg:pb-[16.5rem] lg:pl-[15.4rem]`}
+              >
+                {closingContent}
               </div>
-            </div>
+            )}
           </div>
         </div>
 

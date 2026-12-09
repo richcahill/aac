@@ -18,6 +18,7 @@ export function Tile({
   tone = 1,
   children,
   className = "",
+  style,
 }: {
   href: string;
   title: string;
@@ -25,9 +26,14 @@ export function Tile({
   /** The image area. Defaults to a flat tile colour. */
   children?: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   return (
-    <Link href={href} className={`group flex flex-col ${className}`}>
+    <Link
+      href={href}
+      className={`group flex flex-col ${className}`}
+      style={style}
+    >
       <div className="relative flex-1 overflow-hidden bg-tile">{children}</div>
       <div
         className={`flex h-bar items-center justify-between gap-4 px-6 ${tones[tone]}`}
