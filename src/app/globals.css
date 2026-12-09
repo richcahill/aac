@@ -6,14 +6,22 @@
   /*
    * The design is drawn on a 1440px frame and every size is in rem, so on
    * desktop the root size tracks the viewport: 1rem = 1/90 of the width.
-   * The frame then scales as a whole from 1024px up to 1920px (where it
-   * stops growing) instead of clipping or floating in grey margins.
+   * The frame then scales as a whole from 1024px up to --page-max, where
+   * it stops growing: 1rem is 16px there, so the design sits at its drawn
+   * size and `max-w-page` (90rem) centres it on anything wider. Every page
+   * wraps its content in `mx-auto w-full max-w-page`; backdrops and footer
+   * textures sit outside that and stay full-bleed. To change the widest
+   * the site gets, change --page-max alone.
    * Below 1024px the root stays at 16px and the layout stacks; the type
    * and insets for that range are set in tokens.css.
    */
+  :root {
+    --page-max: 1440px;
+  }
+
   @media (min-width: 64rem) {
     html {
-      font-size: min(100vw / 90, 1920px / 90);
+      font-size: min(100vw / 90, var(--page-max) / 90);
     }
   }
 

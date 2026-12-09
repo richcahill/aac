@@ -51,7 +51,7 @@
   --spacing-inset: 5rem; /* hero and content side inset */
   --spacing-bar: 4.625rem; /* tile caption bar height */
   --spacing-arrow: 1.75rem; /* circled arrow diameter */
-  --container-page: 90rem;
+  --container-page: 90rem; /* max-w-page: the 1440 frame; its pixel cap is --page-max in globals.css */
 }
 
 /*
