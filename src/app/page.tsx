@@ -333,15 +333,22 @@ function Backdrop() {
 }
 
 /*
- * From 1024px up the photo takes Figma's crop. Below that the hero is
- * closer to square, so the photo covers it from its (mirrored) right edge:
- * the passenger stays in the right half and the words keep the pale pillar.
+ * The hero is as tall as Figma draws it only when the window has room:
+ * otherwise it gives up height so the intro underneath starts above the
+ * fold (the window, less the header and the intro's own height), down to
+ * a floor that still holds the three words.
+ *
+ * From 1024px up the photo keeps Figma's vertical crop at any height, so
+ * a shorter hero shows more of the cabin to the right rather than cutting
+ * into the passenger. Below that the hero is closer to square, so the
+ * photo covers it from its (mirrored) right edge: the passenger stays in
+ * the right half and the words keep the pale pillar.
  */
 function Hero() {
   return (
-    <section className="relative h-[26rem] overflow-hidden sm:h-[30rem] lg:h-[44.49rem]">
+    <section className="relative h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_14rem),var(--hero-height))] overflow-hidden [--hero-height:26rem] sm:[--hero-height:30rem] lg:h-[clamp(22rem,calc(100svh_-_var(--spacing-header)_-_12.5rem),var(--hero-height))] lg:[--hero-height:44.49rem]">
       <div className="absolute inset-0 -scale-x-100">
-        <div className="absolute inset-0 lg:inset-auto lg:top-[-1.87%] lg:left-[-49.25%] lg:size-[149.61%]">
+        <div className="absolute inset-0 lg:inset-auto lg:top-[-1.87%] lg:right-[-0.36%] lg:aspect-[2912/1440] lg:h-[149.61%] lg:min-w-full">
           <Image
             src="/images/home/hero.png"
             alt="A passenger sits back in a quiet car cabin."

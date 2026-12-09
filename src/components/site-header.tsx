@@ -12,29 +12,27 @@ export const primaryNav = [
 ];
 
 /*
- * From 1024px up, logo and nav sit where the Figma homepage header puts
- * them on the 1440 frame: the logo 43px in from the left, the nav 48px in
- * from the right with each label starting on its own column.
+ * From 1024px up: the logo 43px in from the left as Figma has it, and the
+ * nav the same distance in from the right. Figma spreads the six labels
+ * over half the frame in a taller header; here they sit together with an
+ * even gap, and the header is only as tall as the logo needs.
  *
  * Below that the header is a bar with the logo and a "Menu" button; the
  * nav opens underneath it.
  */
 export function SiteHeader() {
   return (
-    <header className="relative grid grid-cols-[1fr_auto] items-center px-inset text-ink-strong lg:block lg:h-header lg:px-0">
+    <header className="relative grid grid-cols-[1fr_auto] items-center px-inset text-ink-strong lg:flex lg:h-header lg:justify-between lg:px-[2.7025rem]">
       <Link
         href="/"
         aria-label="AAC Technologies home"
-        className="flex h-header w-fit items-center lg:absolute lg:top-[2.9375rem] lg:left-[2.7025rem] lg:h-auto"
+        className="flex h-header w-fit items-center"
       >
         <Logo className="w-[7.5rem] lg:w-[10.56rem]" />
       </Link>
       <SiteMenu items={primaryNav} />
-      <nav
-        aria-label="Primary"
-        className="absolute top-[3.75rem] right-[3.014rem] hidden lg:block"
-      >
-        <ul className="grid grid-cols-[7.3527rem_8.8516rem_11.1109rem_8.8825rem_8.8825rem_auto] type-button whitespace-nowrap">
+      <nav aria-label="Primary" className="hidden lg:block">
+        <ul className="flex gap-[2.75rem] type-button whitespace-nowrap">
           {primaryNav.map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="hover:underline">
