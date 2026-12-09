@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { getSolution, solutions } from "@/lib/solutions";
 
 /*
@@ -44,17 +43,12 @@ export default async function SolutionPage({
   const { hero, logos } = solution;
 
   return (
-    <div
-      data-theme="optics"
-      className="relative isolate flex w-full flex-col overflow-hidden"
+    <PageShell
+      theme="optics"
+      backdrop={<PageBackdrop />}
+      header="overlay"
+      headerClassName={hero.header}
     >
-      <PageBackdrop />
-
-      {/* The header lies over the photo once there is room for the nav. */}
-      <div className="relative z-10 mx-auto w-full max-w-page lg:absolute lg:inset-x-0 lg:top-0">
-        <SiteHeader className={hero.header} />
-      </div>
-
       <section className="relative h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_14rem),26rem)] overflow-hidden sm:h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_14rem),30rem)] lg:h-[clamp(24rem,calc(100svh_-_13rem),45rem)]">
         {/*
          * The automotive photo is the homepage's: mirrored and, from
@@ -93,7 +87,7 @@ export default async function SolutionPage({
         </div>
       </section>
 
-      <div className="mx-auto flex w-full max-w-page flex-col">
+      <PageColumn>
         <section className="mt-10 px-inset text-ink lg:mt-16">
           <p className="type-label">Our {solution.name} solutions</p>
           <h2 className="mt-3 font-sans text-h2 font-medium tracking-[0.03em] lg:mt-4 lg:text-h1">
@@ -168,9 +162,7 @@ export default async function SolutionPage({
         <section className="mt-20 mb-24 px-inset lg:mt-24 lg:mb-28 lg:px-0 lg:pl-content">
           <ClosingCta problem="engineering" gap="1.211rem" />
         </section>
-      </div>
-
-      <SiteFooter theme="optics" />
-    </div>
+      </PageColumn>
+    </PageShell>
   );
 }

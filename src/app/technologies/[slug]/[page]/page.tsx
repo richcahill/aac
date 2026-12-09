@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { Accordion, AccordionItem } from "@/components/accordion";
 import { ClosingCta } from "@/components/closing-cta";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { TextLink } from "@/components/text-link";
 import { TintedTexture } from "@/components/tinted-texture";
 import {
@@ -125,36 +124,32 @@ export default async function SpecPage({
   const { technology, page } = found;
 
   return (
-    <div
-      data-theme={technology.slug}
-      className="relative isolate flex w-full flex-col overflow-hidden"
+    <PageShell
+      theme={technology.slug}
+      backdrop={
+        <>
+          <Image
+            src={`/images/${technology.slug}/background.png`}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          {/* The title band's texture, which runs up behind the header. */}
+          <TintedTexture
+            src={`/images/${technology.slug}/texture-overlay.png`}
+            className="inset-x-0 top-0 h-(--band) opacity-30"
+          />
+        </>
+      }
+      className="[--band:15.5rem] lg:[--band:24.5rem]"
     >
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <Image
-          src={`/images/${technology.slug}/background.png`}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
+      <h1 className="mx-auto flex h-[calc(var(--band)_-_var(--head))] flex-col justify-center pb-6 type-h2 text-ink-strong lg:pb-12 [--head:var(--spacing-header)]">
+        <span>{technology.name}</span>
+        <span className="pl-[1.75em]">{page.name}</span>
+      </h1>
 
-      {/* Title band: the header lies over its texture. */}
-      <section className="relative">
-        <TintedTexture
-          src={`/images/${technology.slug}/texture-overlay.png`}
-          className="inset-0 opacity-30"
-        />
-        <div className="relative mx-auto flex w-full max-w-page flex-col">
-          <SiteHeader />
-          <h1 className="mx-auto flex flex-col pt-10 pb-16 type-h2 text-ink-strong lg:pt-[5.5rem] lg:pb-[8.5rem]">
-            <span>{technology.name}</span>
-            <span className="pl-[1.75em]">{page.name}</span>
-          </h1>
-        </div>
-      </section>
-
-      <div className="mx-auto w-full max-w-page">
+      <PageColumn>
         {page.categories.length > 0 ? (
           <Accordion>
             {page.categories.map((category, index) => {
@@ -196,7 +191,7 @@ export default async function SpecPage({
             This page is still to be designed.
           </p>
         )}
-      </div>
+      </PageColumn>
 
       <section className="relative">
         <TintedTexture
@@ -207,8 +202,6 @@ export default async function SpecPage({
           <ClosingCta problem={technology.problem} gap="1.25rem" />
         </div>
       </section>
-
-      <SiteFooter theme={technology.slug} />
-    </div>
+    </PageShell>
   );
 }

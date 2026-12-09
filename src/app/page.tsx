@@ -1,11 +1,10 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { PageColumn, PageShell } from "@/components/page-shell";
 import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
 import { ClosingCta } from "@/components/closing-cta";
 import { DitheredImage } from "@/components/dithered-image";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 
 /*
  * Homepage, from Figma "AAC_Brand #2_Homepage" (1051:1379).
@@ -82,18 +81,10 @@ const solutions = [
 
 export default function Home() {
   return (
-    <div
-      data-theme="optics"
-      className={`relative isolate flex w-full flex-col overflow-hidden ${frameType}`}
-    >
-      <Backdrop />
-      <div className="mx-auto w-full max-w-page">
-        <SiteHeader />
-      </div>
-
+    <PageShell theme="optics" backdrop={<Backdrop />} className={frameType}>
       <Hero />
 
-      <div className="mx-auto flex w-full max-w-page flex-col">
+      <PageColumn>
         <section className="mt-9 px-inset lg:mt-8 lg:pr-gutter lg:pl-content">
           <p className="max-w-[40rem] type-intro text-ink lg:max-w-[67.4rem] lg:[--text-lead:1.2839rem]">
             We see changes coming. With ambitious innovators, we turn undefined
@@ -283,10 +274,8 @@ export default function Home() {
         <section className="mt-24 mb-24 px-inset md:pl-[42%] lg:mt-32 lg:mb-36 lg:px-0 lg:pl-[57.625rem] lg:[--text-h2:2rem]">
           <ClosingCta problem="engineering" gap="1.211rem" />
         </section>
-      </div>
-
-      <SiteFooter theme="optics" />
-    </div>
+      </PageColumn>
+    </PageShell>
   );
 }
 

@@ -6,7 +6,7 @@ import Image from "next/image";
  */
 export function PageBackdrop() {
   return (
-    <div aria-hidden className="absolute inset-0 -z-10">
+    <>
       <Image
         src="/images/home/background.png"
         alt=""
@@ -23,6 +23,6 @@ export function PageBackdrop() {
           className="object-cover"
         />
       </div>
-    </div>
+    </>
   );
 }

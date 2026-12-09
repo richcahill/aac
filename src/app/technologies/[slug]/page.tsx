@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { ArrowCircle } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { Tile } from "@/components/tile";
 import { TintedTexture } from "@/components/tinted-texture";
 import { getTechnology, technologies } from "@/lib/technologies";
@@ -75,11 +74,9 @@ export default async function TechnologyLanding({
   );
 
   return (
-    <div
-      data-theme={slug}
-      className="relative isolate flex w-full flex-col overflow-hidden"
-    >
-      <div aria-hidden className="absolute inset-0 -z-10">
+    <PageShell
+      theme={slug}
+      backdrop={
         <Image
           src={`/images/${slug}/background.png`}
           alt=""
@@ -87,11 +84,9 @@ export default async function TechnologyLanding({
           sizes="100vw"
           className="object-cover"
         />
-      </div>
-
-      <div className="mx-auto flex w-full max-w-page flex-col">
-        <SiteHeader />
-
+      }
+    >
+      <PageColumn>
         <section className="px-inset pt-8 pb-12 text-ink lg:pt-20 lg:pb-24">
           <h1 className="type-h1">
             AAC {technology.name}.
@@ -164,9 +159,7 @@ export default async function TechnologyLanding({
         </div>
 
         <div className="h-20 lg:h-[7.2rem]" />
-      </div>
-
-      <SiteFooter theme={slug} />
-    </div>
+      </PageColumn>
+    </PageShell>
   );
 }

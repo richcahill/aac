@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PageColumn, PageShell } from "@/components/page-shell";
 import { ArrowCircle } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { technologies } from "@/lib/technologies";
 
 export const metadata: Metadata = { title: "Technologies | AAC Technologies" };
@@ -17,14 +16,8 @@ export const metadata: Metadata = { title: "Technologies | AAC Technologies" };
  */
 export default function TechnologiesPage() {
   return (
-    <div
-      data-theme="optics"
-      className="relative isolate flex w-full flex-col overflow-hidden"
-    >
-      <PageBackdrop />
-      <div className="mx-auto flex w-full max-w-page flex-col">
-        <SiteHeader />
-
+    <PageShell theme="optics" backdrop={<PageBackdrop />}>
+      <PageColumn>
         <section className="mt-10 px-inset text-ink lg:mt-16 lg:pr-gutter lg:pl-content">
           <h1 className="type-h1">Technologies</h1>
           <p className="mt-5 max-w-[40rem] type-lead lg:max-w-[49.7rem]">
@@ -64,8 +57,7 @@ export default function TechnologiesPage() {
         <section className="mt-20 mb-24 px-inset lg:mt-24 lg:mb-28 lg:px-0 lg:pl-content">
           <ClosingCta problem="engineering" gap="1.211rem" />
         </section>
-      </div>
-      <SiteFooter theme="optics" />
-    </div>
+      </PageColumn>
+    </PageShell>
   );
 }
