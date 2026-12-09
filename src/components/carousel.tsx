@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Horizontal card row with the boxed "<  >" controls from the homepage.
- * The row starts at the page inset and runs off the right edge; the
- * controls scroll it by one card.
+ * The row starts at the page inset; when the cards run past its right
+ * edge the controls scroll it by one card, and when they all fit the
+ * controls are left out.
  *
  * The lengths passed in are the desktop frame's and apply from 1024px up.
  * Below that the row starts at the page inset and swipes.
@@ -30,6 +31,17 @@ export function Carousel({
   children: React.ReactNode;
 }) {
   const row = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(true);
+
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const measure = () => setScrolls(el.scrollWidth > el.clientWidth + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    measure();
+    return () => observer.disconnect();
+  }, []);
 
   const scroll = (direction: 1 | -1) => {
     const el = row.current;
@@ -55,7 +67,7 @@ export function Carousel({
         } as React.CSSProperties
       }
     >
-      <div className="pl-inset lg:pl-(--controls-inset)">
+      <div hidden={!scrolls} className="pl-inset lg:pl-(--controls-inset)">
         <div
           role="group"
           aria-label={`${label} controls`}

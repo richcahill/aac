@@ -10,10 +10,14 @@ import { SiteHeader } from "@/components/site-header";
 /*
  * Homepage, from Figma "AAC_Brand #2_Homepage" (1051:1379).
  *
- * The frame is 2880 x 7936 at 2x, so every size here is the Figma value
+ * The frame is 2880 x 7936 at 2x, so sizes here are the Figma value
  * halved and written in rem (the root size tracks the viewport, so the
- * frame scales as a whole). Offsets are taken from the layers themselves
- * rather than rounded to a grid: the design places most things by hand.
+ * frame scales as a whole, at nine tenths of Figma's scale).
+ *
+ * The page has since moved off the frame in a few places: the hero runs
+ * the full width of the window; body content shares one left edge
+ * (`--spacing-content`) and one right edge (the column less the gutter);
+ * and the tiles are sized so three fill that width exactly.
  *
  * Type on this frame is drawn about 2.4% larger than the board's text
  * styles (H2 at 65.5 rather than 64, and so on), so the frame overrides
@@ -26,8 +30,12 @@ import { SiteHeader } from "@/components/site-header";
 const frameType =
   "lg:[--text-h2:2.0483rem] lg:[--text-h3:1.406rem] lg:[--text-lead:1.271rem]";
 
-/** Card width below the desktop frame: most of a phone, capped for tablets. */
-const cardWidth = "w-[min(78vw,21rem)]";
+/*
+ * Card width. Below the desktop frame: most of a phone, capped for
+ * tablets. On it: a third of the content width (90 - 12.25 - 2.5rem),
+ * less the two 0.5rem gaps.
+ */
+const cardWidth = "w-[min(78vw,21rem)] lg:w-[24.75rem]";
 
 const solutions = [
   {
@@ -35,9 +43,7 @@ const solutions = [
     href: "/solutions/consumer-electronics",
     image: "/images/home/consumer-electronics.png",
     position: "50% 50%",
-    // The first card is drawn 9px wider, out to the intro's left edge.
-    card: "lg:w-[28.53125rem] bg-[#d4d0d0]",
-    caption: "lg:pl-[1.906rem]",
+    card: "bg-[#d4d0d0]",
     opacity: "opacity-95",
   },
   {
@@ -45,8 +51,7 @@ const solutions = [
     href: "/solutions/robotics",
     image: "/images/home/robotics.png",
     position: "43.25% 50%",
-    card: "lg:w-[27.962rem] bg-[#e0dede]",
-    caption: "lg:pl-[1.335rem]",
+    card: "bg-[#e0dede]",
     opacity: "opacity-95",
   },
   {
@@ -54,8 +59,7 @@ const solutions = [
     href: "/solutions/mixed-reality",
     image: "/images/home/mixed-reality.png",
     position: "50% 50%",
-    card: "lg:w-[27.962rem] bg-[#e7e6e6]",
-    caption: "lg:pl-[1.335rem]",
+    card: "bg-[#e7e6e6]",
     opacity: "",
   },
 ];
@@ -64,15 +68,17 @@ export default function Home() {
   return (
     <div
       data-theme="optics"
-      className="relative isolate flex w-full flex-col overflow-hidden"
+      className={`relative isolate flex w-full flex-col overflow-hidden ${frameType}`}
     >
       <Backdrop />
-      <div className={`mx-auto flex w-full max-w-page flex-col ${frameType}`}>
+      <div className="mx-auto w-full max-w-page">
         <SiteHeader />
+      </div>
 
-        <Hero />
+      <Hero />
 
-        <section className="mt-9 px-inset lg:mt-11 lg:pr-gutter lg:pl-[12.21875rem]">
+      <div className="mx-auto flex w-full max-w-page flex-col">
+        <section className="mt-9 px-inset lg:mt-8 lg:pr-gutter lg:pl-content">
           <p className="max-w-[40rem] type-intro text-ink lg:max-w-[67.4rem] lg:[--text-lead:1.2839rem]">
             We see changes coming. With ambitious innovators, we turn undefined
             problems into tangible products and experiences that shape how
@@ -92,11 +98,10 @@ export default function Home() {
           </Link>
         </section>
 
-        <section className="mt-20 lg:mt-[7.96rem]">
+        <section className="mt-20 lg:mt-24">
           <SectionIntro
             number="1."
             title="Start with what you're building."
-            inset="12.7584rem"
             numberColumn="14.9275rem"
             paddingTop="2.3175rem"
             numberOffset="0.124rem"
@@ -109,18 +114,17 @@ export default function Home() {
           <div className="mt-8 lg:mt-[2.988rem]">
             <Carousel
               label="solutions"
-              inset="12.21875rem"
-              controlsInset="12.7588rem"
+              inset="var(--spacing-content)"
               gap="1.628rem"
-              cardGap="0.53rem"
+              cardGap="0.5rem"
             >
               {solutions.map((card) => (
                 <li key={card.title} className="flex snap-start">
                   <Link
                     href={card.href}
-                    className={`group flex flex-col lg:h-[55.875rem] ${cardWidth} ${card.card}`}
+                    className={`group flex flex-col ${cardWidth} ${card.card}`}
                   >
-                    <div className="relative aspect-[2/3] overflow-hidden lg:aspect-auto lg:h-[48.4375rem]">
+                    <div className="relative aspect-[2/3] overflow-hidden lg:aspect-[3/4]">
                       <Image
                         src={card.image}
                         alt=""
@@ -130,9 +134,7 @@ export default function Home() {
                         style={{ objectPosition: card.position }}
                       />
                     </div>
-                    <div
-                      className={`flex flex-col items-start gap-2 pt-5 pb-6 pl-5 text-ink-strong lg:pt-[1.741rem] lg:pb-0 ${card.caption}`}
-                    >
+                    <div className="flex flex-col items-start gap-2 pt-5 pb-6 pl-5 text-ink-strong lg:pt-6 lg:pb-7 lg:pl-6">
                       <span className="type-h3">{card.title}</span>
                       <ArrowCircle className="transition-transform group-hover:translate-x-1" />
                     </div>
@@ -143,12 +145,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mt-24 lg:mt-[13.38rem]">
+        <section className="mt-24 lg:mt-36">
           <SectionIntro
             number="2."
             title="Where disciplines meet."
-            inset="12.34375rem"
-            numberColumn="14.1826rem"
+            numberColumn="14.9275rem"
             paddingTop="2.2706rem"
             leadWidth="48.32rem"
           >
@@ -157,13 +158,12 @@ export default function Home() {
             <br />
             Know what you need? Start with a technology.
           </SectionIntro>
-          <div className="mt-9 lg:mt-[4.86rem]">
+          <div className="mt-9 lg:mt-12">
             <Carousel
               label="technologies"
-              inset="12.34375rem"
-              controlsInset="12.28125rem"
+              inset="var(--spacing-content)"
               gap="2.0875rem"
-              cardGap="0.574rem"
+              cardGap="0.5rem"
             >
               <TechnologyCard
                 title="Acoustics"
@@ -264,7 +264,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mt-24 mb-24 px-inset md:pl-[42%] lg:mt-[9.49rem] lg:mb-40 lg:px-0 lg:pl-[57.625rem] lg:[--text-h2:2rem]">
+        <section className="mt-24 mb-24 px-inset md:pl-[42%] lg:mt-32 lg:mb-36 lg:px-0 lg:pl-[57.625rem] lg:[--text-h2:2rem]">
           <ClosingCta problem="engineering" gap="1.211rem" />
         </section>
       </div>
@@ -277,11 +277,9 @@ export default function Home() {
 /*
  * Full-page texture layers behind everything. The layer sits outside the
  * 1440 frame and spans the viewport. Each band is placed as a share of the
- * frame (the Figma offsets over 2880 x 7936) and its image is stretched or
- * cropped by the same percentages Figma uses, so the textures hold their
- * composition at any width. Below the desktop frame the page is far
- * taller than it is wide, so there the stretched layers cover their bands
- * instead of being squeezed.
+ * page (the Figma offsets over 2880 x 7936). Every image covers its band
+ * and is cropped to it rather than stretched, so the grain keeps its
+ * shape whatever the window's proportions.
  */
 function Backdrop() {
   return (
@@ -311,11 +309,11 @@ function Backdrop() {
             alt=""
             fill
             sizes="100vw"
-            className="max-lg:object-cover"
+            className="object-cover"
           />
         </div>
       </div>
-      <div className="absolute top-[35.371%] left-[-0.208%] h-[37.728%] w-[100.208%] mix-blend-overlay [container-type:size]">
+      <div className="absolute top-[35.371%] left-[-0.208%] h-[37.728%] w-[100.208%] [mask-image:linear-gradient(transparent,black_12%,black_88%,transparent)] mix-blend-overlay [container-type:size]">
         <div className="absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 rotate-90 -scale-y-100 overflow-hidden">
           <div className="absolute top-[-13.65%] left-[-10.15%] h-[114.52%] w-[110.18%]">
             <Image
@@ -323,7 +321,7 @@ function Backdrop() {
               alt=""
               fill
               sizes="100vh"
-              className="max-lg:object-cover"
+              className="object-cover"
             />
           </div>
         </div>
@@ -336,19 +334,22 @@ function Backdrop() {
  * The hero is as tall as Figma draws it only when the window has room:
  * otherwise it gives up height so the intro underneath starts above the
  * fold (the window, less the header and the intro's own height), down to
- * a floor that still holds the three words.
+ * a floor that still holds the three words. It runs the full width of
+ * the window; the words stay on the page column.
  *
  * From 1024px up the photo keeps Figma's vertical crop at any height, so
  * a shorter hero shows more of the cabin to the right rather than cutting
  * into the passenger. Below that the hero is closer to square, so the
  * photo covers it from its (mirrored) right edge: the passenger stays in
- * the right half and the words keep the pale pillar.
+ * the right half and the words keep the pale pillar. On windows wider
+ * than the column the words move in with it, so the photo grows until
+ * the pillar (its first 24%) still reaches past them.
  */
 function Hero() {
   return (
-    <section className="relative h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_14rem),var(--hero-height))] overflow-hidden [--hero-height:26rem] sm:[--hero-height:30rem] lg:h-[clamp(22rem,calc(100svh_-_var(--spacing-header)_-_12.5rem),var(--hero-height))] lg:[--hero-height:44.49rem]">
+    <section className="relative [container-type:size] h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_14rem),var(--hero-height))] overflow-hidden [--hero-height:26rem] sm:[--hero-height:30rem] lg:h-[clamp(22rem,calc(100svh_-_var(--spacing-header)_-_12.5rem),var(--hero-height))] lg:[--hero-height:44.49rem]">
       <div className="absolute inset-0 -scale-x-100">
-        <div className="absolute inset-0 lg:inset-auto lg:top-[-1.87%] lg:right-[-0.36%] lg:aspect-[2912/1440] lg:h-[149.61%] lg:min-w-full">
+        <div className="absolute inset-0 lg:inset-auto lg:top-1/2 lg:right-[-0.36%] lg:-translate-y-[34.67%] lg:aspect-[2912/1440] lg:w-[max(100cqw,302.5cqh,calc((max(0px,(100cqw_-_90rem)_/_2)_+_16.5rem)_/_0.24))]">
           <Image
             src="/images/home/hero.png"
             alt="A passenger sits back in a quiet car cabin."
@@ -373,7 +374,7 @@ function Hero() {
           />
         </div>
       </div>
-      <h1 className="relative flex flex-col pt-14 type-h2 text-ink [--text-h2--letter-spacing:0.05em] lg:pt-[6.745rem] lg:[--text-h2:2.023rem]">
+      <h1 className="relative mx-auto flex w-full max-w-page flex-col pt-14 type-h2 text-ink [--text-h2--letter-spacing:0.05em] lg:pt-[6.745rem] lg:[--text-h2:2.023rem]">
         <span className="pl-[calc(var(--spacing-inset)+2.75rem)] lg:pl-[9.4275rem]">
           sensing
         </span>
@@ -395,7 +396,6 @@ function Hero() {
 function SectionIntro({
   number,
   title,
-  inset,
   numberColumn,
   paddingTop,
   numberOffset = "0",
@@ -404,8 +404,6 @@ function SectionIntro({
 }: {
   number: string;
   title: string;
-  /** Left edge of the rule and number. */
-  inset: string;
   /** Distance from the number to the heading. */
   numberColumn: string;
   /** Space between the rule and the heading. */
@@ -417,10 +415,9 @@ function SectionIntro({
 }) {
   return (
     <div
-      className="px-inset lg:pr-0 lg:pl-(--inset)"
+      className="px-inset lg:pr-gutter lg:pl-content"
       style={
         {
-          "--inset": inset,
           "--number-column": numberColumn,
           "--pad": paddingTop,
           "--number-offset": numberOffset,
@@ -429,7 +426,7 @@ function SectionIntro({
       }
     >
       <div className="h-px bg-rule lg:h-[0.052rem]" />
-      <div className="flex flex-col gap-4 pt-5 lg:grid lg:grid-cols-[var(--number-column)_1fr] lg:gap-0 lg:pt-(--pad) lg:pr-gutter">
+      <div className="flex flex-col gap-4 pt-5 lg:grid lg:grid-cols-[var(--number-column)_1fr] lg:gap-0 lg:pt-(--pad)">
         <p className="type-h3 text-ink-strong lg:mt-(--number-offset)">
           {number}
         </p>
@@ -459,17 +456,17 @@ function TechnologyCard({
     <li className="flex snap-start">
       <Link
         href={href}
-        className={`group flex flex-col lg:w-[28.055rem] ${cardWidth} ${caption}`}
+        className={`group flex flex-col ${cardWidth} ${caption}`}
       >
-        <div className="relative isolate aspect-[28.055/28.179] overflow-hidden lg:aspect-auto lg:h-[28.179rem]">
+        <div className="relative isolate aspect-[28.055/28.179] overflow-hidden">
           {children}
         </div>
-        <div className="flex flex-1 flex-col px-5 pt-5 pb-7 text-ink-strong lg:h-[10.955rem] lg:flex-none lg:pt-[1.334rem] lg:pr-[2.731rem] lg:pb-0 lg:pl-[1.5206rem]">
+        <div className="flex flex-1 flex-col px-5 pt-5 pb-7 text-ink-strong lg:px-6 lg:pt-6 lg:pb-8">
           <span className="flex items-start gap-[0.875rem]">
             <span className="type-h3">{title}</span>
             <ArrowCircle className="transition-transform group-hover:translate-x-1" />
           </span>
-          <span className="mt-4 type-lead text-ink lg:mt-[1.598rem] lg:[--text-lead:1.2414rem]">
+          <span className="mt-4 type-lead text-ink lg:mt-5 lg:[--text-lead:1.125rem] lg:leading-[1.25]">
             {description}
           </span>
         </div>

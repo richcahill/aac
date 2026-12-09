@@ -49,9 +49,10 @@
   --spacing-gutter: 2.5rem; /* header and footer side inset */
   --spacing-header: 6rem; /* header height; Figma draws 8.875rem, tightened to bring the page up */
   --spacing-inset: 5rem; /* hero and content side inset */
+  --spacing-content: 12.25rem; /* desktop: left edge of body content, in from the hero words */
   --spacing-bar: 4.625rem; /* tile caption bar height */
   --spacing-arrow: 1.75rem; /* circled arrow diameter */
-  --container-page: 90rem; /* max-w-page: the 1440 frame; its pixel cap is --page-max in globals.css */
+  --container-page: 90rem; /* max-w-page: the frame; its pixel cap is --page-max in globals.css */
 }
 
 /*

@@ -5,23 +5,25 @@
 @layer base {
   /*
    * The design is drawn on a 1440px frame and every size is in rem, so on
-   * desktop the root size tracks the viewport: 1rem = 1/90 of the width.
-   * The frame then scales as a whole from 1024px up to --page-max, where
-   * it stops growing: 1rem is 16px there, so the design sits at its drawn
-   * size and `max-w-page` (90rem) centres it on anything wider. Every page
-   * wraps its content in `mx-auto w-full max-w-page`; backdrops and footer
-   * textures sit outside that and stay full-bleed. To change the widest
-   * the site gets, change --page-max alone.
+   * desktop the root size tracks the viewport. The frame is drawn at 90%
+   * of Figma's scale: 1rem = 1/100 of the width, so the 90rem column
+   * (`max-w-page`) takes nine tenths of the window and sits centred, and
+   * type is a tenth smaller than the board draws it. It stops growing at
+   * --page-max, and stops shrinking at 11px (a 990px column) so a 1024px
+   * window still reads. Every page wraps its content in
+   * `mx-auto w-full max-w-page`; heroes, backdrops and footer textures sit
+   * outside that and run full-bleed. To change the widest the column
+   * gets, change --page-max alone.
    * Below 1024px the root stays at 16px and the layout stacks; the type
    * and insets for that range are set in tokens.css.
    */
   :root {
-    --page-max: 1440px;
+    --page-max: 1296px;
   }
 
   @media (min-width: 64rem) {
     html {
-      font-size: min(100vw / 90, var(--page-max) / 90);
+      font-size: clamp(11px, 100vw / 100, var(--page-max) / 90);
     }
   }
 
