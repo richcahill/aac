@@ -62,6 +62,22 @@ const solutions = [
     card: "bg-[#e7e6e6]",
     opacity: "",
   },
+  {
+    title: "Automotive",
+    href: "/solutions/automotive",
+    image: "/images/solutions/automotive-3.jpg",
+    position: "50% 50%",
+    card: "bg-[#e0dede]",
+    opacity: "",
+  },
+  {
+    title: "AI Infrastructure",
+    href: "/solutions/ai-infrastructure",
+    image: "/images/solutions/ai-infrastructure-hero.jpg",
+    position: "50% 50%",
+    card: "bg-[#d4d0d0]",
+    opacity: "",
+  },
 ];
 
 export default function Home() {
