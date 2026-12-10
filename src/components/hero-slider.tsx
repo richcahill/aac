@@ -217,7 +217,7 @@ export function HeroSlider() {
       <div
         role="group"
         aria-label="Choose a photo"
-        className="absolute right-0 bottom-0 flex gap-1"
+        className="absolute right-4 bottom-4 flex gap-1 lg:right-5 lg:bottom-5"
         style={{ color: slide.ink, transition: `color ${FADE}ms` }}
       >
         {slides.map((item, index) => (
