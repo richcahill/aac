@@ -53,3 +53,13 @@
     translate: 0 -0.25rem;
   }
 }
+
+/*
+ * Links to pages that do not exist yet. A text link is greyed whole; a link
+ * that wraps a picture keeps the picture and greys only its words and arrow.
+ */
+[data-dead]:not(:has(img)),
+[data-dead]:has(img) :is(span, p, svg):not(:has(img)) {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
