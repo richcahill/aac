@@ -19,17 +19,13 @@ import { DitheredImage } from "@/components/dithered-image";
  * (`--spacing-content`) and one right edge (the column less the gutter);
  * and the tiles are sized so three fill that width exactly.
  *
- * Type on this frame is drawn about 2.4% larger than the board's text
- * styles (H2 at 65.5 rather than 64, and so on), so the frame overrides
- * the type tokens below instead of changing them for every page.
+ * Type comes from the site's scale, not the frame's own sizes, which
+ * sit a few percent off it.
  *
  * All of that holds from 1024px up (the `lg` classes). Below it there is
  * no Figma frame: the sections stack at the page inset, the card rows
  * swipe, and type and insets come from the small-screen tokens.
  */
-const frameType =
-  "lg:[--text-h2:2.0483rem] lg:[--text-h3:1.406rem] lg:[--text-lead:1.271rem]";
-
 /*
  * Card width. Below the desktop frame: most of a phone, capped for
  * tablets. On it: a third of the content width (90 - 12.25 - 2.5rem),
@@ -82,20 +78,18 @@ const solutions = [
 
 export default function Home() {
   return (
-    <PageShell theme="optics" backdrop={<Backdrop />} className={frameType}>
+    <PageShell theme="optics" backdrop={<Backdrop />}>
       <HeroSlider />
 
       <PageColumn>
         <section className="mt-9 px-inset lg:mt-8 lg:pr-gutter lg:pl-content">
-          <p className="max-w-[40rem] type-intro text-ink lg:max-w-[67.4rem] lg:[--text-lead:1.2839rem]">
+          <p className="max-w-[40rem] type-intro text-pretty text-ink lg:max-w-[67.4rem]">
             We see changes coming. With ambitious innovators, we turn undefined
             problems into tangible products and experiences that shape how
             people work, live and play.
             <br />
             <br />
-            <span className="tracking-[0.03em]">
-              Bring us your engineering problem.
-            </span>
+            <span>Bring us your engineering problem.</span>
           </p>
           <Link
             href="/contact"
@@ -180,8 +174,7 @@ export default function Home() {
                 description={
                   <>
                     Micro speakers, MEMS microphones and tuning, from a
-                    phone&apos;s earpiece <br className="max-lg:hidden" />
-                    to a 32-speaker car cabin.
+                    phone&apos;s earpiece to a 32-speaker car cabin.
                   </>
                 }
               >
@@ -272,7 +265,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mt-24 mb-24 px-inset md:pl-[42%] lg:mt-32 lg:mb-36 lg:px-0 lg:pl-[57.625rem] lg:[--text-h2:2rem]">
+        <section className="mt-24 mb-24 px-inset md:pl-[42%] lg:mt-32 lg:mb-36 lg:px-0 lg:pl-[57.625rem]">
           <ClosingCta problem="engineering" gap="1.211rem" />
         </section>
       </PageColumn>
@@ -379,7 +372,7 @@ function SectionIntro({
         </p>
         <div className="flex max-w-[38rem] flex-col gap-4 lg:max-w-(--lead-width) lg:gap-[1.357rem]">
           <h2 className="type-h2 text-ink lg:whitespace-nowrap">{title}</h2>
-          <p className="type-lead text-ink">{children}</p>
+          <p className="type-lead text-pretty text-ink">{children}</p>
         </div>
       </div>
     </div>
@@ -413,9 +406,7 @@ function TechnologyCard({
             <span className="type-h3">{title}</span>
             <ArrowCircle className="transition-transform group-hover:translate-x-1" />
           </span>
-          <span className="mt-4 type-lead text-ink lg:mt-5 lg:[--text-lead:1.125rem] lg:leading-[1.25]">
-            {description}
-          </span>
+          <span className="mt-4 type-body text-ink lg:mt-5">{description}</span>
         </div>
       </Link>
     </li>

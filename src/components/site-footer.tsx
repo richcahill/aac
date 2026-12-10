@@ -88,7 +88,7 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
           }
         />
         {compact ? (
-          <p className="mt-[1.49rem] flex flex-col self-start font-mono text-[0.908rem] leading-[1.08] tracking-[0.05em]">
+          <p className="mt-[1.49rem] flex flex-col self-start font-mono text-small leading-heading tracking-mono">
             <span>sensing</span>
             <span className="mt-[0.364rem] pl-[2.6rem] lg:pl-[3.699rem]">
               what’s
@@ -98,7 +98,7 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
             </span>
           </p>
         ) : (
-          <p className="flex flex-col font-mono text-[0.9375rem] leading-[1.08] tracking-[0.05em] lg:text-[1.125rem]">
+          <p className="flex flex-col font-mono text-body leading-heading tracking-mono">
             <span>sensing</span>
             <span className="pl-[2.5em]">what’s</span>
             <span className="pl-[5em]">next</span>

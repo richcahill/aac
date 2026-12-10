@@ -182,7 +182,7 @@ export function HeroSlider() {
          * block keeps clear of the hero's foot when the window is short.
          */}
         <h1
-          className="type-h2 [--text-h2--letter-spacing:0.05em] lg:[--text-h2:2.023rem]"
+          className="type-h2"
           style={
             {
               color: slide.ink,

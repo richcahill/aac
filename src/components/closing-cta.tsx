@@ -18,7 +18,7 @@ export function ClosingCta({
   return (
     <div className="flex flex-col items-start" style={{ gap }}>
       <h2
-        className={`type-h2 text-ink ${size === "large" ? "lg:[--text-h2:2.5625rem]" : ""}`}
+        className={`type-h2 text-ink ${size === "large" ? "lg:[--text-h2:var(--text-h1)]" : ""}`}
       >
         Bring us your
         <br />
@@ -26,7 +26,7 @@ export function ClosingCta({
       </h2>
       <TextLink
         href={href}
-        className={size === "large" ? "lg:[--text-body:1.28rem]" : ""}
+        className={size === "large" ? "lg:[--text-body:var(--text-lead)]" : ""}
       >
         Start a conversation
       </TextLink>

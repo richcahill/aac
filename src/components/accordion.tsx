@@ -24,7 +24,7 @@ export function AccordionItem({
         <span className="flex-1 type-body-strong">{title}</span>
         <span
           aria-hidden
-          className="font-sans text-[1.75rem] leading-none text-ink transition-transform rotate-90 group-open:-rotate-90"
+          className="font-sans text-title leading-none text-ink transition-transform rotate-90 group-open:-rotate-90"
         >
           {">"}
         </span>

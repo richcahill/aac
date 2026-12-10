@@ -44,7 +44,7 @@ const groups: {
     prefix: "--font-",
     title: "Typefaces",
     preview: (token) => (
-      <p className="text-3xl" style={{ fontFamily: token.value }}>
+      <p className="text-h2" style={{ fontFamily: token.value }}>
         Sound, at every scale.
       </p>
     ),
@@ -65,6 +65,16 @@ const groups: {
       <div className="h-4 bg-ink" style={{ width: token.value }} />
     ),
   },
+];
+
+/** The steps of the type scale, largest first, and the styles on each. */
+const scale = [
+  { token: "--step-4", use: "h1" },
+  { token: "--step-3", use: "h2" },
+  { token: "--step-2", use: "title" },
+  { token: "--step-1", use: "h3, lead, intro" },
+  { token: "--step-0", use: "body, button" },
+  { token: "--step--1", use: "small, label" },
 ];
 
 export default function DesignSystemPage() {
@@ -90,6 +100,34 @@ export default function DesignSystemPage() {
           </p>
         </header>
 
+        <Section title="Modular scale">
+          <p className="max-w-[60ch] type-body">
+            Every text size is one of six steps. Each step is the one before it
+            times a single ratio: 1.25 on desktop, 1.2 on tablets and 1.175 on
+            phones, from a body size of 17px (16px below desktop). Resize the
+            window to see the steps change.
+          </p>
+          <ul className="flex flex-col gap-5">
+            {scale.map((step) => (
+              <li
+                key={step.token}
+                className="grid grid-cols-[12rem_1fr] items-baseline gap-6"
+              >
+                <span className="flex flex-col gap-1">
+                  <code className="font-mono text-small">{step.token}</code>
+                  <span className="type-small opacity-60">{step.use}</span>
+                </span>
+                <p
+                  className="truncate font-mono font-medium tracking-mono"
+                  style={{ fontSize: `var(${step.token})` }}
+                >
+                  sensing what’s next
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         {groups.map((group) => {
           const members = tokens.filter((t) => t.name.startsWith(group.prefix));
           if (members.length === 0) return null;
@@ -114,7 +152,7 @@ export default function DesignSystemPage() {
                 key={type.name}
                 className="grid grid-cols-[12rem_1fr] items-baseline gap-6"
               >
-                <code className="font-mono text-xs">{type.name}</code>
+                <code className="font-mono text-small">{type.name}</code>
                 <p style={type.style}>Bring us your sound problem.</p>
               </li>
             ))}
@@ -142,7 +180,7 @@ export default function DesignSystemPage() {
                       title={`${token.name}: ${token.value}`}
                     >
                       <Swatch value={token.value} small />
-                      <p className="mt-1 truncate font-mono text-[0.625rem]">
+                      <p className="mt-1 truncate font-mono text-label">
                         {token.name.replace("--theme-", "")}
                       </p>
                     </li>
@@ -249,7 +287,7 @@ export default function DesignSystemPage() {
                         className="object-contain"
                       />
                     </div>
-                    <code className="truncate font-mono text-[0.625rem]">
+                    <code className="truncate font-mono text-label">
                       {src.replace("/images/", "")}
                     </code>
                   </li>
@@ -287,7 +325,7 @@ function Specimen({
 }) {
   return (
     <figure className="flex flex-col gap-2">
-      <figcaption className="font-mono text-xs">{name}</figcaption>
+      <figcaption className="font-mono text-small">{name}</figcaption>
       <div className="bg-surface">{children}</div>
     </figure>
   );
@@ -304,7 +342,7 @@ function Swatch({ value, small = false }: { value: string; small?: boolean }) {
 
 function TokenLabel({ token }: { token: Token }) {
   return (
-    <div className="font-mono text-xs">
+    <div className="font-mono text-small">
       <div>{token.name}</div>
       <div className="opacity-60">{token.value}</div>
     </div>

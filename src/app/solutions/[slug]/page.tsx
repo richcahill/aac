@@ -90,7 +90,7 @@ export default async function SolutionPage({
       <PageColumn>
         <section className="mt-10 px-inset text-ink lg:mt-16">
           <p className="type-label">Our {solution.name} solutions</p>
-          <h2 className="mt-3 font-sans text-h2 font-medium tracking-[0.03em] lg:mt-4 lg:text-h1">
+          <h2 className="mt-3 font-sans text-h2 font-medium tracking-mono lg:mt-4 lg:text-h1">
             {solution.heading}
           </h2>
           <p className="mt-4 max-w-[40rem] type-body lg:max-w-[48rem]">
