@@ -238,6 +238,30 @@ export default function Home() {
                 </div>
               </TechnologyCard>
               <TechnologyCard
+                title="Haptics"
+                href="/technologies/haptics"
+                caption="bg-[#dcdedc]"
+                description="Linear motors, driver chips and the RichTap design tools and engine, engineered from signal to sensation."
+              >
+                {/* White card, the brushed plate, then the fingerprints printed over both. */}
+                <div className="absolute inset-0 bg-white" />
+                <div className="absolute top-[24.229%] left-[23.008%] h-[52.532%] w-[53.983%]">
+                  <Image
+                    src="/images/home/haptics-product.png"
+                    alt=""
+                    fill
+                    sizes="(min-width: 64rem) 18vw, 16rem"
+                    className="object-fill"
+                  />
+                </div>
+                <Dithered
+                  src="/images/home/haptics-texture.png"
+                  fit="cover"
+                  className="opacity-30 mix-blend-multiply"
+                  dither={{ steps: 4, drift: 0.02 }}
+                />
+              </TechnologyCard>
+              <TechnologyCard
                 title="Thermal"
                 href="/technologies/thermal"
                 caption="bg-[#e4c7a4]"
@@ -372,7 +396,9 @@ function SectionIntro({
         </p>
         <div className="flex max-w-[38rem] flex-col gap-4 lg:max-w-(--lead-width) lg:gap-[1.357rem]">
           <h2 className="type-h2 text-ink lg:whitespace-nowrap">{title}</h2>
-          <p className="max-w-[62ch] type-body text-pretty text-ink">{children}</p>
+          <p className="max-w-[62ch] type-body text-pretty text-ink">
+            {children}
+          </p>
         </div>
       </div>
     </div>
