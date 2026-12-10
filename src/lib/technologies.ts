@@ -12,6 +12,8 @@ export type Product = {
   description: string;
   specs: string[];
   image: { src: string; width: number; height: number };
+  /** Print the image onto the page (Figma "multiply") instead of over it. */
+  multiply?: boolean;
   /** Where a feature's image sits in its panel: left, top, width in rem. */
   box?: [number, number, number];
 };
@@ -43,6 +45,8 @@ export type Technology = {
   name: string;
   /** Second line of the landing page title. */
   strapline: string;
+  /** Spec pages: tint and strength of the title band and closing textures. */
+  spec?: { band: [string, number]; lower: [string, number] };
   lead: string;
   /** "Bring us your … problem." */
   problem: string;
@@ -423,6 +427,7 @@ export const technologies: Technology[] = [
   },
   {
     slug: "thermal",
+    spec: { band: ["#8a3a10", 0.95], lower: ["#7a2a05", 0] },
     name: "Thermal",
     strapline: "Heat, at every scale.",
     lead: "Ultra-thin vapour chambers, micro fans, liquid cold plates and coolant distribution units, engineered from chip to rack to keep phones, laptops and servers running cool. Built for a future where AI runs everywhere, from the pocket to the data centre.",
@@ -467,7 +472,82 @@ export const technologies: Technology[] = [
           height: 2026,
         },
         tone: 1,
-        categories: [],
+        categories: [
+          {
+            title: "Vapour chambers",
+            icon: 0,
+            products: [
+              {
+                name: "FCCL vapour chamber",
+                description:
+                  "A copper vapour chamber made from flexible copper clad laminate, shaped around the device to spread heat away from the chip. 0.50mm thick, 5W heat dissipation capacity.",
+                specs: [
+                  "Ultra-Thin SUS VC · 0.25mm · 3W",
+                  "FCCL VC · 0.50mm · 5W",
+                  "Aluminium-Copper Composite VC · 0.41mm · up to 10W",
+                ],
+                image: {
+                  src: "/images/thermal/hardware/vc-fccl-feature.png",
+                  width: 1673,
+                  height: 1148,
+                },
+                multiply: true,
+                box: [37.75, 2.3, 52.25],
+              },
+              {
+                name: "Ultra-Thin SUS VC",
+                description:
+                  "Stainless-steel chamber formed from 0.03mm sheet, at 0.25mm overall the thinnest of the three.",
+                specs: [
+                  "Ultrapure water working fluid",
+                  "3W heat dissipation",
+                  "70.55 × 56.64 × 0.25mm",
+                ],
+                image: {
+                  src: "/images/thermal/hardware/vc-sus.png",
+                  width: 313,
+                  height: 470,
+                },
+                multiply: true,
+              },
+              {
+                name: "FCCL VC",
+                description:
+                  "Flexible copper clad laminate chamber, contoured to the device layout.",
+                specs: [
+                  "Ultrapure water working fluid",
+                  "5W heat dissipation",
+                  "96.56 × 55.2 × 0.50mm",
+                ],
+                image: {
+                  src: "/images/thermal/hardware/vc-fccl.png",
+                  width: 268,
+                  height: 402,
+                },
+                multiply: true,
+              },
+              {
+                name: "Aluminium-Copper Composite VC",
+                description:
+                  "Large-format Al/Cu chamber with a C1020 copper mesh wick, carrying the highest load of the three.",
+                specs: [
+                  "Ultrapure water working fluid",
+                  "Up to 10W heat dissipation",
+                  "138.83 × [TBC] × 0.41mm",
+                ],
+                image: {
+                  src: "/images/thermal/hardware/vc-composite.png",
+                  width: 287,
+                  height: 430,
+                },
+                multiply: true,
+              },
+            ],
+          },
+          { title: "Micro fans", icon: 1, products: [] },
+          { title: "Cold plates", icon: 2, products: [] },
+          { title: "Connectors and manifolds", icon: 3, products: [] },
+        ],
       },
       {
         slug: "systems",

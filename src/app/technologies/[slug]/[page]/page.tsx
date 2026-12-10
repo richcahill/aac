@@ -99,7 +99,7 @@ function Feature({ product }: { product: Product }) {
         width={product.image.width}
         height={product.image.height}
         sizes="(min-width: 64rem) 52vw, 100vw"
-        className="h-auto w-full lg:absolute lg:top-(--top) lg:left-[calc(var(--left)_-_var(--spacing-gutter))] lg:w-(--width) lg:max-w-none"
+        className={`h-auto w-full lg:absolute lg:top-(--top) lg:left-[calc(var(--left)_-_var(--spacing-gutter))] lg:w-(--width) lg:max-w-none ${product.multiply ? "mix-blend-multiply" : ""}`}
       />
     </div>
   );
@@ -114,7 +114,7 @@ function ProductCard({ product }: { product: Product }) {
           alt={product.name}
           fill
           sizes="10rem"
-          className="object-contain"
+          className={`object-contain ${product.multiply ? "mix-blend-multiply" : ""}`}
         />
       </div>
       <div className="flex flex-col items-start lg:max-w-[14rem]">
@@ -139,6 +139,8 @@ export default async function SpecPage({
   const found = getTechnologyPage(slug, pageSlug);
   if (!found) notFound();
   const { technology, page } = found;
+  const [bandTint, bandOpacity] = technology.spec?.band ?? ["#6e6436", 0.25];
+  const [lowerTint, lowerOpacity] = technology.spec?.lower ?? ["#6b5a1e", 0.7];
 
   return (
     <PageShell
@@ -155,8 +157,9 @@ export default async function SpecPage({
           {/* The title band's texture, which runs up behind the header. */}
           <TintedTexture
             src={`/images/${technology.slug}/texture-overlay.png`}
-            tint="#6e6436"
-            className="inset-x-0 top-0 h-(--band) opacity-25"
+            tint={bandTint}
+            className="inset-x-0 top-0 h-(--band)"
+            style={{ opacity: bandOpacity }}
           />
         </>
       }
@@ -216,8 +219,9 @@ export default async function SpecPage({
       <section className="relative">
         <TintedTexture
           src={`/images/${technology.slug}/hardware/texture-lower.png`}
-          tint="#6b5a1e"
-          className="inset-0 opacity-70"
+          tint={lowerTint}
+          className="inset-0"
+          style={{ opacity: lowerOpacity }}
         />
         <div className="relative mx-auto w-full max-w-page px-inset pt-20 pb-24 lg:pt-[4.2rem] lg:pb-[3.8rem] lg:pl-[58rem]">
           <ClosingCta problem={technology.problem} gap="1.3rem" size="large" />
