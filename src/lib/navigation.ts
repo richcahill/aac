@@ -66,7 +66,7 @@ export const primaryNav: NavItem[] = [
     groups: [
       {
         heading: "Markets",
-        columns: 3,
+        columns: 2,
         links: solutions.map((solution) => ({
           label: solution.name,
           href: `/solutions/${solution.slug}`,
@@ -78,25 +78,22 @@ export const primaryNav: NavItem[] = [
   },
   {
     label: "Technologies",
-    groups: technologies.map((technology) => ({
-      heading: technology.name,
-      links: [
-        {
-          label: "Overview",
+    groups: [
+      {
+        heading: "Technologies",
+        columns: 2,
+        links: technologies.map((technology) => ({
+          label: technology.name,
           href: `/technologies/${technology.slug}`,
           description: technology.strapline,
-        },
-        ...technology.pages.map((page) => ({
-          label: page.name,
-          href: `/technologies/${technology.slug}/${page.slug}`,
         })),
-      ],
-    })),
+      },
+    ],
     footer: { label: "All technologies", href: "/technologies" },
   },
   {
     label: "Sub-brands",
-    groups: [{ heading: "Our brands", columns: 3, links: brands }],
+    groups: [{ heading: "Our brands", columns: 2, links: brands }],
   },
   { label: "Investors", href: "/investors" },
   { label: "News", href: "/news" },

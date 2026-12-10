@@ -6,9 +6,9 @@ import type { NavItem } from "@/lib/navigation";
 
 /*
  * The primary nav from 1024px up. Labels with a panel open it on hover,
- * focus or click: one sheet under the header holding that section's links
- * in columns, with a link to the section's own page at its foot. Moving
- * along the labels swaps the sheet's contents without closing it.
+ * focus or click: a compact sheet under the label holding that section's
+ * links in two columns, with a link to the section's own page at its foot.
+ * Moving along the labels slides the sheet across and swaps its contents.
  */
 export function SiteNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -18,8 +18,21 @@ export function SiteNav({ items }: { items: NavItem[] }) {
   const root = useRef<HTMLElement>(null);
   const id = useId();
 
+  // Where the sheet starts: under the label that opened it.
+  const [x, setX] = useState(0);
+
   const show = (index: number) => {
     window.clearTimeout(closing.current);
+    const trigger = root.current?.querySelector<HTMLElement>(
+      `[data-trigger="${index}"]`,
+    );
+    const frame = root.current?.offsetParent;
+    if (trigger && frame) {
+      setX(
+        trigger.getBoundingClientRect().left -
+          frame.getBoundingClientRect().left,
+      );
+    }
     setShown(index);
     setOpen(index);
   };
@@ -103,7 +116,8 @@ export function SiteNav({ items }: { items: NavItem[] }) {
         id={id}
         inert={open === null}
         onMouseEnter={() => window.clearTimeout(closing.current)}
-        className={`absolute inset-x-[2.7025rem] top-full z-30 -mt-3 pt-1 transition-[opacity,translate,visibility] duration-200 ease-out ${
+        style={{ "--x": `${x}px` } as React.CSSProperties}
+        className={`absolute top-full left-[clamp(2.7025rem,calc(var(--x)_-_1.5rem),calc(100%_-_2.7025rem_-_var(--sheet)))] z-30 -mt-3 w-(--sheet) pt-1 transition-[opacity,translate,visibility,left] duration-200 ease-out [--sheet:36rem] ${
           open === null
             ? "invisible -translate-y-1 opacity-0"
             : "visible translate-y-0 opacity-100"
