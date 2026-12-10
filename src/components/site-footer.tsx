@@ -62,7 +62,7 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
         </div>
       ) : (
         <div aria-hidden className="absolute inset-0 [container-type:size]">
-          <div className="absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 -rotate-90 opacity-60 mix-blend-multiply">
+          <div className="absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 -rotate-90 opacity-90 mix-blend-multiply">
             <Image
               src={src}
               alt=""
@@ -70,6 +70,8 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
               sizes="100vw"
               className="object-cover"
             />
+            {/* Prints the streaks in brown, as the design's colour burn does. */}
+            <div className="absolute inset-0 bg-[#5c3d0c] mix-blend-screen" />
           </div>
         </div>
       )}

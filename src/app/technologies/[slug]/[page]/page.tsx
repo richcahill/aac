@@ -59,15 +59,32 @@ function Specs({ items, className }: { items: string[]; className: string }) {
   );
 }
 
+/*
+ * The feature: text on the left, and from 1024px up the product placed
+ * where the frame has it (left, top and width, measured from the panel's
+ * top-left corner).
+ */
 function Feature({ product }: { product: Product }) {
+  const [left, top, width] = product.box ?? [38.75, 3.3, 48.1];
+  const height = top + (width * product.image.height) / product.image.width;
   return (
-    <div className="flex flex-col gap-8 pt-8 text-ink lg:grid lg:grid-cols-[minmax(0,1fr)_58%] lg:items-start lg:gap-10 lg:pt-10">
-      <div className="lg:pt-[3.9rem] lg:pl-[1.3rem]">
+    <div
+      className="flex flex-col gap-8 pt-8 text-ink lg:relative lg:block lg:min-h-(--height) lg:pt-[4.28rem]"
+      style={
+        {
+          "--height": `${height}rem`,
+          "--left": `${left}rem`,
+          "--top": `${top}rem`,
+          "--width": `${width}rem`,
+        } as React.CSSProperties
+      }
+    >
+      <div className="lg:w-[31rem] lg:pl-[1.3rem]">
         <p className="type-label">Feature</p>
-        <h2 className="mt-4 type-h1 lg:mt-7">{product.name}</h2>
-        <p className="mt-5 max-w-[31rem] type-body lg:mt-7">
-          {product.description}
-        </p>
+        <h2 className="mt-4 type-h1 lg:mt-[1.1rem] lg:whitespace-nowrap">
+          {product.name}
+        </h2>
+        <p className="mt-5 type-body lg:mt-[1.6rem]">{product.description}</p>
         <Specs
           items={product.specs}
           className="mt-5 pl-[1.6em] type-body lg:mt-6"
@@ -82,7 +99,7 @@ function Feature({ product }: { product: Product }) {
         width={product.image.width}
         height={product.image.height}
         sizes="(min-width: 64rem) 52vw, 100vw"
-        className="h-auto w-full"
+        className="h-auto w-full lg:absolute lg:top-(--top) lg:left-[calc(var(--left)_-_var(--spacing-gutter))] lg:w-(--width) lg:max-w-none"
       />
     </div>
   );
@@ -90,17 +107,17 @@ function Feature({ product }: { product: Product }) {
 
 function ProductCard({ product }: { product: Product }) {
   return (
-    <li className="flex items-start gap-5 text-ink lg:gap-6">
-      <div className="relative aspect-square w-[34%] max-w-[10.7rem] shrink-0">
+    <li className="flex items-start gap-5 text-ink lg:gap-[1.5rem]">
+      <div className="relative aspect-[4/5] w-[34%] max-w-[9.6rem] shrink-0 lg:mr-[1.6rem] lg:w-[8rem]">
         <Image
           src={product.image.src}
           alt={product.name}
           fill
-          sizes="11rem"
+          sizes="10rem"
           className="object-contain"
         />
       </div>
-      <div className="flex flex-col items-start">
+      <div className="flex flex-col items-start lg:max-w-[14rem]">
         <h3 className="type-small-strong">{product.name}</h3>
         <p className="mt-3 type-small lg:mt-4">{product.description}</p>
         <Specs
@@ -138,16 +155,19 @@ export default async function SpecPage({
           {/* The title band's texture, which runs up behind the header. */}
           <TintedTexture
             src={`/images/${technology.slug}/texture-overlay.png`}
-            className="inset-x-0 top-0 h-(--band) opacity-30"
+            tint="#6e6436"
+            className="inset-x-0 top-0 h-(--band) opacity-25"
           />
         </>
       }
-      className="[--band:15.5rem] lg:[--band:24.5rem]"
+      className="[--band:15.5rem] lg:[--band:25.2rem]"
     >
-      <h1 className="mx-auto flex h-[calc(var(--band)_-_var(--head))] flex-col justify-center pb-6 type-h2 text-ink-strong lg:pb-12 [--head:var(--spacing-header)]">
-        <span>{technology.name}</span>
-        <span className="pl-[1.75em]">{page.name}</span>
-      </h1>
+      <PageColumn>
+        <h1 className="mx-auto flex h-[calc(var(--band)_-_var(--spacing-header))] flex-col justify-center pb-6 type-h2 text-ink-strong lg:mx-0 lg:justify-start lg:pt-[6.5rem] lg:pb-0 lg:pl-[39.1rem]">
+          <span>{technology.name}</span>
+          <span className="pl-[1.75em]">{page.name}</span>
+        </h1>
+      </PageColumn>
 
       <PageColumn>
         {page.categories.length > 0 ? (
@@ -170,7 +190,7 @@ export default async function SpecPage({
                     <>
                       <Feature product={feature} />
                       {rest.length > 0 && (
-                        <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-8 lg:px-[2.4rem]">
+                        <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-[5.5rem] lg:grid-cols-[27.7rem_27.9rem_1fr] lg:gap-0 lg:pl-[2.3rem]">
                           {rest.map((product) => (
                             <ProductCard key={product.name} product={product} />
                           ))}
@@ -196,10 +216,11 @@ export default async function SpecPage({
       <section className="relative">
         <TintedTexture
           src={`/images/${technology.slug}/hardware/texture-lower.png`}
-          className="inset-0 opacity-40"
+          tint="#6b5a1e"
+          className="inset-0 opacity-70"
         />
-        <div className="relative mx-auto w-full max-w-page px-inset pt-20 pb-24 lg:pt-[4.2rem] lg:pb-[5rem] lg:pl-[58rem]">
-          <ClosingCta problem={technology.problem} gap="1.25rem" />
+        <div className="relative mx-auto w-full max-w-page px-inset pt-20 pb-24 lg:pt-[4.2rem] lg:pb-[3.8rem] lg:pl-[58rem]">
+          <ClosingCta problem={technology.problem} gap="1.3rem" size="large" />
         </div>
       </section>
     </PageShell>

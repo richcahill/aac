@@ -12,6 +12,8 @@ export type Product = {
   description: string;
   specs: string[];
   image: { src: string; width: number; height: number };
+  /** Where a feature's image sits in its panel: left, top, width in rem. */
+  box?: [number, number, number];
 };
 
 export type Category = {
@@ -54,10 +56,32 @@ export type Technology = {
     /** How far it starts below the top of the right column. */
     offset: string;
   };
-  /** Texture printed behind the closing block. */
-  texture: string;
-  /** Column that carries the closing block. */
-  closing: "left" | "right";
+  /** Frame offsets from the top of the page, in rem. */
+  hero: { title: number; mosaic: number };
+  /** Width of the left mosaic column in the 90rem frame. */
+  split: number;
+  /** Texture printed across the foot of the mosaic, behind the tiles. */
+  texture?: {
+    src: string;
+    /** Colour of the marks, or "light" to print them in white. */
+    tint: string;
+    height: string;
+    opacity: number;
+    /** Across the page, or only under the closing block's column. */
+    span: "full" | "column";
+  };
+  closing: {
+    /** Column that carries the closing block. */
+    column: "left" | "right";
+    /** Its inset from that column's left edge. */
+    inset: string;
+    /** Its drop below the last tile of that column. */
+    drop: string;
+    /** The word used here, when the frame differs from the lead. */
+    problem?: string;
+  };
+  /** Space between the foot of the longer column and the footer. */
+  tail: string;
   /** A photo without a caption that ends the right column. */
   extra?: { src: string; width: number; height: number };
   /** In mosaic order: even entries on the right, odd on the left. */
@@ -81,8 +105,17 @@ export const technologies: Technology[] = [
       share: "67.4%",
       offset: "0rem",
     },
-    texture: "/images/acoustics/texture-lower.png",
-    closing: "right",
+    hero: { title: 15.47, mosaic: 38.75 },
+    split: 45.1,
+    texture: {
+      src: "/images/acoustics/texture-lower.png",
+      tint: "#6b5a1e",
+      height: "53.2rem",
+      opacity: 1,
+      span: "column",
+    },
+    closing: { column: "right", inset: "15.47rem", drop: "29.5rem" },
+    tail: "7.2rem",
     pages: [
       {
         slug: "hardware",
@@ -109,6 +142,7 @@ export const technologies: Technology[] = [
                   width: 1303,
                   height: 751,
                 },
+                box: [38.75, 3.3, 48.1],
               },
               {
                 name: "Classic-Level SLS",
@@ -160,6 +194,7 @@ export const technologies: Technology[] = [
                   width: 1420,
                   height: 1120,
                 },
+                box: [40.6, 4.9, 44.4],
               },
               {
                 name: "MEMS Voice Pickup Unit · AAZ71",
@@ -266,8 +301,10 @@ export const technologies: Technology[] = [
       share: "61%",
       offset: "10.3rem",
     },
-    texture: "/images/optics/texture.png",
-    closing: "left",
+    hero: { title: 13.78, mosaic: 32.34 },
+    split: 45.28,
+    closing: { column: "left", inset: "6.8rem", drop: "15.6rem" },
+    tail: "8.1rem",
     pages: [
       {
         slug: "hardware",
@@ -321,8 +358,17 @@ export const technologies: Technology[] = [
       share: "61.8%",
       offset: "8.9rem",
     },
-    texture: "/images/haptics/texture-lower.png",
-    closing: "right",
+    hero: { title: 15.47, mosaic: 33.4 },
+    split: 44.375,
+    texture: {
+      src: "/images/haptics/texture-lower.png",
+      tint: "light",
+      height: "45rem",
+      opacity: 0.8,
+      span: "full",
+    },
+    closing: { column: "right", inset: "13.7rem", drop: "11.2rem" },
+    tail: "11.3rem",
     pages: [
       {
         slug: "hardware",
@@ -389,8 +435,22 @@ export const technologies: Technology[] = [
       share: "60.7%",
       offset: "14.3rem",
     },
-    texture: "/images/thermal/texture-lower.png",
-    closing: "left",
+    hero: { title: 15.47, mosaic: 33.8 },
+    split: 45.19,
+    texture: {
+      src: "/images/thermal/texture-lower.png",
+      tint: "#7a2a05",
+      height: "29rem",
+      opacity: 1,
+      span: "full",
+    },
+    closing: {
+      column: "left",
+      inset: "9.9rem",
+      drop: "10.5rem",
+      problem: "thermal",
+    },
+    tail: "11rem",
     extra: {
       src: "/images/thermal/landing-extra.jpg",
       width: 1436,

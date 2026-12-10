@@ -5,21 +5,31 @@ export function ClosingCta({
   problem,
   href = "/contact",
   gap = "1.5rem",
+  size = "regular",
 }: {
   /** The word before "problem", e.g. "sound". */
   problem: string;
   href?: string;
   /** Space between the heading and the link. */
   gap?: string;
+  /** Spec pages set the block a size up. */
+  size?: "regular" | "large";
 }) {
   return (
     <div className="flex flex-col items-start" style={{ gap }}>
-      <h2 className="type-h2 text-ink">
+      <h2
+        className={`type-h2 text-ink ${size === "large" ? "lg:[--text-h2:2.5625rem]" : ""}`}
+      >
         Bring us your
         <br />
         {problem} problem.
       </h2>
-      <TextLink href={href}>Start a conversation</TextLink>
+      <TextLink
+        href={href}
+        className={size === "large" ? "lg:[--text-body:1.28rem]" : ""}
+      >
+        Start a conversation
+      </TextLink>
     </div>
   );
 }

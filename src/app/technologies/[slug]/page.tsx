@@ -37,7 +37,7 @@ export default async function TechnologyLanding({
 }: PageProps<"/technologies/[slug]">) {
   const technology = getTechnology((await params).slug);
   if (!technology) notFound();
-  const { slug, portrait, pages, extra, closing } = technology;
+  const { slug, portrait, pages, extra, closing, texture } = technology;
 
   const tiles = pages.map((page, index) => (
     <Tile
@@ -59,18 +59,21 @@ export default async function TechnologyLanding({
     </Tile>
   ));
 
-  const closingBlock =
-    "relative order-6 flex flex-1 items-end px-inset pt-24 pb-4 lg:order-none lg:px-0";
-  const closingContent = (
-    <>
-      <TintedTexture
-        src={technology.texture}
-        className="inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)] opacity-40 lg:-bottom-[7.2rem]"
+  const closingBlock = (
+    <div
+      className="order-6 px-inset pt-24 pb-4 lg:order-none lg:px-0 lg:pt-(--drop) lg:pb-0 lg:pl-(--inset)"
+      style={
+        {
+          "--drop": closing.drop,
+          "--inset": closing.inset,
+        } as React.CSSProperties
+      }
+    >
+      <ClosingCta
+        problem={closing.problem ?? technology.problem}
+        gap="1.25rem"
       />
-      <div className="relative">
-        <ClosingCta problem={technology.problem} gap="1.25rem" />
-      </div>
-    </>
+    </div>
   );
 
   return (
@@ -87,13 +90,21 @@ export default async function TechnologyLanding({
       }
     >
       <PageColumn>
-        <section className="px-inset pt-8 pb-12 text-ink lg:pt-20 lg:pb-24">
-          <h1 className="type-h1">
+        <section
+          className="px-inset pt-8 pb-12 text-ink lg:h-[calc(var(--mosaic)_-_var(--spacing-header))] lg:pt-[calc(var(--title)_-_var(--spacing-header))] lg:pb-0"
+          style={
+            {
+              "--title": `${technology.hero.title}rem`,
+              "--mosaic": `${technology.hero.mosaic}rem`,
+            } as React.CSSProperties
+          }
+        >
+          <h1 className="type-h1 lg:h-[7.4rem]">
             AAC {technology.name}.
             <br />
             {technology.strapline}
           </h1>
-          <p className="mt-6 max-w-[43rem] type-body lg:mt-10">
+          <p className="mt-6 max-w-[43rem] type-body lg:mt-0">
             {technology.lead}
           </p>
           <Link
@@ -110,7 +121,36 @@ export default async function TechnologyLanding({
          * left, even tiles and the closing block on the right. Below that
          * the columns dissolve and the tiles take their reading order.
          */}
-        <div className="flex flex-col lg:grid lg:grid-cols-2 lg:items-start">
+        <div
+          className="relative flex flex-col pb-20 lg:grid lg:grid-cols-[calc(var(--split)_/_90_*_100%)_1fr] lg:items-start lg:pb-(--tail)"
+          style={
+            {
+              "--tail": technology.tail,
+              "--split": technology.split,
+            } as React.CSSProperties
+          }
+        >
+          {texture && (
+            <TintedTexture
+              src={texture.src}
+              tint={texture.tint === "light" ? undefined : texture.tint}
+              light={texture.tint === "light"}
+              position="50% 0%"
+              className={`bottom-0 -z-10 h-[22rem] lg:h-(--texture) ${
+                texture.span === "full"
+                  ? `inset-x-0 ${texture.tint === "light" ? "[mask-image:linear-gradient(transparent,black_18%)]" : ""}`
+                  : closing.column === "right"
+                    ? "inset-x-0 lg:left-[calc(var(--split)_/_90_*_100%)]"
+                    : "inset-x-0 lg:right-[calc(100%_-_var(--split)_/_90_*_100%)]"
+              }`}
+              style={
+                {
+                  "--texture": texture.height,
+                  opacity: texture.opacity,
+                } as React.CSSProperties
+              }
+            />
+          )}
           <div className="contents lg:flex lg:h-full lg:flex-col">
             <Image
               src={portrait.src}
@@ -128,13 +168,7 @@ export default async function TechnologyLanding({
               }
             />
             {tiles.filter((_, index) => index % 2 === 1)}
-            {closing === "left" && (
-              <div
-                className={`${closingBlock} lg:pt-[15.6rem] lg:pb-[8rem] lg:pl-[6.8rem]`}
-              >
-                {closingContent}
-              </div>
-            )}
+            {closing.column === "left" && closingBlock}
           </div>
           <div className="contents lg:flex lg:h-full lg:flex-col">
             {tiles.filter((_, index) => index % 2 === 0)}
@@ -148,17 +182,9 @@ export default async function TechnologyLanding({
                 className="order-5 h-auto w-full lg:order-none"
               />
             )}
-            {closing === "right" && (
-              <div
-                className={`${closingBlock} lg:items-end lg:pb-[16.5rem] lg:pl-[15.4rem]`}
-              >
-                {closingContent}
-              </div>
-            )}
+            {closing.column === "right" && closingBlock}
           </div>
         </div>
-
-        <div className="h-20 lg:h-[7.2rem]" />
       </PageColumn>
     </PageShell>
   );
