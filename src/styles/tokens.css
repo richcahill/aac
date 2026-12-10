@@ -188,7 +188,7 @@
   letter-spacing: var(--tracking-mono);
 }
 
-/* Homepage section and card copy. */
+/* The one opening paragraph of a page. Copy under section headings and in cards is type-body. */
 @utility type-lead {
   font-family: var(--font-sans);
   font-weight: 400;

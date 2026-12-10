@@ -372,7 +372,7 @@ function SectionIntro({
         </p>
         <div className="flex max-w-[38rem] flex-col gap-4 lg:max-w-(--lead-width) lg:gap-[1.357rem]">
           <h2 className="type-h2 text-ink lg:whitespace-nowrap">{title}</h2>
-          <p className="type-lead text-pretty text-ink">{children}</p>
+          <p className="max-w-[62ch] type-body text-pretty text-ink">{children}</p>
         </div>
       </div>
     </div>
