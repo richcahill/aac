@@ -10,7 +10,9 @@ import {
   getTechnologyPage,
   technologies,
   type Product,
+  type SoftwareRow,
   type SystemColumn,
+  type TechnologyPage,
 } from "@/lib/technologies";
 
 /*
@@ -204,6 +206,99 @@ function Systems({
   );
 }
 
+/*
+ * A software page (Figma "Haptics Software"): the brand badge hanging from
+ * the title band, an opening line and paragraph, then one row per tool:
+ * what it is and who it is for on the left, two panels of pictures or use
+ * cases on the right.
+ */
+function Software({ page }: { page: TechnologyPage }) {
+  const rows: SoftwareRow[] = page.rows ?? [];
+  return (
+    <PageColumn className="relative px-inset text-ink lg:pr-[1.45rem] lg:pl-[6.34rem]">
+      {page.badge && (
+        <div className="-mx-(--spacing-inset) flex flex-col gap-2 bg-ink-strong px-inset py-5 text-white lg:absolute lg:top-0 lg:right-0 lg:mx-0 lg:w-[18.85rem] lg:gap-[0.6rem] lg:px-[1.8rem] lg:py-[1.3rem]">
+          <Image
+            src={page.badge.logo.src}
+            alt={page.badge.alt}
+            width={page.badge.logo.width}
+            height={page.badge.logo.height}
+            className="h-auto w-[8.66rem]"
+          />
+          <p className="type-small">{page.badge.note}</p>
+        </div>
+      )}
+      <div className="max-w-[60rem] pt-12 lg:pt-[10rem]">
+        <p className="font-sans text-title font-bold text-pretty">
+          {page.intro}
+        </p>
+        {page.body && (
+          <p className="mt-6 font-sans text-title font-medium text-pretty lg:mt-[1.7rem]">
+            {page.body}
+          </p>
+        )}
+        {page.link && (
+          <TextLink href={page.link.href} className="mt-6 inline-block">
+            {page.link.label}
+          </TextLink>
+        )}
+      </div>
+
+      <ol className="mt-14 border-b border-rule lg:mt-[7.6rem] lg:ml-[6.5rem]">
+        {rows.map((row, index) => (
+          <li
+            key={row.name}
+            className="grid gap-8 border-t border-rule py-8 lg:grid-cols-[24.7rem_1fr] lg:gap-0 lg:py-[1.35rem]"
+          >
+            <div className="lg:pt-[0.9rem] lg:pr-8">
+              <h2 className="type-h3 uppercase">
+                {index + 1}.{row.stage}:
+                <br />
+                {row.name}
+              </h2>
+              <p className="mt-5 type-lead lg:mt-[2rem]">{row.description}</p>
+              <p className="mt-4 type-lead">{row.audience}</p>
+              <TextLink href="/contact" className="mt-5 inline-block">
+                Enquire
+              </TextLink>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:gap-[0.78rem]">
+              {row.media.map((item, slot) =>
+                "useCase" in item ? (
+                  <div
+                    key={slot}
+                    className="grid min-h-[14rem] flex-[930_1_0] grid-cols-[1fr_2fr] gap-4 bg-[#d6d5d7] p-6 lg:px-[1.5rem] lg:py-[1.6rem]"
+                  >
+                    <h3 className="type-label">Use cases</h3>
+                    <p className="type-small-strong">{item.useCase}</p>
+                  </div>
+                ) : (
+                  <div
+                    key={slot}
+                    className="relative min-h-[14rem]"
+                    style={{
+                      flex: `${item.width} 1 0`,
+                      aspectRatio: `${item.width} / ${item.height}`,
+                    }}
+                  >
+                    <Image
+                      src={item.src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 64rem) 26vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ),
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </PageColumn>
+  );
+}
+
 export default async function SpecPage({
   params,
 }: PageProps<"/technologies/[slug]/[page]">) {
@@ -248,8 +343,9 @@ export default async function SpecPage({
       </PageColumn>
 
       {page.columns && <Systems intro={page.intro} columns={page.columns} />}
+      {page.rows && <Software page={page} />}
 
-      {!page.columns && (
+      {!page.columns && !page.rows && (
         <PageColumn>
           {page.categories.length > 0 ? (
             <Accordion>

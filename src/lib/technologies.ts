@@ -36,6 +36,16 @@ export type SystemColumn = {
   sections: { label: string; text: string; images: Picture[] }[];
 };
 
+/** One row of a software page: a tool, who it is for, and what it looks like. */
+export type SoftwareRow = {
+  stage: string;
+  name: string;
+  description: string;
+  audience: string;
+  /** Left to right: pictures, or a panel of text under "Use cases". */
+  media: (Picture | { useCase: string })[];
+};
+
 export type TechnologyPage = {
   slug: string;
   /** Tile title on the landing page: "Acoustics Hardware". */
@@ -51,6 +61,11 @@ export type TechnologyPage = {
   /** A systems page: an opening line and numbered columns, not categories. */
   intro?: string;
   columns?: SystemColumn[];
+  /** A software page: the opening line, a paragraph, a brand badge and rows. */
+  body?: string;
+  link?: { label: string; href: string };
+  badge?: { logo: Picture; alt: string; note: string };
+  rows?: SoftwareRow[];
 };
 
 export type Technology = {
@@ -113,6 +128,7 @@ export type Technology = {
 const sls = "/images/acoustics/hardware";
 
 const os = "/images/optics/systems";
+const hs = "/images/haptics/software";
 
 export const technologies: Technology[] = [
   {
@@ -536,6 +552,11 @@ export const technologies: Technology[] = [
   },
   {
     slug: "haptics",
+    spec: {
+      band: ["#5a5a55", 0.5],
+      lower: ["#5a5a55", 0],
+      bandSrc: "/images/haptics/hardware-texture.png",
+    },
     name: "Haptics",
     strapline: "Feedback, at every scale.",
     lead: "Linear motors, driver chips and the RichTap design tools and engine, engineered from signal to sensation to help phones, game controllers and car cabins respond to touch. Built for a future where people feel what happens on a screen as well as see it.",
@@ -608,6 +629,66 @@ export const technologies: Technology[] = [
         tone: 3,
         width: "70%",
         categories: [],
+        intro: "Feedback, designed once, played on any device.",
+        body: "The RichTap design kit, haptic engine and developer tools, engineered from idea to device to help phones, controllers and cars speak the same language of touch. Built for a future where people design how things feel as easily as how they look.",
+        link: { label: "Visit the RichTap site", href: "#" },
+        badge: {
+          logo: { src: `${hs}/richtap-logo.png`, width: 278, height: 65 },
+          alt: "RichTap",
+          note: "An AAC Technologies company",
+        },
+        rows: [
+          {
+            stage: "Design",
+            name: "RichTap Creator",
+            description:
+              "Design kit for creating haptic effects, covering multiple platforms and devices.",
+            audience: "For haptic and interaction designers",
+            media: [
+              { src: `${hs}/creator-1.jpg`, width: 804, height: 762 },
+              { src: `${hs}/creator-2.jpg`, width: 804, height: 762 },
+            ],
+          },
+          {
+            stage: "Playback",
+            name: "RichTap Engine",
+            description:
+              "The haptic engine that renders effects on the device, giving the same feel across platforms.",
+            audience: "For device makers",
+            media: [
+              { src: `${hs}/engine.jpg`, width: 703, height: 762 },
+              {
+                useCase:
+                  "One effect file plays back the same way on every device, so a vibration feels identical on a phone, a game controller or a car seat.",
+              },
+            ],
+          },
+          {
+            stage: "Integration",
+            name: "SDK and plugins",
+            description:
+              "SDK and plugins, sample code, an effects library, developer docs and a getting-started guide.",
+            audience: "For app, game and content developers",
+            media: [
+              {
+                useCase:
+                  "One effect file plays back the same way on every device, so a vibration feels identical on a phone, a game controller or a car seat.",
+              },
+              { src: `${hs}/sdk.jpg`, width: 703, height: 762 },
+            ],
+          },
+          {
+            stage: "Automation",
+            name: "AI haptics",
+            description:
+              "AI algorithms that turn content into touch automatically.",
+            audience: "For content platforms and car makers",
+            media: [
+              { src: `${hs}/ai-1.jpg`, width: 804, height: 762 },
+              { src: `${hs}/ai-2.jpg`, width: 804, height: 762 },
+            ],
+          },
+        ],
       },
     ],
   },
