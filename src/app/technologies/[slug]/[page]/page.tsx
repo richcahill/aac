@@ -10,6 +10,7 @@ import {
   getTechnologyPage,
   technologies,
   type Product,
+  type SystemColumn,
 } from "@/lib/technologies";
 
 /*
@@ -132,6 +133,77 @@ function ProductCard({ product }: { product: Product }) {
   );
 }
 
+/*
+ * A systems page (Figma "Optics Systems"): an opening line, then numbered
+ * columns side by side, each a family of systems. A column stacks its
+ * pictures with a label and a line of text under each group, between
+ * rules. Below 1024px the columns follow one another.
+ */
+function Systems({
+  intro,
+  columns,
+}: {
+  intro?: string;
+  columns: SystemColumn[];
+}) {
+  return (
+    <PageColumn className="px-inset text-ink lg:pr-[1.94rem] lg:pl-[6.34rem]">
+      {intro && (
+        <p className="max-w-[47rem] pt-12 font-sans text-title font-medium text-pretty lg:pt-[5.4rem]">
+          {intro}
+        </p>
+      )}
+      <ol className="mt-12 border-y border-rule lg:mt-[5.4rem] lg:grid lg:grid-cols-3">
+        {columns.map((column, index) => (
+          <li
+            key={column.title}
+            className="border-rule pt-6 pb-12 max-lg:border-t max-lg:first:border-t-0 lg:border-l lg:px-[1.7rem] lg:pt-[1.5rem] lg:pb-[2rem] lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+          >
+            <div className="flex items-start justify-between gap-6">
+              <span className="type-h3">{index + 1}.</span>
+              <h2 className="type-h3 text-right uppercase lg:w-min">
+                {column.title}
+              </h2>
+            </div>
+            <p className="mt-6 type-body lg:mt-[2.2rem] lg:min-h-[6.5rem]">
+              {column.description}
+            </p>
+            <TextLink href="/contact" className="mt-4 inline-block">
+              Enquire
+            </TextLink>
+            <div className="mt-10 lg:mt-[4.2rem]">
+              {column.sections.map((section) => (
+                <section
+                  key={section.label}
+                  className="border-t border-rule pt-[0.2rem]"
+                >
+                  <div className="flex flex-col gap-[0.35rem]">
+                    {section.images.map((image) => (
+                      <Image
+                        key={image.src}
+                        src={image.src}
+                        alt=""
+                        width={image.width}
+                        height={image.height}
+                        sizes="(min-width: 64rem) 28vw, 100vw"
+                        className="h-auto w-full"
+                      />
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-[2fr_3fr] gap-4 pt-4 pb-10 lg:pt-[1.2rem] lg:pb-[2.6rem]">
+                    <h3 className="type-label">{section.label}</h3>
+                    <p className="type-small">{section.text}</p>
+                  </div>
+                </section>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </PageColumn>
+  );
+}
+
 export default async function SpecPage({
   params,
 }: PageProps<"/technologies/[slug]/[page]">) {
@@ -156,7 +228,10 @@ export default async function SpecPage({
           />
           {/* The title band's texture, which runs up behind the header. */}
           <TintedTexture
-            src={`/images/${technology.slug}/texture-overlay.png`}
+            src={
+              technology.spec?.bandSrc ??
+              `/images/${technology.slug}/texture-overlay.png`
+            }
             tint={bandTint}
             className="inset-x-0 top-0 h-(--band)"
             style={{ opacity: bandOpacity }}
@@ -172,57 +247,66 @@ export default async function SpecPage({
         </h1>
       </PageColumn>
 
-      <PageColumn>
-        {page.categories.length > 0 ? (
-          <Accordion>
-            {page.categories.map((category, index) => {
-              const [feature, ...rest] = category.products;
-              return (
-                <AccordionItem
-                  key={category.title}
-                  title={category.title}
-                  defaultOpen={index === 0}
-                  icon={
-                    <CategoryIcon
-                      theme={technology.slug}
-                      cell={category.icon}
-                    />
-                  }
-                >
-                  {feature ? (
-                    <>
-                      <Feature product={feature} />
-                      {rest.length > 0 && (
-                        <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-[5.5rem] lg:grid-cols-[27.7rem_27.9rem_1fr] lg:gap-0 lg:pl-[2.3rem]">
-                          {rest.map((product) => (
-                            <ProductCard key={product.name} product={product} />
-                          ))}
-                        </ul>
-                      )}
-                    </>
-                  ) : (
-                    <p className="pt-6 type-small text-ink">
-                      Products to follow.
-                    </p>
-                  )}
-                </AccordionItem>
-              );
-            })}
-          </Accordion>
-        ) : (
-          <p className="border-y border-rule px-gutter py-10 type-body text-ink">
-            This page is still to be designed.
-          </p>
-        )}
-      </PageColumn>
+      {page.columns && <Systems intro={page.intro} columns={page.columns} />}
+
+      {!page.columns && (
+        <PageColumn>
+          {page.categories.length > 0 ? (
+            <Accordion>
+              {page.categories.map((category, index) => {
+                const [feature, ...rest] = category.products;
+                return (
+                  <AccordionItem
+                    key={category.title}
+                    title={category.title}
+                    defaultOpen={index === 0}
+                    icon={
+                      <CategoryIcon
+                        theme={technology.slug}
+                        cell={category.icon}
+                      />
+                    }
+                  >
+                    {feature ? (
+                      <>
+                        <Feature product={feature} />
+                        {rest.length > 0 && (
+                          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-[5.5rem] lg:grid-cols-[27.7rem_27.9rem_1fr] lg:gap-0 lg:pl-[2.3rem]">
+                            {rest.map((product) => (
+                              <ProductCard
+                                key={product.name}
+                                product={product}
+                              />
+                            ))}
+                          </ul>
+                        )}
+                      </>
+                    ) : (
+                      <p className="pt-6 type-small text-ink">
+                        Products to follow.
+                      </p>
+                    )}
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          ) : (
+            <p className="border-y border-rule px-gutter py-10 type-body text-ink">
+              This page is still to be designed.
+            </p>
+          )}
+        </PageColumn>
+      )}
 
       <section className="relative">
-        <TintedTexture
-          src={`/images/${technology.slug}/hardware/texture-lower.png`}
-          tint={lowerTint}
-          className="inset-0"
-          style={{ opacity: lowerOpacity }}
-        />
+        {lowerOpacity > 0 && (
+          <TintedTexture
+            src={`/images/${technology.slug}/hardware/texture-lower.png`}
+            tint={lowerTint}
+            className="inset-0"
+            style={{ opacity: lowerOpacity }}
+          />
+        )}
         <div className="relative mx-auto w-full max-w-page px-inset pt-20 pb-24 lg:pt-[4.2rem] lg:pb-[3.8rem] lg:pl-[58rem]">
           <ClosingCta problem={technology.problem} gap="1.3rem" size="large" />
         </div>

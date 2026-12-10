@@ -26,6 +26,16 @@ export type Category = {
   products: Product[];
 };
 
+type Picture = { src: string; width: number; height: number };
+
+/** One column of a systems page: a family of systems and how it is built. */
+export type SystemColumn = {
+  title: string;
+  description: string;
+  /** Pictures, then a label and a line of text: light path, configurations… */
+  sections: { label: string; text: string; images: Picture[] }[];
+};
+
 export type TechnologyPage = {
   slug: string;
   /** Tile title on the landing page: "Acoustics Hardware". */
@@ -38,6 +48,9 @@ export type TechnologyPage = {
   /** Tile width as a share of its column, when it is narrower. */
   width?: string;
   categories: Category[];
+  /** A systems page: an opening line and numbered columns, not categories. */
+  intro?: string;
+  columns?: SystemColumn[];
 };
 
 export type Technology = {
@@ -46,7 +59,12 @@ export type Technology = {
   /** Second line of the landing page title. */
   strapline: string;
   /** Spec pages: tint and strength of the title band and closing textures. */
-  spec?: { band: [string, number]; lower: [string, number] };
+  spec?: {
+    band: [string, number];
+    lower: [string, number];
+    /** The band texture, when it is not the technology's texture-overlay.png. */
+    bandSrc?: string;
+  };
   lead: string;
   /** "Bring us your … problem." */
   problem: string;
@@ -93,6 +111,8 @@ export type Technology = {
 };
 
 const sls = "/images/acoustics/hardware";
+
+const os = "/images/optics/systems";
 
 export const technologies: Technology[] = [
   {
@@ -293,6 +313,11 @@ export const technologies: Technology[] = [
   },
   {
     slug: "optics",
+    spec: {
+      band: ["#2c4f86", 0.4],
+      lower: ["#2c4f86", 0],
+      bandSrc: "/images/optics/texture.png",
+    },
     name: "Optics",
     strapline: "Vision, at every scale.",
     lead: "WLG glass lenses, plastic and glass-plastic hybrid lenses, camera modules and optical actuators, engineered from wafer to module to help phones, cars and headsets see. Built for a future where AI understands the world through vision.",
@@ -345,6 +370,167 @@ export const technologies: Technology[] = [
         },
         tone: 2,
         categories: [],
+        intro:
+          "Optics assembled for the device they live in, from phone cameras to headset displays and car sensing.",
+        columns: [
+          {
+            title: "Imaging systems",
+            description:
+              "Cameras that capture the world. Front, main, wide-angle and telephoto in phones, and laptops, vehicle, drone and action cameras.",
+            sections: [
+              {
+                label: "Light path",
+                text: "Light → lens stack (WLG, hybrid, plastic) → actuator → module → image sensor",
+                images: [
+                  {
+                    src: `${os}/imaging-light-path.jpg`,
+                    width: 811,
+                    height: 708,
+                  },
+                ],
+              },
+              {
+                label: "Configurations",
+                text: "Front, main, wide-angle, telephoto; single and multi-camera setups; ultra-wide hybrid modules for tablets and laptops",
+                images: [
+                  {
+                    src: `${os}/imaging-configurations.jpg`,
+                    width: 805,
+                    height: 762,
+                  },
+                ],
+              },
+              {
+                label: "Performance",
+                text: "15–20% more light (F1.65 vs F1.75); 6.2 mm vs 6.7 mm lens height; focus shift under 50 µm from -40°C to 80°C",
+                images: [
+                  {
+                    src: `${os}/imaging-performance-1.jpg`,
+                    width: 804,
+                    height: 472,
+                  },
+                  {
+                    src: `${os}/imaging-performance-2.jpg`,
+                    width: 804,
+                    height: 762,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Phones, tablets, laptops, vehicles, drones, action cameras",
+                images: [
+                  {
+                    src: `${os}/imaging-applications.jpg`,
+                    width: 804,
+                    height: 408,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            title: "Display optics",
+            description:
+              "Optics putting images in front of the eye. See-through waveguides with Dispelix, Pancake optics, micro-projection light engines, AR-HUD.",
+            sections: [
+              {
+                label: "Light path",
+                text: "Light engine → collimation (WLG) → Pancake lens → eye",
+                images: [
+                  {
+                    src: `${os}/display-light-path.jpg`,
+                    width: 811,
+                    height: 221,
+                  },
+                ],
+              },
+              {
+                label: "Configurations",
+                text: "See-through waveguide lenses for AR glasses; Pancake optics for VR headsets; micro-projection light engines; AR-HUD optics for vehicles",
+                images: [
+                  {
+                    src: `${os}/display-configurations.jpg`,
+                    width: 805,
+                    height: 762,
+                  },
+                ],
+              },
+              {
+                label: "Performance",
+                text: "Thinner and lighter see-through lenses without trading image quality, with optics that stay stable in heat.",
+                images: [
+                  {
+                    src: `${os}/display-performance.jpg`,
+                    width: 804,
+                    height: 762,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "AR glasses, VR headsets, vehicle HUD",
+                images: [
+                  {
+                    src: `${os}/display-applications-1.jpg`,
+                    width: 804,
+                    height: 576,
+                  },
+                  {
+                    src: `${os}/display-applications-2.jpg`,
+                    width: 804,
+                    height: 851,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            title: "Sensing optics",
+            description:
+              "Optics helping machines read their surroundings. LiDAR optical parts, driver and cabin monitoring, surround view.",
+            sections: [
+              {
+                label: "Configurations",
+                text: "Long-range LiDAR lenses and optical parts; high-resolution, high-stability driver-assistance lenses; cabin monitoring for drivers and passengers; surround view for parking and low-speed navigation",
+                images: [
+                  {
+                    src: `${os}/sensing-configurations-1.jpg`,
+                    width: 805,
+                    height: 762,
+                  },
+                  {
+                    src: `${os}/sensing-configurations-2.jpg`,
+                    width: 805,
+                    height: 741,
+                  },
+                ],
+              },
+              {
+                label: "Performance",
+                text: "High resolution, high stability, precise visual data for SLAM",
+                images: [
+                  {
+                    src: `${os}/sensing-performance.jpg`,
+                    width: 804,
+                    height: 762,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Vehicles, industrial inspection",
+                images: [
+                  {
+                    src: `${os}/sensing-applications.jpg`,
+                    width: 804,
+                    height: 408,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
       },
     ],
   },
