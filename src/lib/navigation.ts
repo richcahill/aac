@@ -2,7 +2,7 @@ import { solutions } from "./solutions";
 import { technologies } from "./technologies";
 
 /*
- * The primary navigation. Solutions, Technologies and Partners open a
+ * The primary navigation. Solutions, Technologies and Sub-brands open a
  * panel of direct links; the rest are plain links.
  */
 export type NavLink = { label: string; href: string; description?: string };
@@ -24,33 +24,40 @@ export type NavItem = {
 };
 
 /*
- * Who we work with in each market, as the logo rows on the solution pages
- * show them. There is no partners page yet, so each name leads to the
- * logos on its market's page.
+ * AAC's own brands, as the logo rows on the solution pages show them.
+ * None has a page yet, so each leads to the logos on its market's page.
  */
-const partners: Record<string, string[]> = {
-  automotive: [
-    "Naim",
-    "Devialet",
-    "Sennheiser",
-    "Li Auto",
-    "Zeekr",
-    "Xiaomi",
-    "Geely",
-  ],
-  "consumer-electronics": ["vivo", "OPPO", "Xiaomi"],
-  robotics: ["Light Origins"],
-  "mixed-reality": ["XREAL", "Rokid", "FFalcon"],
-  "ai-infrastructure": ["Intel"],
-};
-
 const brands: NavLink[] = [
-  { label: "Premium Sound Solutions", href: "/solutions/automotive#partners" },
-  { label: "PSG", href: "/solutions/automotive#partners" },
-  { label: "First Light Car", href: "/solutions/automotive#partners" },
-  { label: "RichTap", href: "/solutions/consumer-electronics#partners" },
-  { label: "Dispelix", href: "/solutions/mixed-reality#partners" },
-  { label: "Jyunsdei", href: "/solutions/ai-infrastructure#partners" },
+  {
+    label: "Premium Sound Solutions",
+    href: "/solutions/automotive#brands",
+    description: "Automotive",
+  },
+  {
+    label: "PSG",
+    href: "/solutions/automotive#brands",
+    description: "Automotive",
+  },
+  {
+    label: "First Light Car",
+    href: "/solutions/automotive#brands",
+    description: "Automotive",
+  },
+  {
+    label: "RichTap",
+    href: "/solutions/consumer-electronics#brands",
+    description: "Consumer Electronics",
+  },
+  {
+    label: "Dispelix",
+    href: "/solutions/mixed-reality#brands",
+    description: "Mixed Reality",
+  },
+  {
+    label: "Jyunsdei",
+    href: "/solutions/ai-infrastructure#brands",
+    description: "AI Infrastructure",
+  },
 ];
 
 export const primaryNav: NavItem[] = [
@@ -88,17 +95,8 @@ export const primaryNav: NavItem[] = [
     footer: { label: "All technologies", href: "/technologies" },
   },
   {
-    label: "Partners",
-    groups: [
-      ...solutions.map((solution) => ({
-        heading: solution.name,
-        links: (partners[solution.slug] ?? []).map((name) => ({
-          label: name,
-          href: `/solutions/${solution.slug}#partners`,
-        })),
-      })),
-      { heading: "Our brands", links: brands },
-    ],
+    label: "Sub-brands",
+    groups: [{ heading: "Our brands", columns: 3, links: brands }],
   },
   { label: "Investors", href: "/investors" },
   { label: "News", href: "/news" },

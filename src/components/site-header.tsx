@@ -10,7 +10,7 @@ import { SiteNav } from "./site-nav";
  * half the frame in a taller header; here they sit close together with
  * an even gap, and the header is only as tall as the logo needs.
  *
- * Solutions, Technologies and Partners open a sheet of direct links.
+ * Solutions, Technologies and Sub-brands open a sheet of direct links.
  *
  * Below that the header is a bar with the logo and a "Menu" button; the
  * nav opens underneath it, with the same links folded under each label.
