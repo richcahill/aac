@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { NavItem } from "@/lib/navigation";
 
@@ -99,13 +99,13 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                 {item.label}
               </button>
             ) : (
-              <Link
+              <SiteLink
                 href={item.href ?? "/"}
                 onMouseEnter={closeSoon}
                 className="block rounded-full px-[0.875rem] py-2 transition-colors hover:bg-current/10"
               >
                 {item.label}
-              </Link>
+              </SiteLink>
             )}
           </li>
         ))}
@@ -143,7 +143,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                 >
                   {group.links.map((link) => (
                     <li key={link.label}>
-                      <Link
+                      <SiteLink
                         href={link.href}
                         onClick={close}
                         className="block rounded-[0.625rem] px-3 py-2 whitespace-normal transition-colors hover:bg-ink/[0.07]"
@@ -156,7 +156,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                             {link.description}
                           </span>
                         )}
-                      </Link>
+                      </SiteLink>
                     </li>
                   ))}
                 </ul>
@@ -164,7 +164,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
             ))}
           </div>
           {panel.footer && (
-            <Link
+            <SiteLink
               href={panel.footer.href}
               onClick={close}
               className="group flex items-center justify-between rounded-[0.875rem] px-6 pt-4 pb-3 type-small-strong text-ink-strong"
@@ -176,7 +176,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
               >
                 →
               </span>
-            </Link>
+            </SiteLink>
           )}
         </div>
       </div>

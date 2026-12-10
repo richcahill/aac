@@ -1,0 +1,24 @@
+import { getSolution } from "./solutions";
+import { getTechnology, getTechnologyPage } from "./technologies";
+
+const fixed = new Set(["/", "/solutions", "/technologies", "/design-system"]);
+
+/**
+ * Whether a link leads somewhere. Pages that have not been designed yet
+ * (contact, investors, news and the empty technology sub-pages) are not
+ * live; links to them are drawn greyed out and cannot be followed.
+ */
+export function isLive(href: string) {
+  if (/^(https?:|mailto:|tel:)/.test(href)) return true;
+  const path = href.split(/[?#]/)[0].replace(/(.)\/$/, "$1");
+  if (fixed.has(path)) return true;
+  const [section, slug, page, ...rest] = path.split("/").slice(1);
+  if (rest.length > 0 || !slug) return false;
+  if (section === "solutions") return !page && Boolean(getSolution(slug));
+  if (section !== "technologies") return false;
+  if (!page) return Boolean(getTechnology(slug));
+  const found = getTechnologyPage(slug, page)?.page;
+  return Boolean(
+    found && (found.categories.length > 0 || found.columns || found.rows),
+  );
+}

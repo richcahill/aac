@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 
 /**
  * The circled arrow used on hero intros and card captions. Drawn as an SVG
@@ -29,12 +29,12 @@ export function ArrowLink({
   className?: string;
 }) {
   return (
-    <Link
+    <SiteLink
       href={href}
       aria-label={label}
       className={`inline-flex text-ink-strong transition-opacity hover:opacity-70 ${className}`}
     >
       <ArrowCircle />
-    </Link>
+    </SiteLink>
   );
 }

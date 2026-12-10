@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { useEffect, useId, useState } from "react";
 import type { NavItem } from "@/lib/navigation";
 
@@ -68,37 +68,37 @@ export function SiteMenu({ items }: { items: NavItem[] }) {
                         >
                           {group.links.map((link) => (
                             <li key={link.label}>
-                              <Link
+                              <SiteLink
                                 href={link.href}
                                 onClick={close}
                                 className="block py-1.5 type-body-strong"
                               >
                                 {link.label}
-                              </Link>
+                              </SiteLink>
                             </li>
                           ))}
                         </ul>
                       </div>
                     ))}
                     {item.footer && (
-                      <Link
+                      <SiteLink
                         href={item.footer.href}
                         onClick={close}
                         className="col-span-2 type-small-strong"
                       >
                         {item.footer.label} →
-                      </Link>
+                      </SiteLink>
                     )}
                   </div>
                 </details>
               ) : (
-                <Link
+                <SiteLink
                   href={item.href ?? "/"}
                   onClick={close}
                   className="block py-3.5 type-h3"
                 >
                   {item.label}
-                </Link>
+                </SiteLink>
               )}
             </li>
           ))}

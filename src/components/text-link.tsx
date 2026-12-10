@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 
 /**
  * Bold, underlined link in the theme accent: "Start a conversation",
@@ -16,11 +16,11 @@ export function TextLink({
   className?: string;
 }) {
   return (
-    <Link
+    <SiteLink
       href={href}
       className={`${size === "body" ? "type-body-strong" : "type-small-strong"} text-accent underline underline-offset-[0.2em] transition-opacity hover:opacity-70 ${className}`}
     >
       {children}
-    </Link>
+    </SiteLink>
   );
 }

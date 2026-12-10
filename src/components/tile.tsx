@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { ArrowCircle } from "./arrow";
 
 const tones = {
@@ -29,7 +29,7 @@ export function Tile({
   style?: React.CSSProperties;
 }) {
   return (
-    <Link
+    <SiteLink
       href={href}
       className={`group flex flex-col ${className}`}
       style={style}
@@ -41,6 +41,6 @@ export function Tile({
         <span className="type-h3">{title}</span>
         <ArrowCircle className="transition-transform group-hover:translate-x-1" />
       </div>
-    </Link>
+    </SiteLink>
   );
 }

@@ -1,5 +1,5 @@
 import Image, { getImageProps } from "next/image";
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { HeroSlider } from "@/components/hero-slider";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { ArrowCircle } from "@/components/arrow";
@@ -91,13 +91,13 @@ export default function Home() {
             <br />
             <span>Bring us your engineering problem.</span>
           </p>
-          <Link
+          <SiteLink
             href="/contact"
             aria-label="Bring us your engineering problem"
             className="relative mt-4 flex w-fit text-ink-strong after:absolute after:-inset-2 hover:opacity-70"
           >
             <ArrowCircle />
-          </Link>
+          </SiteLink>
         </section>
 
         <section className="mt-20 lg:mt-24">
@@ -122,7 +122,7 @@ export default function Home() {
             >
               {solutions.map((card) => (
                 <li key={card.title} className="flex snap-start">
-                  <Link
+                  <SiteLink
                     href={card.href}
                     className={`group flex flex-col ${cardWidth} ${card.card}`}
                   >
@@ -140,7 +140,7 @@ export default function Home() {
                       <span className="type-h3">{card.title}</span>
                       <ArrowCircle className="transition-transform group-hover:translate-x-1" />
                     </div>
-                  </Link>
+                  </SiteLink>
                 </li>
               ))}
             </Carousel>
@@ -420,7 +420,7 @@ function TechnologyCard({
 }) {
   return (
     <li className="flex snap-start">
-      <Link
+      <SiteLink
         href={href}
         className={`group flex flex-col ${cardWidth} ${caption}`}
       >
@@ -434,7 +434,7 @@ function TechnologyCard({
           </span>
           <span className="mt-4 type-body text-ink lg:mt-5">{description}</span>
         </div>
-      </Link>
+      </SiteLink>
     </li>
   );
 }

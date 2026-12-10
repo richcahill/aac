@@ -631,7 +631,10 @@ export const technologies: Technology[] = [
         categories: [],
         intro: "Feedback, designed once, played on any device.",
         body: "The RichTap design kit, haptic engine and developer tools, engineered from idea to device to help phones, controllers and cars speak the same language of touch. Built for a future where people design how things feel as easily as how they look.",
-        link: { label: "Visit the RichTap site", href: "#" },
+        link: {
+          label: "Visit the RichTap site",
+          href: "https://www.richtap-haptics.com/",
+        },
         badge: {
           logo: { src: `${hs}/richtap-logo.png`, width: 278, height: 65 },
           alt: "RichTap",
@@ -710,7 +713,7 @@ export const technologies: Technology[] = [
     hero: { title: 15.47, mosaic: 33.8 },
     split: 45.19,
     texture: {
-      src: "/images/thermal/texture-lower.png",
+      src: "/images/thermal/texture-lower-wide.png",
       tint: "#7a2a05",
       height: "29rem",
       opacity: 1,

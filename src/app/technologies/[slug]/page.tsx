@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { ArrowCircle } from "@/components/arrow";
@@ -107,13 +107,13 @@ export default async function TechnologyLanding({
           <p className="mt-6 max-w-[43rem] type-body lg:mt-0">
             {technology.lead}
           </p>
-          <Link
+          <SiteLink
             href="/contact"
             className="group mt-6 flex w-fit flex-col gap-3 type-body hover:opacity-70 lg:mt-7"
           >
             Bring us your {technology.problem} problem.
             <ArrowCircle className="text-ink-strong transition-transform group-hover:translate-x-1" />
-          </Link>
+          </SiteLink>
         </section>
 
         {/*
@@ -138,7 +138,7 @@ export default async function TechnologyLanding({
               position="50% 0%"
               className={`bottom-0 -z-10 h-[22rem] lg:h-(--texture) ${
                 texture.span === "full"
-                  ? `inset-x-0 ${texture.tint === "light" ? "[mask-image:linear-gradient(transparent,black_18%)]" : ""}`
+                  ? `left-1/2 w-screen -translate-x-1/2 ${texture.tint === "light" ? "[mask-image:linear-gradient(transparent,black_18%)]" : "[mask-image:linear-gradient(transparent,black_35%)]"}`
                   : closing.column === "right"
                     ? "inset-x-0 lg:left-[calc(var(--split)_/_90_*_100%)]"
                     : "inset-x-0 lg:right-[calc(100%_-_var(--split)_/_90_*_100%)]"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { ArrowCircle } from "@/components/arrow";
@@ -96,13 +96,13 @@ export default async function SolutionPage({
           <p className="mt-4 max-w-[40rem] type-body lg:max-w-[48rem]">
             {solution.lead}
           </p>
-          <Link
+          <SiteLink
             href="/contact"
             className="group mt-6 flex w-fit flex-col gap-3 type-body-strong hover:opacity-70"
           >
             Speak to our {solution.team} team
             <ArrowCircle className="text-ink-strong transition-transform group-hover:translate-x-1" />
-          </Link>
+          </SiteLink>
         </section>
 
         {/* Partner and brand logos: cut from the frame with its pale page behind them; lifting that to white and multiplying leaves only the ink. */}
@@ -129,7 +129,7 @@ export default async function SolutionPage({
           >
             {solution.tiles.map((tile, index) => (
               <li key={tile.title} className="flex snap-start">
-                <Link
+                <SiteLink
                   href={`/technologies/${tile.technology}`}
                   className={`group flex flex-col ${tileWidth}`}
                   style={{ backgroundColor: tile.bar, color: tile.ink }}
@@ -154,7 +154,7 @@ export default async function SolutionPage({
                     </p>
                     <ArrowCircle className="mt-6 transition-transform group-hover:translate-x-1" />
                   </div>
-                </Link>
+                </SiteLink>
               </li>
             ))}
           </Carousel>

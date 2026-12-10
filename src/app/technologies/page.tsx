@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { SiteLink } from "@/components/site-link";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { ArrowCircle } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
@@ -29,7 +29,7 @@ export default function TechnologiesPage() {
         <ul className="mt-10 grid gap-2 px-inset sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:pr-gutter lg:pl-content">
           {technologies.map((technology) => (
             <li key={technology.slug} className="flex">
-              <Link
+              <SiteLink
                 href={`/technologies/${technology.slug}`}
                 className="group flex w-full flex-col bg-[#e0dede]"
               >
@@ -49,7 +49,7 @@ export default function TechnologiesPage() {
                   </span>
                   <ArrowCircle className="mt-2 transition-transform group-hover:translate-x-1" />
                 </div>
-              </Link>
+              </SiteLink>
             </li>
           ))}
         </ul>
