@@ -1,0 +1,171 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
+import type { NavItem } from "@/lib/navigation";
+
+/*
+ * The primary nav from 1024px up. Labels with a panel open it on hover,
+ * focus or click: one sheet under the header holding that section's links
+ * in columns, with a link to the section's own page at its foot. Moving
+ * along the labels swaps the sheet's contents without closing it.
+ */
+export function SiteNav({ items }: { items: NavItem[] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  // The panel last shown, kept so its contents stay while the sheet fades.
+  const [shown, setShown] = useState(0);
+  const closing = useRef<number | undefined>(undefined);
+  const root = useRef<HTMLElement>(null);
+  const id = useId();
+
+  const show = (index: number) => {
+    window.clearTimeout(closing.current);
+    setShown(index);
+    setOpen(index);
+  };
+  const close = () => {
+    window.clearTimeout(closing.current);
+    setOpen(null);
+  };
+  /* A short wait, so the pointer can cross from the label to the sheet. */
+  const closeSoon = () => {
+    window.clearTimeout(closing.current);
+    closing.current = window.setTimeout(() => setOpen(null), 160);
+  };
+
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(null);
+      root.current
+        ?.querySelector<HTMLElement>(`[data-trigger="${open}"]`)
+        ?.focus();
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(null);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  useEffect(() => () => window.clearTimeout(closing.current), []);
+
+  const panel = items[shown];
+
+  return (
+    <nav
+      ref={root}
+      aria-label="Primary"
+      className="hidden lg:block"
+      onMouseLeave={closeSoon}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      <ul className="flex gap-1 type-button whitespace-nowrap">
+        {items.map((item, index) => (
+          <li key={item.label}>
+            {item.groups ? (
+              <button
+                type="button"
+                data-trigger={index}
+                aria-expanded={open === index}
+                aria-controls={id}
+                onMouseEnter={() => show(index)}
+                onFocus={() => show(index)}
+                onClick={() => (open === index ? close() : show(index))}
+                className={`cursor-pointer rounded-full px-[0.875rem] py-2 transition-colors ${
+                  open === index ? "bg-current/10" : "hover:bg-current/10"
+                }`}
+              >
+                {item.label}
+              </button>
+            ) : (
+              <Link
+                href={item.href ?? "/"}
+                onMouseEnter={closeSoon}
+                className="block rounded-full px-[0.875rem] py-2 transition-colors hover:bg-current/10"
+              >
+                {item.label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      {/* The sheet: its top padding bridges the gap to the labels. */}
+      <div
+        id={id}
+        inert={open === null}
+        onMouseEnter={() => window.clearTimeout(closing.current)}
+        className={`absolute inset-x-[2.7025rem] top-full z-30 -mt-3 pt-1 transition-[opacity,translate,visibility] duration-200 ease-out ${
+          open === null
+            ? "invisible -translate-y-1 opacity-0"
+            : "visible translate-y-0 opacity-100"
+        }`}
+      >
+        <div className="rounded-[1.25rem] bg-paper p-2 text-ink shadow-[0_1.5rem_4rem_-1rem_rgb(19_32_94_/_0.35),0_0_0_1px_rgb(19_32_94_/_0.08)]">
+          <div
+            key={shown}
+            className="flex animate-[nav-panel_240ms_ease-out] rounded-[0.875rem] border border-ink/10 px-3 py-5"
+          >
+            {panel.groups?.map((group) => (
+              <div
+                key={group.heading}
+                className="min-w-0 border-l border-ink/10 px-3 first:border-l-0"
+                style={{ flex: `${group.columns ?? 1} 1 0` }}
+              >
+                <p className="px-3 type-small text-ink/60">{group.heading}</p>
+                <ul
+                  className="mt-3 grid gap-x-3 gap-y-1"
+                  style={{
+                    gridTemplateColumns: `repeat(${group.columns ?? 1}, minmax(0, 1fr))`,
+                  }}
+                >
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        onClick={close}
+                        className="block rounded-[0.625rem] px-3 py-2 whitespace-normal transition-colors hover:bg-ink/[0.07]"
+                      >
+                        <span className="block type-body-strong text-ink-strong">
+                          {link.label}
+                        </span>
+                        {link.description && (
+                          <span className="mt-1 block type-small text-ink/60">
+                            {link.description}
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          {panel.footer && (
+            <Link
+              href={panel.footer.href}
+              onClick={close}
+              className="group flex items-center justify-between rounded-[0.875rem] px-6 pt-4 pb-3 type-small-strong text-ink-strong"
+            >
+              {panel.footer.label}
+              <span
+                aria-hidden
+                className="transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+}

@@ -46,8 +46,8 @@ export function PageShell({
       <div
         className={`mx-auto w-full max-w-page ${
           header === "overlay"
-            ? "relative z-10 lg:absolute lg:inset-x-0 lg:top-0"
-            : ""
+            ? "relative z-20 lg:absolute lg:inset-x-0 lg:top-0"
+            : "relative z-20"
         }`}
       >
         <SiteHeader className={headerClassName} />

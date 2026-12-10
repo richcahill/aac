@@ -107,7 +107,8 @@ export default async function SolutionPage({
 
         {/* Partner and brand logos: cut from the frame with its pale page behind them; lifting that to white and multiplying leaves only the ink. */}
         <div
-          className="mt-10 ml-auto w-full max-w-(--logos) pl-inset lg:mt-2"
+          id="partners"
+          className="mt-10 ml-auto w-full max-w-(--logos) scroll-mt-24 pl-inset lg:mt-2"
           style={{ "--logos": `${logos.width / 32}rem` } as React.CSSProperties}
         >
           <Image

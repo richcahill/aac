@@ -1,14 +1,8 @@
 import Link from "next/link";
 import { Logo } from "./logo";
+import { primaryNav } from "@/lib/navigation";
 import { SiteMenu } from "./site-menu";
-
-export const primaryNav = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "Technologies", href: "/technologies" },
-  { label: "Partners", href: "/partners" },
-  { label: "Investors", href: "/investors" },
-  { label: "News", href: "/news" },
-];
+import { SiteNav } from "./site-nav";
 
 /*
  * From 1024px up: the logo 43px in from the left as Figma has it, and the
@@ -16,8 +10,10 @@ export const primaryNav = [
  * half the frame in a taller header; here they sit close together with
  * an even gap, and the header is only as tall as the logo needs.
  *
+ * Solutions, Technologies and Partners open a sheet of direct links.
+ *
  * Below that the header is a bar with the logo and a "Menu" button; the
- * nav opens underneath it.
+ * nav opens underneath it, with the same links folded under each label.
  */
 export function SiteHeader({
   className = "",
@@ -37,17 +33,7 @@ export function SiteHeader({
         <Logo className="w-[7.5rem] lg:w-[10.56rem]" />
       </Link>
       <SiteMenu items={primaryNav} />
-      <nav aria-label="Primary" className="hidden lg:block">
-        <ul className="flex gap-[1.75rem] type-button whitespace-nowrap">
-          {primaryNav.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="hover:underline">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <SiteNav items={primaryNav} />
     </header>
   );
 }
