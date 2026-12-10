@@ -211,37 +211,37 @@ export function HeroSlider() {
             </span>
           ))}
         </h1>
+      </div>
 
-        {/* One tick per photo; the current one fills as its time runs. */}
-        <div
-          role="group"
-          aria-label="Choose a photo"
-          className="absolute right-inset bottom-4 flex gap-1.5 lg:right-gutter lg:bottom-5"
-          style={{ color: slide.ink, transition: `color ${FADE}ms` }}
-        >
-          {slides.map((item, index) => (
-            <button
-              key={item.src}
-              type="button"
-              aria-label={`Photo ${index + 1} of ${slides.length}`}
-              aria-current={index === active}
-              onClick={() => setActive(index)}
-              className="relative h-6 w-7 cursor-pointer after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-current after:opacity-40"
-            >
-              <span
-                key={index === active ? `run-${active}` : "idle"}
-                className={`absolute inset-x-0 top-1/2 z-10 h-0.5 origin-left -translate-y-1/2 bg-current ${
-                  index === active
-                    ? still || paused
-                      ? "scale-x-100"
-                      : "animate-[hero-tick_linear_forwards]"
-                    : "scale-x-0"
-                }`}
-                style={{ animationDuration: `${HOLD}ms` }}
-              />
-            </button>
-          ))}
-        </div>
+      {/* One bar per photo, in the hero's bottom right corner; the current one fills as its time runs. */}
+      <div
+        role="group"
+        aria-label="Choose a photo"
+        className="absolute right-0 bottom-0 flex gap-1"
+        style={{ color: slide.ink, transition: `color ${FADE}ms` }}
+      >
+        {slides.map((item, index) => (
+          <button
+            key={item.src}
+            type="button"
+            aria-label={`Photo ${index + 1} of ${slides.length}`}
+            aria-current={index === active}
+            onClick={() => setActive(index)}
+            className="relative h-6 w-9 cursor-pointer after:absolute after:inset-x-0 after:bottom-0 after:h-1.5 after:bg-current after:opacity-40 lg:w-12"
+          >
+            <span
+              key={index === active ? `run-${active}` : "idle"}
+              className={`absolute inset-x-0 bottom-0 z-10 h-1.5 origin-left bg-current ${
+                index === active
+                  ? still || paused
+                    ? "scale-x-100"
+                    : "animate-[hero-tick_linear_forwards]"
+                  : "scale-x-0"
+              }`}
+              style={{ animationDuration: `${HOLD}ms` }}
+            />
+          </button>
+        ))}
       </div>
     </section>
   );
