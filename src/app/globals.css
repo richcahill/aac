@@ -35,3 +35,13 @@
     font-variation-settings: "opsz" 14;
   }
 }
+
+/* The hero's progress tick filling over the time its photo shows. */
+@keyframes hero-tick {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}

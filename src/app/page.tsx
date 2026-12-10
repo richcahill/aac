@@ -1,5 +1,6 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { HeroSlider } from "@/components/hero-slider";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
@@ -82,7 +83,7 @@ const solutions = [
 export default function Home() {
   return (
     <PageShell theme="optics" backdrop={<Backdrop />} className={frameType}>
-      <Hero />
+      <HeroSlider />
 
       <PageColumn>
         <section className="mt-9 px-inset lg:mt-8 lg:pr-gutter lg:pl-content">
@@ -332,65 +333,6 @@ function Backdrop() {
         </div>
       </div>
     </div>
-  );
-}
-
-/*
- * The hero is as tall as Figma draws it only when the window has room:
- * otherwise it gives up height so the intro underneath starts above the
- * fold (the window, less the header and the intro's own height), down to
- * a floor that still holds the three words. It runs the full width of
- * the window; the words stay on the page column.
- *
- * From 1024px up the photo keeps Figma's vertical crop at any height, so
- * a shorter hero shows more of the cabin to the right rather than cutting
- * into the passenger. Below that the hero is closer to square, so the
- * photo covers it from its (mirrored) right edge: the passenger stays in
- * the right half and the words keep the pale pillar. On windows wider
- * than the column the words move in with it, so the photo grows until
- * the pillar (its first 24%) still reaches past them.
- */
-function Hero() {
-  return (
-    <section className="relative [container-type:size] h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_14rem),var(--hero-height))] overflow-hidden [--hero-height:26rem] sm:[--hero-height:30rem] lg:h-[clamp(22rem,calc(100svh_-_var(--spacing-header)_-_12.5rem),var(--hero-height))] lg:[--hero-height:44.49rem]">
-      <div className="absolute inset-0 -scale-x-100">
-        <div className="absolute inset-0 lg:inset-auto lg:top-1/2 lg:right-[-0.36%] lg:-translate-y-[34.67%] lg:aspect-[2912/1440] lg:w-[max(100cqw,302.5cqh,calc((max(0px,(100cqw_-_90rem)_/_2)_+_16.5rem)_/_0.24))]">
-          <Image
-            src="/images/home/hero.png"
-            alt="A passenger sits back in a quiet car cabin."
-            fill
-            priority
-            sizes="(min-width: 64rem) 150vw, (min-width: 40rem) 130vw, 220vw"
-            className="object-cover object-right"
-          />
-        </div>
-      </div>
-      <div
-        aria-hidden
-        className="absolute inset-0 overflow-hidden opacity-80 mix-blend-soft-light"
-      >
-        <div className="absolute top-[-34.8%] left-0 h-[177.51%] w-[166.53%]">
-          <Image
-            src="/images/home/hero-grain.png"
-            alt=""
-            fill
-            sizes="170vw"
-            className="max-lg:object-cover"
-          />
-        </div>
-      </div>
-      <h1 className="relative mx-auto flex w-full max-w-page flex-col pt-14 type-h2 text-ink [--text-h2--letter-spacing:0.05em] lg:pt-[6.745rem] lg:[--text-h2:2.023rem]">
-        <span className="pl-[calc(var(--spacing-inset)+2.75rem)] lg:pl-[9.4275rem]">
-          sensing
-        </span>
-        <span className="mt-5 pl-inset lg:mt-[2.139rem] lg:pl-[5.125rem]">
-          what’s
-        </span>
-        <span className="mt-4 pl-[calc(var(--spacing-inset)+2.75rem)] lg:mt-[1.852rem] lg:pl-[9.4275rem]">
-          next
-        </span>
-      </h1>
-    </section>
   );
 }
 
