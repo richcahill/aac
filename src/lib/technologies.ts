@@ -61,6 +61,10 @@ export type TechnologyPage = {
   /** A systems page: an opening line and numbered columns, not categories. */
   intro?: string;
   columns?: SystemColumn[];
+  /** A wide photo between the opening line and the columns. */
+  picture?: Picture;
+  /** Print that photo onto the page (a product cut-out on white). */
+  multiply?: boolean;
   /** A software page: the opening line, a paragraph, a brand badge and rows. */
   body?: string;
   link?: { label: string; href: string };
@@ -300,6 +304,84 @@ export const technologies: Technology[] = [
         },
         tone: 2,
         categories: [],
+        intro:
+          "Speakers, microphones and tuning built into one system for a car cabin, a headset or a living room.",
+        picture: {
+          src: "/images/acoustics/systems.png",
+          width: 768,
+          height: 1024,
+        },
+        columns: [
+          {
+            title: "Cabin sound",
+            description:
+              "Speaker layouts, amplification and tuning for car cabins, from a single door speaker to immersive, multi-zone sound.",
+            sections: [
+              {
+                label: "Configurations",
+                text: "Door, dash, headrest and ceiling speakers, placed and tuned as one system.",
+                images: [
+                  {
+                    src: "/images/solutions/automotive-1.jpg",
+                    width: 820,
+                    height: 1053,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Passenger cars, electric vehicles and commercial cabins.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Voice pickup",
+            description:
+              "Microphone arrays and voice sensors that hear one speaker clearly through road noise, music and other voices.",
+            sections: [
+              {
+                label: "Configurations",
+                text: "Beamforming arrays of MEMS microphones, with vibration pickup for earphones and glasses.",
+                images: [
+                  {
+                    src: "/images/solutions/mixed-reality-3.jpg",
+                    width: 820,
+                    height: 1053,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Phones, earphones, smart glasses and in-car assistants.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Device audio",
+            description:
+              "Complete speaker and microphone modules for phones, laptops, wearables and smart speakers, delivered tested and tuned.",
+            sections: [
+              {
+                label: "Configurations",
+                text: "Speaker boxes, receivers and microphone modules sized to the enclosure.",
+                images: [
+                  {
+                    src: "/images/solutions/consumer-electronics-1.jpg",
+                    width: 820,
+                    height: 1056,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Phones, tablets, laptops, wearables and home devices.",
+                images: [],
+              },
+            ],
+          },
+        ],
       },
       {
         slug: "software-tuning",
@@ -312,6 +394,67 @@ export const technologies: Technology[] = [
         },
         tone: 3,
         categories: [],
+        intro: "Sound, tuned for the product it lives in.",
+        body: "Our acoustic engineers and algorithms take a speaker or microphone from a good part to a great product, in our labs and listening rooms and on your production line.",
+        rows: [
+          {
+            stage: "Tuning",
+            name: "Sound tuning",
+            description:
+              "Each product tuned in our labs and listening rooms, so a speaker sounds as intended in its final enclosure.",
+            audience: "For device and car makers",
+            media: [
+              {
+                src: "/images/acoustics/software-tuning.png",
+                width: 1448,
+                height: 1086,
+              },
+              {
+                useCase:
+                  "A phone speaker tuned in its finished case, so music keeps its bass and voices stay clear at full volume.",
+              },
+            ],
+          },
+          {
+            stage: "Algorithms",
+            name: "Audio algorithms",
+            description:
+              "Bass enhancement, loudness and speaker protection that get more sound from small speakers safely.",
+            audience: "For phone, laptop and wearable makers",
+            media: [
+              {
+                useCase:
+                  "A laptop plays louder and fuller without pushing its speakers past their limits.",
+              },
+            ],
+          },
+          {
+            stage: "Voice",
+            name: "Voice processing",
+            description:
+              "Noise suppression, echo cancellation and beamforming that keep a voice clear on a call or with an assistant.",
+            audience: "For earphone, assistant and cabin designers",
+            media: [
+              {
+                useCase:
+                  "A driver talks to the car's assistant over road noise and music, and is understood first time.",
+              },
+            ],
+          },
+          {
+            stage: "Testing",
+            name: "Acoustic testing",
+            description:
+              "Anechoic chambers, listening rooms and automated test lines that measure every unit against its target.",
+            audience: "For quality and validation teams",
+            media: [
+              {
+                useCase:
+                  "Every speaker leaving the line is measured, so the millionth unit sounds like the first.",
+              },
+            ],
+          },
+        ],
       },
       {
         slug: "brand-services",
@@ -324,6 +467,51 @@ export const technologies: Technology[] = [
         },
         tone: 4,
         categories: [],
+        intro:
+          "Sound that carries your brand, designed, tuned and checked with you from the first concept to the production line.",
+        picture: {
+          src: "/images/acoustics/brand-services.png",
+          width: 614,
+          height: 860,
+        },
+        columns: [
+          {
+            title: "Sound design",
+            description:
+              "Signature sound profiles shaped with your designers and confirmed in listening tests before tooling starts.",
+            sections: [
+              {
+                label: "Deliverables",
+                text: "Target curves, sound profiles and listening-test reports.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Co-development",
+            description:
+              "Our acoustic engineers work inside your programme, choosing parts and enclosures that reach the sound you want.",
+            sections: [
+              {
+                label: "Deliverables",
+                text: "Component selection, enclosure reviews and prototype builds.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Production support",
+            description:
+              "Engineers on your line keep every unit sounding like the one you approved.",
+            sections: [
+              {
+                label: "Deliverables",
+                text: "End-of-line test specifications, tuning files and quality reports.",
+                images: [],
+              },
+            ],
+          },
+        ],
       },
     ],
   },
@@ -362,6 +550,84 @@ export const technologies: Technology[] = [
         },
         tone: 1,
         categories: [],
+        intro:
+          "Lenses, camera modules and actuators, made from wafer to finished camera for phones, cars and headsets.",
+        picture: {
+          src: "/images/optics/hardware.png",
+          width: 1254,
+          height: 1254,
+        },
+        columns: [
+          {
+            title: "Lenses",
+            description:
+              "WLG glass lenses, plastic lenses and glass-plastic hybrid lenses, moulded to tight tolerances for sharper images in thinner devices.",
+            sections: [
+              {
+                label: "Types",
+                text: "WLG glass, plastic and glass-plastic hybrid.",
+                images: [
+                  {
+                    src: "/images/optics/hardware-lens.png",
+                    width: 1254,
+                    height: 1254,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Phone, laptop, vehicle and headset cameras.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Camera modules",
+            description:
+              "Main, wide-angle and telephoto camera modules, assembled and calibrated around the lenses we make.",
+            sections: [
+              {
+                label: "Types",
+                text: "Main, ultra-wide, telephoto and sensing modules.",
+                images: [
+                  {
+                    src: "/images/optics/systems/imaging-configurations.jpg",
+                    width: 805,
+                    height: 762,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Phones, laptops, vehicles and drones.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Optical actuators",
+            description:
+              "Actuators that move a lens to focus and steady the image, so photos stay sharp in a moving hand or car.",
+            sections: [
+              {
+                label: "Types",
+                text: "Autofocus and optical image stabilisation actuators.",
+                images: [
+                  {
+                    src: "/images/optics/systems/imaging-performance-2.jpg",
+                    width: 804,
+                    height: 762,
+                  },
+                ],
+              },
+              {
+                label: "Applications",
+                text: "Phone and vehicle cameras.",
+                images: [],
+              },
+            ],
+          },
+        ],
       },
       {
         slug: "design-integration",
@@ -374,6 +640,51 @@ export const technologies: Technology[] = [
         },
         tone: 3,
         categories: [],
+        intro:
+          "Optical design, prototyping and assembly, so a lens system performs as well in the device as it did on paper.",
+        picture: {
+          src: "/images/optics/design-integration.png",
+          width: 1536,
+          height: 1024,
+        },
+        columns: [
+          {
+            title: "Optical design",
+            description:
+              "Lens and light-path design, simulated for sharpness, stray light and tolerance before anything is moulded.",
+            sections: [
+              {
+                label: "Tools",
+                text: "Ray tracing, tolerance analysis and stray-light simulation.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Prototyping",
+            description:
+              "Prototype lenses and modules, built quickly and measured in our labs against the design.",
+            sections: [
+              {
+                label: "Deliverables",
+                text: "Prototype lenses, test modules and measurement reports.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Integration",
+            description:
+              "Alignment, calibration and testing of the optics inside your device, carried through to mass production.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Phones, headsets, vehicles and sensing systems.",
+                images: [],
+              },
+            ],
+          },
+        ],
       },
       {
         slug: "systems",
@@ -592,6 +903,52 @@ export const technologies: Technology[] = [
         },
         tone: 1,
         categories: [],
+        intro:
+          "Linear motors and the chips that drive them, sized for phones, controllers, wearables and car cabins.",
+        picture: {
+          src: "/images/haptics/hardware.png",
+          width: 1774,
+          height: 887,
+        },
+        multiply: true,
+        columns: [
+          {
+            title: "X-axis linear motors",
+            description:
+              "Motors that move side to side for crisp, wide-band feedback across a phone or controller.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Phones, tablets and game controllers.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Z-axis linear motors",
+            description:
+              "Compact motors that move up and down, for devices where space is tightest.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Watches, earphones, wearables and touch panels.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Driver chips",
+            description:
+              "Chips that shape the signal to each motor, so effects designed in RichTap play back as intended.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Any device with a linear motor.",
+                images: [],
+              },
+            ],
+          },
+        ],
       },
       {
         slug: "services",
@@ -604,6 +961,51 @@ export const technologies: Technology[] = [
         },
         tone: 4,
         categories: [],
+        intro:
+          "Haptic engineering from first sketch to production: we design, measure and tune how a product feels with you.",
+        picture: {
+          src: "/images/haptics/services.png",
+          width: 1254,
+          height: 1254,
+        },
+        columns: [
+          {
+            title: "Experience design",
+            description:
+              "Haptic effects designed for your interface and brand, built and reviewed in RichTap Creator.",
+            sections: [
+              {
+                label: "Deliverables",
+                text: "Effect libraries, interaction guidelines and review sessions.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Measurement",
+            description:
+              "Labs that measure acceleration, response time and noise, so every effect is checked against a target.",
+            sections: [
+              {
+                label: "Deliverables",
+                text: "Test reports and motor and driver recommendations.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Production tuning",
+            description:
+              "Calibration and end-of-line tests that keep the feel the same on every unit.",
+            sections: [
+              {
+                label: "Deliverables",
+                text: "Calibration files, test specifications and line support.",
+                images: [],
+              },
+            ],
+          },
+        ],
       },
       {
         slug: "systems",
@@ -616,6 +1018,69 @@ export const technologies: Technology[] = [
         },
         tone: 2,
         categories: [],
+        intro:
+          "Motors, drivers and software combined into one system for a seat, a steering wheel, a controller or a phone.",
+        picture: {
+          src: "/images/haptics/systems.png",
+          width: 1671,
+          height: 941,
+        },
+        columns: [
+          {
+            title: "Cabin haptics",
+            description:
+              "Feedback in seats, steering wheels and touch panels that lets drivers feel an alert without looking away.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Seats, steering wheels and touch controls.",
+                images: [
+                  {
+                    src: "/images/solutions/automotive-2.jpg",
+                    width: 820,
+                    height: 1053,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            title: "Gaming",
+            description:
+              "Controllers and phones that turn what happens in a game into feedback players can feel.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Game controllers, gaming phones and handhelds.",
+                images: [
+                  {
+                    src: "/images/haptics/software/sdk.jpg",
+                    width: 703,
+                    height: 762,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            title: "Wearables and XR",
+            description:
+              "Haptics for headsets, watches and glasses, where feedback has to be felt without being heard.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Headsets, smart glasses and watches.",
+                images: [
+                  {
+                    src: "/images/solutions/mixed-reality-2.jpg",
+                    width: 820,
+                    height: 1053,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
       },
       {
         slug: "software",
@@ -830,6 +1295,51 @@ export const technologies: Technology[] = [
         },
         tone: 2,
         categories: [],
+        intro:
+          "Vapour chambers, fans, cold plates and coolant distribution combined into one cooling system, from the chip to the rack.",
+        picture: {
+          src: "/images/thermal/systems.png",
+          width: 1024,
+          height: 577,
+        },
+        columns: [
+          {
+            title: "Device cooling",
+            description:
+              "Vapour chambers and micro fans in one thin stack that keeps phones, tablets and laptops cool.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Phones, tablets and laptops.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Liquid cooling",
+            description:
+              "Cold plates, manifolds and connectors that carry coolant across a server board.",
+            sections: [
+              {
+                label: "Applications",
+                text: "AI servers and high-performance computing.",
+                images: [],
+              },
+            ],
+          },
+          {
+            title: "Coolant distribution",
+            description:
+              "Coolant distribution units that circulate and monitor coolant for a whole rack.",
+            sections: [
+              {
+                label: "Applications",
+                text: "Data centres and AI racks.",
+                images: [],
+              },
+            ],
+          },
+        ],
       },
     ],
   },

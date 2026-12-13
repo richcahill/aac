@@ -144,9 +144,13 @@ function ProductCard({ product }: { product: Product }) {
 function Systems({
   intro,
   columns,
+  picture,
+  multiply,
 }: {
   intro?: string;
   columns: SystemColumn[];
+  picture?: TechnologyPage["picture"];
+  multiply?: boolean;
 }) {
   return (
     <PageColumn className="px-inset text-ink lg:pr-[1.94rem] lg:pl-[6.34rem]">
@@ -154,6 +158,19 @@ function Systems({
         <p className="max-w-[47rem] pt-12 font-sans text-title font-medium text-pretty lg:pt-[5.4rem]">
           {intro}
         </p>
+      )}
+      {picture && (
+        <div className="relative mt-10 aspect-[3/2] overflow-hidden lg:mt-[4rem] lg:aspect-[21/8]">
+          <Image
+            src={picture.src}
+            alt=""
+            fill
+            sizes="(min-width: 64rem) 85vw, 100vw"
+            className={
+              multiply ? "object-contain mix-blend-multiply" : "object-cover"
+            }
+          />
+        </div>
       )}
       <ol className="mt-12 border-y border-rule lg:mt-[5.4rem] lg:grid lg:grid-cols-3">
         {columns.map((column, index) => (
@@ -342,7 +359,14 @@ export default async function SpecPage({
         </h1>
       </PageColumn>
 
-      {page.columns && <Systems intro={page.intro} columns={page.columns} />}
+      {page.columns && (
+        <Systems
+          intro={page.intro}
+          columns={page.columns}
+          picture={page.picture}
+          multiply={page.multiply}
+        />
+      )}
       {page.rows && <Software page={page} />}
 
       {!page.columns && !page.rows && (

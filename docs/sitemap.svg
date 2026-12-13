@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2434" height="1110" viewBox="0 0 2434 1110">
+<svg xmlns="http://www.w3.org/2000/svg" width="2434" height="1103" viewBox="0 0 2434 1103">
 <title>AAC Technologies site map</title>
 <rect width="100%" height="100%" fill="#fbfbf9"/>
 <text x="64" y="74" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="26" fill="#13205e">AAC Technologies site map</text>
-<text x="64" y="102" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#6b6f86">16 pages built · 12 linked but not designed yet · drawn from the site’s page data, 2026-12-13</text>
+<text x="64" y="102" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#6b6f86">28 pages built · 0 linked but not designed yet · drawn from the site’s page data, 2026-12-13</text>
 <rect x="1850" y="56" width="26" height="18" rx="4" fill="#fff" stroke="#13205e" stroke-width="1.25"/>
 <text x="1884" y="70" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#13205e">Built</text>
 <rect x="1940" y="56" width="26" height="18" rx="4" fill="#f4f4f1" stroke="#c4c3bc" stroke-dasharray="5 4"/>
@@ -37,25 +37,22 @@
 </g>
 <path d="M1655 248V290" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <g>
-<rect x="1524" y="290" width="262" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="1538" y="316" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Investors</text>
-<text x="1538" y="336" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">/investors</text>
-<text x="1538" y="353" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="1524" y="290" width="262" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="1538" y="316" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Investors</text>
+<text x="1538" y="336" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">/investors</text>
 </g>
 <path d="M1947 248V290" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <g>
-<rect x="1816" y="290" width="262" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="1830" y="316" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">News</text>
-<text x="1830" y="336" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">/news</text>
-<text x="1830" y="353" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="1816" y="290" width="262" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="1830" y="316" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">News</text>
+<text x="1830" y="336" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">/news</text>
 </g>
 <path d="M2239 248V290" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <g>
-<rect x="2108" y="290" width="262" height="96" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="2122" y="316" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Contact</text>
-<text x="2122" y="336" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">/contact</text>
-<text x="2122" y="353" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" letter-spacing="0" fill="#9b9a94">Every “Start a conversation” link</text>
-<text x="2122" y="370" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="2108" y="290" width="262" height="79" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="2122" y="316" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Contact</text>
+<text x="2122" y="336" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">/contact</text>
+<text x="2122" y="353" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" letter-spacing="0" fill="#6b6f86">Every “Start a conversation” link</text>
 </g>
 <g>
 <rect x="86" y="390" width="240" height="96" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
@@ -108,28 +105,25 @@
 <text x="392" y="538" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/hardware</text>
 </g>
 <g>
-<rect x="378" y="570" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="392" y="596" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Systems</text>
-<text x="392" y="616" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/systems</text>
-<text x="392" y="633" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="378" y="570" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="392" y="596" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Systems</text>
+<text x="392" y="616" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/systems</text>
 </g>
 <g>
-<rect x="378" y="665" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="392" y="691" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Software &amp; Tuning</text>
-<text x="392" y="711" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/software-tuning</text>
-<text x="392" y="728" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="378" y="648" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="392" y="674" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Software &amp; Tuning</text>
+<text x="392" y="694" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/software-tuning</text>
 </g>
 <g>
-<rect x="378" y="760" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="392" y="786" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Brand Services</text>
-<text x="392" y="806" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/brand-services</text>
-<text x="392" y="823" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="378" y="726" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="392" y="752" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Brand Services</text>
+<text x="392" y="772" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/brand-services</text>
 </g>
-<path d="M366 472V791" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M366 472V757" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M366 523H378" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M366 601H378" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M366 696H378" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M366 791H378" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M366 679H378" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M366 757H378" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M779 376V410" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <g>
 <rect x="648" y="410" width="262" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
@@ -138,26 +132,24 @@
 <text x="662" y="456" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">/technologies/optics</text>
 </g>
 <g>
-<rect x="670" y="492" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="684" y="518" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Hardware</text>
-<text x="684" y="538" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/hardware</text>
-<text x="684" y="555" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="670" y="492" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="684" y="518" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Hardware</text>
+<text x="684" y="538" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/hardware</text>
 </g>
 <g>
-<rect x="670" y="587" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="684" y="613" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Design &amp; Integration</text>
-<text x="684" y="633" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/design-integration</text>
-<text x="684" y="650" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="670" y="570" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="684" y="596" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Design &amp; Integration</text>
+<text x="684" y="616" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/design-integration</text>
 </g>
 <g>
-<rect x="670" y="682" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
-<text x="684" y="708" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Systems</text>
-<text x="684" y="728" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/systems</text>
+<rect x="670" y="648" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="684" y="674" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Systems</text>
+<text x="684" y="694" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/systems</text>
 </g>
-<path d="M658 472V713" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M658 472V679" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M658 523H670" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M658 618H670" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M658 713H670" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M658 601H670" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M658 679H670" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M1071 376V410" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <g>
 <rect x="940" y="410" width="262" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
@@ -166,34 +158,31 @@
 <text x="954" y="456" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">/technologies/haptics</text>
 </g>
 <g>
-<rect x="962" y="492" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="976" y="518" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Hardware</text>
-<text x="976" y="538" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/hardware</text>
-<text x="976" y="555" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="962" y="492" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="976" y="518" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Hardware</text>
+<text x="976" y="538" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/hardware</text>
 </g>
 <g>
-<rect x="962" y="587" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="976" y="613" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Services</text>
-<text x="976" y="633" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/services</text>
-<text x="976" y="650" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="962" y="570" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="976" y="596" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Services</text>
+<text x="976" y="616" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/services</text>
 </g>
 <g>
-<rect x="962" y="682" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="976" y="708" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Systems</text>
-<text x="976" y="728" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/systems</text>
-<text x="976" y="745" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="962" y="648" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="976" y="674" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Systems</text>
+<text x="976" y="694" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/systems</text>
 </g>
 <g>
-<rect x="962" y="777" width="240" height="79" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
-<text x="976" y="803" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Software</text>
-<text x="976" y="823" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/software</text>
-<text x="976" y="840" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" letter-spacing="0" fill="#6b6f86">↗ richtap-haptics.com</text>
+<rect x="962" y="726" width="240" height="79" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="976" y="752" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Software</text>
+<text x="976" y="772" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/software</text>
+<text x="976" y="789" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" letter-spacing="0" fill="#6b6f86">↗ richtap-haptics.com</text>
 </g>
-<path d="M950 472V808" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M950 472V757" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M950 523H962" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M950 618H962" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M950 713H962" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M950 808H962" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M950 601H962" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M950 679H962" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
+<path d="M950 757H962" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M1363 376V410" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <g>
 <rect x="1232" y="410" width="262" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
@@ -207,33 +196,32 @@
 <text x="1268" y="538" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/hardware</text>
 </g>
 <g>
-<rect x="1254" y="570" width="240" height="79" rx="8" fill="#f4f4f1" stroke="#c4c3bc" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="1268" y="596" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#9b9a94">Systems</text>
-<text x="1268" y="616" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#9b9a94">…/systems</text>
-<text x="1268" y="633" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10" letter-spacing="0.8" fill="#9b9a94">NOT DESIGNED YET</text>
+<rect x="1254" y="570" width="240" height="62" rx="8" fill="#ffffff" stroke="#13205e" stroke-width="1.25"/>
+<text x="1268" y="596" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#13205e">Systems</text>
+<text x="1268" y="616" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="11.5" fill="#5a628a">…/systems</text>
 </g>
 <path d="M1242 472V601" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M1242 523H1254" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
 <path d="M1242 601H1254" fill="none" stroke="#9aa1bd" stroke-width="1.25"/>
-<path d="M64 912H2370" stroke="#e3e3dd"/>
-<text x="64" y="952" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="12" letter-spacing="1" fill="#13205e">SUB-BRANDS MENU</text>
-<text x="64" y="974" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6b6f86">No brand pages yet. Each brand opens the logo row on its market’s solution page.</text>
-<rect x="64" y="996" width="216" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
-<text x="172" y="1018" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">Premium Sound Solutions</text>
-<text x="172" y="1035" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/automotive#brands</text>
-<rect x="294" y="996" width="215.6" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
-<text x="401.8" y="1018" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">PSG</text>
-<text x="401.8" y="1035" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/automotive#brands</text>
-<rect x="523.6" y="996" width="215.6" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
-<text x="631.4" y="1018" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">First Light Car</text>
-<text x="631.4" y="1035" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/automotive#brands</text>
-<rect x="753.2" y="996" width="282.6" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
-<text x="894.5" y="1018" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">RichTap</text>
-<text x="894.5" y="1035" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/consumer-electronics#brands</text>
-<rect x="1049.8000000000002" y="996" width="235.70000000000002" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
-<text x="1167.65" y="1018" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">Dispelix</text>
-<text x="1167.65" y="1035" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/mixed-reality#brands</text>
-<rect x="1299.5000000000002" y="996" width="262.5" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
-<text x="1430.7500000000002" y="1018" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">Jyunsdei</text>
-<text x="1430.7500000000002" y="1035" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/ai-infrastructure#brands</text>
+<path d="M64 905H2370" stroke="#e3e3dd"/>
+<text x="64" y="945" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="12" letter-spacing="1" fill="#13205e">SUB-BRANDS MENU</text>
+<text x="64" y="967" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#6b6f86">No brand pages yet. Each brand opens the logo row on its market’s solution page.</text>
+<rect x="64" y="989" width="216" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
+<text x="172" y="1011" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">Premium Sound Solutions</text>
+<text x="172" y="1028" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/automotive#brands</text>
+<rect x="294" y="989" width="215.6" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
+<text x="401.8" y="1011" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">PSG</text>
+<text x="401.8" y="1028" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/automotive#brands</text>
+<rect x="523.6" y="989" width="215.6" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
+<text x="631.4" y="1011" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">First Light Car</text>
+<text x="631.4" y="1028" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/automotive#brands</text>
+<rect x="753.2" y="989" width="282.6" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
+<text x="894.5" y="1011" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">RichTap</text>
+<text x="894.5" y="1028" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/consumer-electronics#brands</text>
+<rect x="1049.8000000000002" y="989" width="235.70000000000002" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
+<text x="1167.65" y="1011" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">Dispelix</text>
+<text x="1167.65" y="1028" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/mixed-reality#brands</text>
+<rect x="1299.5000000000002" y="989" width="262.5" height="50" rx="25" fill="#fff" stroke="#13205e" stroke-width="1"/>
+<text x="1430.7500000000002" y="1011" text-anchor="middle" font-family="'DM Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#13205e">Jyunsdei</text>
+<text x="1430.7500000000002" y="1028" text-anchor="middle" font-family="'DM Mono', 'SFMono-Regular', Menlo, monospace" font-size="10.5" fill="#5a628a">/solutions/ai-infrastructure#brands</text>
 </svg>

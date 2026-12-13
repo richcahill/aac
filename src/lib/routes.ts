@@ -1,12 +1,20 @@
 import { getSolution } from "./solutions";
 import { getTechnology, getTechnologyPage } from "./technologies";
 
-const fixed = new Set(["/", "/solutions", "/technologies", "/design-system"]);
+const fixed = new Set([
+  "/",
+  "/solutions",
+  "/technologies",
+  "/design-system",
+  "/contact",
+  "/investors",
+  "/news",
+]);
 
 /**
  * Whether a link leads somewhere. Pages that have not been designed yet
- * (contact, investors, news and the empty technology sub-pages) are not
- * live; links to them are drawn greyed out and cannot be followed.
+ * (investor documents, press releases and any empty technology sub-page)
+ * are not live; links to them are drawn greyed out and cannot be followed.
  */
 export function isLive(href: string) {
   if (/^(https?:|mailto:|tel:)/.test(href)) return true;
