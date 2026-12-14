@@ -7,7 +7,10 @@ import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
+import { Accordion, AccordionItem } from "@/components/accordion";
+import { TextLink } from "@/components/text-link";
 import { getSolution, solutions } from "@/lib/solutions";
+import { solutionSystems } from "@/lib/solution-systems";
 
 /*
  * Solution page, from the five Figma "Solution Pages" frames (Automotive,
@@ -41,6 +44,7 @@ export default async function SolutionPage({
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
   const { hero, logos } = solution;
+  const systems = solutionSystems[solution.slug] ?? [];
 
   return (
     <PageShell
@@ -159,6 +163,74 @@ export default async function SolutionPage({
             ))}
           </Carousel>
         </section>
+
+        {/*
+         * What AAC builds for this market, under each technology: a short,
+         * hand-picked list rather than a filter over the technology pages.
+         * The first is open; the rest stay folded so the page stays short.
+         */}
+        {systems.length > 0 && (
+          <section
+            id="systems"
+            aria-labelledby="systems-heading"
+            className="mt-20 scroll-mt-24 px-inset lg:mt-24 lg:pl-content"
+          >
+            <div>
+              <p className="type-label text-ink">What we build</p>
+              <h2
+                id="systems-heading"
+                className="mt-3 type-h2 text-ink-strong lg:mt-4"
+              >
+                For {solution.name.toLowerCase()}, by technology.
+              </h2>
+            </div>
+            <div className="mt-8 lg:mt-10">
+              <Accordion>
+                {systems.map((system, index) => (
+                  <AccordionItem
+                    key={system.title}
+                    title={`${system.label}: ${system.title}`}
+                    defaultOpen={index === 0}
+                  >
+                    {system.intro && (
+                      <p className="max-w-[44rem] type-body text-ink">
+                        {system.intro}
+                      </p>
+                    )}
+                    <ul className="mt-6 border-b border-ink/30 lg:mt-8">
+                      {system.items.map((item) => (
+                        <li
+                          key={item.name}
+                          className="grid gap-1 border-t border-ink/30 py-4 lg:grid-cols-[17rem_1fr_15rem] lg:gap-8 lg:py-5"
+                        >
+                          <p className="type-body-strong text-ink-strong">
+                            {item.name}
+                          </p>
+                          <p className="type-small text-ink">{item.text}</p>
+                          {item.detail && (
+                            <p className="type-small text-ink/70 lg:text-right">
+                              {item.detail}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                      <TextLink href={`/technologies/${system.technology}`}>
+                        See the full {system.label.toLowerCase()} range
+                      </TextLink>
+                      <TextLink
+                        href={`/contact?market=${solution.slug}&technology=${system.technology}`}
+                      >
+                        Enquire
+                      </TextLink>
+                    </div>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </section>
+        )}
 
         <section className="mt-20 mb-24 px-inset lg:mt-24 lg:mb-28 lg:px-0 lg:pl-content">
           <ClosingCta problem="engineering" gap="1.211rem" />

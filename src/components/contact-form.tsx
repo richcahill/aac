@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { technologies } from "@/lib/technologies";
 import { solutions } from "@/lib/solutions";
 
@@ -13,6 +13,23 @@ const field =
  */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
+  const technologyRef = useRef<HTMLSelectElement>(null);
+  const marketRef = useRef<HTMLSelectElement>(null);
+
+  // A link from a solution page names its market and technology
+  // (/contact?market=automotive&technology=acoustics): start from those.
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    for (const [ref, key] of [
+      [technologyRef, "technology"],
+      [marketRef, "market"],
+    ] as const) {
+      const value = query.get(key);
+      const select = ref.current;
+      if (value && select && [...select.options].some((o) => o.value === value))
+        select.value = value;
+    }
+  }, [sent]);
 
   if (sent) {
     return (
@@ -62,7 +79,12 @@ export function ContactForm() {
       </label>
       <label className="flex flex-col gap-1">
         <span className="type-label text-ink">Technology</span>
-        <select name="technology" defaultValue="" className={field}>
+        <select
+          ref={technologyRef}
+          name="technology"
+          defaultValue=""
+          className={field}
+        >
           <option value="">Not sure yet</option>
           {technologies.map((technology) => (
             <option key={technology.slug} value={technology.slug}>
@@ -73,7 +95,7 @@ export function ContactForm() {
       </label>
       <label className="flex flex-col gap-1">
         <span className="type-label text-ink">Market</span>
-        <select name="market" defaultValue="" className={field}>
+        <select ref={marketRef} name="market" defaultValue="" className={field}>
           <option value="">Other</option>
           {solutions.map((solution) => (
             <option key={solution.slug} value={solution.slug}>
