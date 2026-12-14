@@ -39,7 +39,7 @@ const brands: NavLink[] = [
     description: "Automotive",
   },
   {
-    label: "First Light Car",
+    label: "First Light",
     href: "/solutions/automotive#brands",
     description: "Automotive",
   },
@@ -54,7 +54,7 @@ const brands: NavLink[] = [
     description: "Mixed Reality",
   },
   {
-    label: "Jyunsdei",
+    label: "Yuandi Technology",
     href: "/solutions/ai-infrastructure#brands",
     description: "AI Infrastructure",
   },

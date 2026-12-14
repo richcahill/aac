@@ -7,25 +7,25 @@ import { SiteLink } from "@/components/site-link";
 export const metadata: Metadata = { title: "Investors | AAC Technologies" };
 
 const facts = [
-  { label: "Listing", value: "Hong Kong Stock Exchange, Main Board" },
+  { label: "Listing", value: "Stock Exchange of Hong Kong" },
   { label: "Stock code", value: "2018" },
-  { label: "Reporting", value: "Interim and annual results" },
+  { label: "Reporting", value: "Results announcements and presentations" },
 ];
 
 /* Documents are not published here yet: their links stay greyed out. */
 const reports = [
   { title: "Annual results announcement", href: "/investors/annual-results" },
-  { title: "Annual report", href: "/investors/annual-report" },
-  { title: "Interim results announcement", href: "/investors/interim-results" },
-  { title: "Interim report", href: "/investors/interim-report" },
-  { title: "ESG report", href: "/investors/esg-report" },
+  { title: "Financial reports", href: "/investors/annual-report" },
+  { title: "Results presentation", href: "/investors/interim-results" },
+  { title: "Dividend history", href: "/investors/interim-report" },
+  { title: "Sustainability report", href: "/investors/esg-report" },
 ];
 
 const governance = [
   { title: "Board of directors", href: "/investors/board" },
   { title: "Board committees", href: "/investors/committees" },
   { title: "Corporate governance", href: "/investors/governance" },
-  { title: "Shareholder meetings", href: "/investors/meetings" },
+  { title: "Shareholders", href: "/investors/meetings" },
 ];
 
 function List({
@@ -68,9 +68,9 @@ export default function InvestorsPage() {
         <section className="mt-10 px-inset text-ink lg:mt-16 lg:pr-gutter lg:pl-content">
           <h1 className="type-h1">Investors</h1>
           <p className="mt-5 max-w-[40rem] type-lead lg:max-w-[49.7rem]">
-            AAC Technologies Holdings Inc. is listed on the Main Board of the
-            Hong Kong Stock Exchange. Results, reports and governance documents
-            are published here.
+            AAC Technologies Holdings Inc. is listed on the Stock Exchange of
+            Hong Kong (stock code 2018). Results, reports and governance
+            documents are published here.
           </p>
         </section>
 

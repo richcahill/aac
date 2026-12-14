@@ -74,7 +74,7 @@ export const solutions: Solution[] = [
         label: "Haptics",
         title: "Interaction you can feel.",
         description:
-          "Linear actuators and seat exciters turn signals into precise motion: smart surfaces that respond to touch, alerts drivers feel before they read, and 4D seats synced to the screen.",
+          "Haptic actuators turn signals into precise motion: smart surfaces that respond to touch, safety warnings drivers can feel, and 4D entertainment for drivers and passengers.",
         bar: "#56575a",
         ink: "#d9d9d9",
       },
@@ -114,7 +114,7 @@ export const solutions: Solution[] = [
         label: "Acoustics",
         title: "A phone that sounds full.",
         description:
-          "Super Linear Speakers, the Ultimate coaxial speaker and back-to-back designs for hi-fi range and private calls, with drivers down to 1.7mm for earphones.",
+          "Super-Linear Structure speakers, the Ultimate coaxial speaker and back-to-back designs for hi-fi range and private calls, with drivers down to 1.7mm for earphones.",
         bar: "#926c2b",
         ink: "#ffffff",
       },
@@ -123,7 +123,7 @@ export const solutions: Solution[] = [
         label: "Thermal",
         title: "Performance that holds.",
         description:
-          "Vapour chambers from 0.25mm and MEMS Coolfan active cooling chips, keeping faster chips at full speed in thinner frames.",
+          "Ultra-thin liquid cooling and MEMS piezoelectric active cooling chips, keeping faster chips at full speed in thinner frames.",
         bar: "#a13803",
         ink: cream,
       },
@@ -132,7 +132,7 @@ export const solutions: Solution[] = [
         label: "Optics",
         title: "A camera that sees more.",
         description:
-          "WLG glass-plastic hybrid lenses, plastic lenses and camera modules up to 200MP, for more light and sharper detail in thinner phones.",
+          "WLG glass-plastic hybrid lenses, plastic lenses from 2 to 200 megapixels and camera modules, for more light and sharper detail in thinner phones.",
         bar: "#babec5",
         ink,
       },
@@ -159,20 +159,20 @@ export const solutions: Solution[] = [
     },
     tiles: [
       {
-        technology: "thermal",
-        label: "Thermal",
-        title: "A robot that keeps going.",
+        technology: "acoustics",
+        label: "Acoustics",
+        title: "A robot that hears.",
         description:
-          "Compact cooling for joints and controllers sealed into tight spaces, keeping motors and processors within temperature through continuous duty.",
-        bar: "#a13803",
-        ink: cream,
+          "Microphone arrays, speakers, audio processing modules and software algorithms that let a robot analyse the sound around it and talk with people.",
+        bar: "#926c2b",
+        ink: "#ffffff",
       },
       {
         technology: "haptics",
         label: "Haptics",
         title: "A robot that moves.",
         description:
-          "Finger actuators for dexterous hands, rotary and linear actuators for joints, and micro stepper and core-less motors that give robots precise, repeatable motion.",
+          "Dexterous hands, finger linear joints, upper and lower limb linear actuators and rotary joints that give humanoid robots fine manipulation and complex motion.",
         bar: "#54575b",
         ink: "#ffffff",
       },
@@ -212,7 +212,7 @@ export const solutions: Solution[] = [
         label: "Thermal",
         title: "Cool against the skin.",
         description:
-          "Ultra-thin, near-silent MEMS Coolfan chips that move heat out of glasses and headsets without adding bulk or noise.",
+          "MEMS piezoelectric active cooling chips that move heat out of compact devices without adding bulk.",
         bar: "#a13803",
         ink: cream,
       },
@@ -221,7 +221,7 @@ export const solutions: Solution[] = [
         label: "Acoustics",
         title: "Sound only you hear.",
         description:
-          "Super-linear speakers built for AR glasses, ultra-slim and low power, already in mass production with leading AR brands.",
+          "Super-linear high-excursion speakers for AR and VR, ultra-slim and low power, with quality sound across the frequency range.",
         bar: "#946f2d",
         ink: "#ffffff",
       },
@@ -251,7 +251,7 @@ export const solutions: Solution[] = [
     },
     logos: {
       src: "/images/solutions/ai-infrastructure-logos.png",
-      alt: "Our partners: Intel. Our brands: Jyunsdei.",
+      alt: "Our partners: Intel. Our brands: Yuandi Technology.",
       width: 994,
       height: 403,
     },
@@ -261,25 +261,25 @@ export const solutions: Solution[] = [
         label: "Thermal",
         title: "Liquid cooling.",
         description:
-          "The full liquid-cooling chain inside the server, from cold plates to manifolds, drawing on the micro-structure machining behind our vapour chambers.",
+          "Coolant distribution units, single- and two-phase cold plates and immersion cooling: the secondary-side hub that links AI servers to the cold source.",
         bar: "#662007",
         ink: cream,
       },
       {
         technology: "thermal",
         label: "Thermal",
-        title: "Air cooling.",
+        title: "Primary side.",
         description:
-          "High-efficiency air-cooling systems for racks and rooms where liquid is not yet installed.",
+          "The external loop that carries heat outdoors: cold source, primary piping and circulation pumps.",
         bar: "#a13803",
         ink: cream,
       },
       {
         technology: "thermal",
         label: "Thermal",
-        title: "Prefabricated modules.",
+        title: "Integrated products.",
         description:
-          "Prefabricated micro-modules and outdoor chillers that bring complete cooling infrastructure on site, ready to connect.",
+          "Air-liquid hybrid micro-modules, liquid-cooling integrated cabinets and power distribution cabinets, for rack-level rapid deployment.",
         bar: "#d0713f",
         ink: cream,
       },

@@ -174,7 +174,7 @@ export default function Home() {
                 description={
                   <>
                     Micro speakers, MEMS microphones and tuning, from a
-                    phone&apos;s earpiece to a 32-speaker car cabin.
+                    phone&apos;s earpiece to a whole car cabin.
                   </>
                 }
               >
@@ -241,7 +241,7 @@ export default function Home() {
                 title="Thermal"
                 href="/technologies/thermal"
                 caption="bg-[#e4c7a4]"
-                description="Ultra-thin vapour chambers, micro fans, liquid cold plates and coolant distribution units, engineered from chip to rack."
+                description="Ultra-thin liquid cooling, MEMS piezoelectric active cooling chips, cold plates and coolant distribution units, engineered from chip to rack."
               >
                 <Layer
                   src="/images/thermal/background.png"
@@ -265,7 +265,7 @@ export default function Home() {
                 title="Haptics"
                 href="/technologies/haptics"
                 caption="bg-[#dcdedc]"
-                description="Linear motors, driver chips and the RichTap design tools and engine, engineered from signal to sensation."
+                description="Haptic actuators, haptic ICs and RichTap® design tools and SDK, engineered from signal to sensation."
               >
                 {/* White card, the brushed plate, then the fingerprints printed over both. */}
                 <div className="absolute inset-0 bg-white" />

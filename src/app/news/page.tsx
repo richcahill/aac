@@ -4,64 +4,14 @@ import { PageColumn, PageShell } from "@/components/page-shell";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { ArrowCircle } from "@/components/arrow";
 import { SiteLink } from "@/components/site-link";
+import { newsHref, pressReleases, stories } from "@/lib/news";
 
 export const metadata: Metadata = { title: "News | AAC Technologies" };
 
-/* Stories lead to the pages they are about. */
-const stories = [
-  {
-    topic: "Haptics",
-    title: "Feedback, designed once, played on any device",
-    href: "/technologies/haptics/software",
-    image: "/images/haptics/landing-software.jpg",
-    position: "50% 30%",
-  },
-  {
-    topic: "Thermal",
-    title: "Cooling AI from the chip to the rack",
-    href: "/technologies/thermal/systems",
-    image: "/images/thermal/landing-systems.jpg",
-    position: "50% 50%",
-  },
-  {
-    topic: "Mixed Reality",
-    title: "Optics and sound for glasses you can wear all day",
-    href: "/solutions/mixed-reality",
-    image: "/images/solutions/mixed-reality-hero.jpg",
-    position: "50% 50%",
-  },
-  {
-    topic: "Acoustics",
-    title: "Inside the listening rooms where every speaker is tuned",
-    href: "/technologies/acoustics/software-tuning",
-    image: "/images/acoustics/software-tuning.png",
-    position: "50% 50%",
-  },
-  {
-    topic: "Automotive",
-    title: "A cabin that hears, sees and responds",
-    href: "/solutions/automotive",
-    image: "/images/solutions/automotive-2.jpg",
-    position: "50% 40%",
-  },
-  {
-    topic: "Robotics",
-    title: "Giving robots the senses to work beside people",
-    href: "/solutions/robotics",
-    image: "/images/solutions/robotics-hero.jpg",
-    position: "50% 50%",
-  },
-];
-
-/* Not written yet: their links stay greyed out. */
-const releases = [1, 2, 3].map((n) => ({
-  title: "Headline to follow",
-  href: `/news/press-release-${n}`,
-}));
-
 /*
- * News. No Figma frame: the Solutions index's opening and tiles for
- * stories, then press releases as a plain list.
+ * News (Figma "News", Direction 1): the opening, six story cards, then
+ * press releases as a plain list. Stories have no pages yet, so their
+ * links stay greyed out.
  */
 export default function NewsPage() {
   return (
@@ -77,9 +27,9 @@ export default function NewsPage() {
 
         <ul className="mt-10 grid gap-2 px-inset sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:pr-gutter lg:pl-content">
           {stories.map((story) => (
-            <li key={story.title} className="flex">
+            <li key={story.slug} className="flex">
               <SiteLink
-                href={story.href}
+                href={newsHref(story)}
                 className="group flex w-full flex-col bg-[#e0dede]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -89,11 +39,13 @@ export default function NewsPage() {
                     fill
                     sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                    style={{ objectPosition: story.position }}
+                    style={{ objectPosition: story.position ?? "50% 50%" }}
                   />
                 </div>
                 <div className="flex flex-1 flex-col items-start gap-3 px-5 pt-5 pb-6 text-ink-strong lg:px-6 lg:pt-6 lg:pb-7">
-                  <span className="type-label text-ink">{story.topic}</span>
+                  <span className="type-label text-ink">
+                    {story.category} · {story.date}
+                  </span>
                   <span className="type-h3 text-pretty">{story.title}</span>
                   <ArrowCircle className="mt-auto pt-2 transition-transform group-hover:translate-x-1" />
                 </div>
@@ -105,15 +57,15 @@ export default function NewsPage() {
         <section className="mt-20 mb-24 px-inset lg:mt-24 lg:mb-28 lg:pr-gutter lg:pl-content">
           <h2 className="type-label text-ink">Press releases</h2>
           <ul className="mt-4 border-b border-ink/40">
-            {releases.map((release) => (
-              <li key={release.href} className="border-t border-ink/40">
+            {pressReleases.map((release) => (
+              <li key={release.slug} className="border-t border-ink/40">
                 <SiteLink
-                  href={release.href}
+                  href={newsHref(release)}
                   className="flex items-baseline justify-between gap-6 py-4 text-ink-strong"
                 >
                   <span className="type-body-strong">{release.title}</span>
-                  <span className="type-small text-ink">
-                    Date to be confirmed
+                  <span className="shrink-0 type-small text-ink">
+                    {release.date}
                   </span>
                 </SiteLink>
               </li>

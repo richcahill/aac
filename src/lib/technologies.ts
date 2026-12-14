@@ -179,7 +179,7 @@ export const technologies: Technology[] = [
               {
                 name: "Master-Level SLS",
                 description:
-                  "The flagship of our Super Linear Speaker platform. Separate vibration with all-metal 3D bass encapsulation give the same performance as our Classic SLS at half the size. Built for flagship phones, foldables and AR/VR.",
+                  "The flagship of our Super-Linear Structure platform. Separate vibration and magnetic circuit systems with all-metal 3D bass encapsulation give the same performance as our Classic SLS at half the size. Built for flagship phones, foldables and AR/VR.",
                 specs: ["Xmax 0.65mm", "Tmax 110°C · 50% smaller"],
                 image: {
                   src: `${sls}/sls-master.png`,
@@ -211,10 +211,10 @@ export const technologies: Technology[] = [
                 },
               },
               {
-                name: "AR Glasses SLS",
+                name: "AR & VR speakers",
                 description:
-                  "An open rear cavity keeps sound close to the ear and private, with fuller low-mids for AR / smart glasses.",
-                specs: ["Xmax 0.5mm", "8 × 20 × 3mm · 1.45g"],
+                  "Super-linear high-excursion speakers for AR and VR, with quality sound across the frequency range.",
+                specs: ["Ultra-slim", "Low power consumption"],
                 image: {
                   src: `${sls}/sls-ar-glasses.png`,
                   width: 277,
@@ -241,13 +241,13 @@ export const technologies: Technology[] = [
                 box: [40.6, 4.9, 44.4],
               },
               {
-                name: "MEMS Voice Pickup Unit · AAZ71",
+                name: "Analog MEMS microphone",
                 description:
-                  "Picks up the wearer’s voice through vibration rather than air, keeping speech clear in noisy surroundings.",
+                  "Small, high-SNR microphones for voice calls, voice commands and noise cancellation.",
                 specs: [
-                  "2.3 × 1.8 × 0.87mm",
-                  "74dB SNR · 7kHz frequency",
-                  "230/460µA power consumption",
+                  "2.75 × 1.85 × 0.95mm",
+                  "59dB SNR · 130dBSPL AOP",
+                  "120µA current",
                 ],
                 image: {
                   src: `${sls}/mems-voice-pickup.png`,
@@ -256,13 +256,13 @@ export const technologies: Technology[] = [
                 },
               },
               {
-                name: "Voice-pickup Accelerometer · AAB22",
+                name: "Digital MEMS microphone",
                 description:
-                  "A two-axis accelerometer that detects voice vibration, automotive-qualified and with built-in self-test.",
+                  "PDM-output microphones for smart speakers and speaker phones, with high resistance to RF noise.",
                 specs: [
-                  "2.0 × 2.0 × 0.87mm LGA · TDM",
-                  "X/Z axes · 5.0/6.5µg/√Hz",
-                  "200–430µA · AEC-Q100 Grade 1",
+                  "3.5 × 2.65 × 1.0mm",
+                  "64dB SNR · 120dBSPL AOP",
+                  "700µA current",
                 ],
                 image: {
                   src: `${sls}/voice-pickup-accelerometer.png`,
@@ -271,13 +271,11 @@ export const technologies: Technology[] = [
                 },
               },
               {
-                name: "Vibration Sensor · BSM0502",
+                name: "Bone vibration sensor",
                 description:
-                  "A bone-conduction voice sensor with the highest signal-to-noise ratio in the series, for clear speech capture in earphones and wearables.",
+                  "A bone-conduction sensor that picks up the wearer's voice, for clear speech capture in earphones and wearables.",
                 specs: [
-                  "3.5 × 2.65 × 1.3mm",
-                  "77dBA SNR · 4.5kHz bandwidth",
-                  "125µA current",
+                  "Earphones and XR glasses",
                 ],
                 image: {
                   src: `${sls}/vibration-sensor.png`,
@@ -315,11 +313,11 @@ export const technologies: Technology[] = [
           {
             title: "Cabin sound",
             description:
-              "Speaker layouts, amplification and tuning for car cabins, from a single door speaker to immersive, multi-zone sound.",
+              "Speaker and amplifier hardware, algorithms and custom tuning for car cabins, for 720° stereo sound around the occupants.",
             sections: [
               {
                 label: "Configurations",
-                text: "Door, dash, headrest and ceiling speakers, placed and tuned as one system.",
+                text: "Speakers, amplifiers and algorithms designed and tuned as one system.",
                 images: [
                   {
                     src: "/images/solutions/automotive-1.jpg",
@@ -330,7 +328,7 @@ export const technologies: Technology[] = [
               },
               {
                 label: "Applications",
-                text: "Passenger cars, electric vehicles and commercial cabins.",
+                text: "Intelligent vehicles.",
                 images: [],
               },
             ],
@@ -361,11 +359,11 @@ export const technologies: Technology[] = [
           {
             title: "Device audio",
             description:
-              "Complete speaker and microphone modules for phones, laptops, wearables and smart speakers, delivered tested and tuned.",
+              "Speaker boxes and microphone modules for phones, laptops, wearables and home devices, with system design and tuning included.",
             sections: [
               {
                 label: "Configurations",
-                text: "Speaker boxes, receivers and microphone modules sized to the enclosure.",
+                text: "All-metal encapsulated speaker boxes and microphone modules.",
                 images: [
                   {
                     src: "/images/solutions/consumer-electronics-1.jpg",
@@ -395,13 +393,13 @@ export const technologies: Technology[] = [
         tone: 3,
         categories: [],
         intro: "Sound, tuned for the product it lives in.",
-        body: "Our acoustic engineers and algorithms take a speaker or microphone from a good part to a great product, in our labs and listening rooms and on your production line.",
+        body: "Our acoustic engineers and algorithms take a speaker or microphone from a good part to a great product, from system design and simulation to tuning, testing and certification.",
         rows: [
           {
             stage: "Tuning",
             name: "Sound tuning",
             description:
-              "Each product tuned in our labs and listening rooms, so a speaker sounds as intended in its final enclosure.",
+              "A professional tuning team tunes each product for different scenes and volumes, so a speaker sounds as intended in its final enclosure.",
             audience: "For device and car makers",
             media: [
               {
@@ -445,12 +443,12 @@ export const technologies: Technology[] = [
             stage: "Testing",
             name: "Acoustic testing",
             description:
-              "Anechoic chambers, listening rooms and automated test lines that measure every unit against its target.",
+              "Professional testing and certification by AAC and third parties, so every design meets its target.",
             audience: "For quality and validation teams",
             media: [
               {
                 useCase:
-                  "Every speaker leaving the line is measured, so the millionth unit sounds like the first.",
+                  "A new speaker is tested and certified by AAC and third parties against its targets.",
               },
             ],
           },
@@ -468,7 +466,7 @@ export const technologies: Technology[] = [
         tone: 4,
         categories: [],
         intro:
-          "Sound that carries your brand, designed, tuned and checked with you from the first concept to the production line.",
+          "Audio brand customization: AAC and industry-leading audio brands, acoustic system design and marketing support for your product.",
         picture: {
           src: "/images/acoustics/brand-services.png",
           width: 614,
@@ -476,37 +474,37 @@ export const technologies: Technology[] = [
         },
         columns: [
           {
-            title: "Sound design",
+            title: "Brand authorization",
             description:
-              "Signature sound profiles shaped with your designers and confirmed in listening tests before tooling starts.",
+              "AAC brand authorization and other industry-leading audio brand resources, integrated into your product.",
             sections: [
               {
-                label: "Deliverables",
-                text: "Target curves, sound profiles and listening-test reports.",
+                label: "Includes",
+                text: "Brand licensing and resource integration.",
                 images: [],
               },
             ],
           },
           {
-            title: "Co-development",
+            title: "System design",
             description:
-              "Our acoustic engineers work inside your programme, choosing parts and enclosures that reach the sound you want.",
+              "Acoustic equipment and structural design, system stacking and performance simulation, through to prototypes.",
             sections: [
               {
-                label: "Deliverables",
-                text: "Component selection, enclosure reviews and prototype builds.",
+                label: "Includes",
+                text: "Acoustic structural design, performance simulation and prototype design.",
                 images: [],
               },
             ],
           },
           {
-            title: "Production support",
+            title: "Marketing support",
             description:
-              "Engineers on your line keep every unit sounding like the one you approved.",
+              "Selling points, creative design and promotion plans that tell customers about the sound.",
             sections: [
               {
-                label: "Deliverables",
-                text: "End-of-line test specifications, tuning files and quality reports.",
+                label: "Includes",
+                text: "Selling points, creative design, marketing resources and promotion plans.",
                 images: [],
               },
             ],
@@ -588,7 +586,7 @@ export const technologies: Technology[] = [
             sections: [
               {
                 label: "Types",
-                text: "Main, ultra-wide, telephoto and sensing modules.",
+                text: "Front, rear, wide-angle and telephoto modules.",
                 images: [
                   {
                     src: "/images/optics/systems/imaging-configurations.jpg",
@@ -607,11 +605,11 @@ export const technologies: Technology[] = [
           {
             title: "Optical actuators",
             description:
-              "Actuators that move a lens to focus and steady the image, so photos stay sharp in a moving hand or car.",
+              "Optical actuators made in-house, so lens, actuator and module are designed together.",
             sections: [
               {
                 label: "Types",
-                text: "Autofocus and optical image stabilisation actuators.",
+                text: "Optical actuators for camera modules.",
                 images: [
                   {
                     src: "/images/optics/systems/imaging-performance-2.jpg",
@@ -622,7 +620,7 @@ export const technologies: Technology[] = [
               },
               {
                 label: "Applications",
-                text: "Phone and vehicle cameras.",
+                text: "Camera modules for smart devices.",
                 images: [],
               },
             ],
@@ -641,7 +639,7 @@ export const technologies: Technology[] = [
         tone: 3,
         categories: [],
         intro:
-          "Optical design, prototyping and assembly, so a lens system performs as well in the device as it did on paper.",
+          "Hardware, design and algorithms integrated in-house, with an 8-week sample cycle for new projects.",
         picture: {
           src: "/images/optics/design-integration.png",
           width: 1536,
@@ -651,11 +649,11 @@ export const technologies: Technology[] = [
           {
             title: "Optical design",
             description:
-              "Lens and light-path design, simulated for sharpness, stray light and tolerance before anything is moulded.",
+              "Lens and module design, integrated with our optical algorithms.",
             sections: [
               {
-                label: "Tools",
-                text: "Ray tracing, tolerance analysis and stray-light simulation.",
+                label: "Includes",
+                text: "Optical algorithms and hybrid lens configurations from 1G5P to 2G6P.",
                 images: [],
               },
             ],
@@ -663,11 +661,11 @@ export const technologies: Technology[] = [
           {
             title: "Prototyping",
             description:
-              "Prototype lenses and modules, built quickly and measured in our labs against the design.",
+              "Prototype lenses and modules within an 8-week sample cycle, thanks to vertical integration.",
             sections: [
               {
-                label: "Deliverables",
-                text: "Prototype lenses, test modules and measurement reports.",
+                label: "Includes",
+                text: "Samples in 8 weeks for new projects.",
                 images: [],
               },
             ],
@@ -675,11 +673,11 @@ export const technologies: Technology[] = [
           {
             title: "Integration",
             description:
-              "Alignment, calibration and testing of the optics inside your device, carried through to mass production.",
+              "Single, dual and multi-camera solutions, integrated into your device.",
             sections: [
               {
                 label: "Applications",
-                text: "Phones, headsets, vehicles and sensing systems.",
+                text: "Phones, tablets, laptops, vehicles and drones.",
                 images: [],
               },
             ],
@@ -759,11 +757,11 @@ export const technologies: Technology[] = [
           {
             title: "Display optics",
             description:
-              "Optics putting images in front of the eye. See-through waveguides with Dispelix, Pancake optics, micro-projection light engines, AR-HUD.",
+              "Optics putting images in front of the eye. See-through waveguides with Dispelix, SRG diffractive waveguide lenses, light engines, AR-HUD.",
             sections: [
               {
                 label: "Light path",
-                text: "Light engine → collimation (WLG) → Pancake lens → eye",
+                text: "Light engine → waveguide lens → eye",
                 images: [
                   {
                     src: `${os}/display-light-path.jpg`,
@@ -774,7 +772,7 @@ export const technologies: Technology[] = [
               },
               {
                 label: "Configurations",
-                text: "See-through waveguide lenses for AR glasses; Pancake optics for VR headsets; micro-projection light engines; AR-HUD optics for vehicles",
+                text: "See-through waveguide lenses for AR glasses; light engines and EC lenses for XR; AR-HUD components for vehicles",
                 images: [
                   {
                     src: `${os}/display-configurations.jpg`,
@@ -870,7 +868,7 @@ export const technologies: Technology[] = [
     },
     name: "Haptics",
     strapline: "Feedback, at every scale.",
-    lead: "Linear motors, driver chips and the RichTap design tools and engine, engineered from signal to sensation to help phones, game controllers and car cabins respond to touch. Built for a future where people feel what happens on a screen as well as see it.",
+    lead: "Haptic actuators, haptic ICs and RichTap® design tools and SDK, engineered from signal to sensation to help phones, game controllers and car cabins respond to touch. Built for a future where people feel what happens on a screen as well as see it.",
     problem: "haptic",
     portrait: {
       src: "/images/haptics/landing-portrait.jpg",
@@ -904,7 +902,7 @@ export const technologies: Technology[] = [
         tone: 1,
         categories: [],
         intro:
-          "Linear motors and the chips that drive them, sized for phones, controllers, wearables and car cabins.",
+          "Haptic actuators and the ICs that drive them, for phones, tablets, laptops, IoT devices and vehicles.",
         picture: {
           src: "/images/haptics/hardware.png",
           width: 1774,
@@ -913,9 +911,9 @@ export const technologies: Technology[] = [
         multiply: true,
         columns: [
           {
-            title: "X-axis linear motors",
+            title: "Linear actuators",
             description:
-              "Motors that move side to side for crisp, wide-band feedback across a phone or controller.",
+              "Lateral (ELA, SLA) and ultra-wide (ESA) linear actuators and the CSA biomimetic actuator, for crisp, rich feedback.",
             sections: [
               {
                 label: "Applications",
@@ -925,25 +923,25 @@ export const technologies: Technology[] = [
             ],
           },
           {
-            title: "Z-axis linear motors",
+            title: "Ultra-slim actuators",
             description:
-              "Compact motors that move up and down, for devices where space is tightest.",
+              "Slim, lightweight actuators from 2mm, tailored for slim devices.",
             sections: [
               {
                 label: "Applications",
-                text: "Watches, earphones, wearables and touch panels.",
+                text: "Foldable phones and laptop touchpads.",
                 images: [],
               },
             ],
           },
           {
-            title: "Driver chips",
+            title: "Haptic ICs",
             description:
-              "Chips that shape the signal to each motor, so effects designed in RichTap play back as intended.",
+              "In-house haptic ICs that complete a hardware, algorithm and chip solution, so RichTap® effects play back as intended.",
             sections: [
               {
                 label: "Applications",
-                text: "Any device with a linear motor.",
+                text: "Devices with AAC haptic actuators.",
                 images: [],
               },
             ],
@@ -962,7 +960,7 @@ export const technologies: Technology[] = [
         tone: 4,
         categories: [],
         intro:
-          "Haptic engineering from first sketch to production: we design, measure and tune how a product feels with you.",
+          "Custom haptic design with RichTap®: effects for ringtones, music, games, video and UI, built for your device and content.",
         picture: {
           src: "/images/haptics/services.png",
           width: 1254,
@@ -972,35 +970,35 @@ export const technologies: Technology[] = [
           {
             title: "Experience design",
             description:
-              "Haptic effects designed for your interface and brand, built and reviewed in RichTap Creator.",
+              "Haptic effects designed for your interface and content with RichTap® design tools.",
             sections: [
               {
-                label: "Deliverables",
-                text: "Effect libraries, interaction guidelines and review sessions.",
+                label: "Includes",
+                text: "Vibration design for ringtones, music, games, emojis, audio and video.",
                 images: [],
               },
             ],
           },
           {
-            title: "Measurement",
+            title: "Cross-platform",
             description:
-              "Labs that measure acceleration, response time and noise, so every effect is checked against a target.",
+              "Effects that stay consistent across platforms and device types, with a 1–5 ms start and stop.",
             sections: [
               {
-                label: "Deliverables",
-                text: "Test reports and motor and driver recommendations.",
+                label: "Includes",
+                text: "Phones, tablets, game controllers, VR/MR and vehicles.",
                 images: [],
               },
             ],
           },
           {
-            title: "Production tuning",
+            title: "Content partners",
             description:
-              "Calibration and end-of-line tests that keep the feel the same on every unit.",
+              "Haptic features for device makers and for gaming, audiovisual and social content providers.",
             sections: [
               {
-                label: "Deliverables",
-                text: "Calibration files, test specifications and line support.",
+                label: "Includes",
+                text: "Gaming, music, video and social networking.",
                 images: [],
               },
             ],
@@ -1019,7 +1017,7 @@ export const technologies: Technology[] = [
         tone: 2,
         categories: [],
         intro:
-          "Motors, drivers and software combined into one system for a seat, a steering wheel, a controller or a phone.",
+          "Actuators, haptic ICs and RichTap® software combined into one system for a car cockpit, a controller or a phone.",
         picture: {
           src: "/images/haptics/systems.png",
           width: 1671,
@@ -1029,11 +1027,11 @@ export const technologies: Technology[] = [
           {
             title: "Cabin haptics",
             description:
-              "Feedback in seats, steering wheels and touch panels that lets drivers feel an alert without looking away.",
+              "Smart surface interaction and safety warnings drivers can feel, for a safer, more intuitive cockpit.",
             sections: [
               {
                 label: "Applications",
-                text: "Seats, steering wheels and touch controls.",
+                text: "Intelligent cockpits, smart surfaces and automotive displays.",
                 images: [
                   {
                     src: "/images/solutions/automotive-2.jpg",
@@ -1051,7 +1049,7 @@ export const technologies: Technology[] = [
             sections: [
               {
                 label: "Applications",
-                text: "Game controllers, gaming phones and handhelds.",
+                text: "Game controllers, phones and tablets.",
                 images: [
                   {
                     src: "/images/haptics/software/sdk.jpg",
@@ -1065,11 +1063,11 @@ export const technologies: Technology[] = [
           {
             title: "Wearables and XR",
             description:
-              "Haptics for headsets, watches and glasses, where feedback has to be felt without being heard.",
+              "Spatial haptics for VR/MR, and quiet feedback for watches and wearables.",
             sections: [
               {
                 label: "Applications",
-                text: "Headsets, smart glasses and watches.",
+                text: "VR/MR headsets, AR glasses and smartwatches.",
                 images: [
                   {
                     src: "/images/solutions/mixed-reality-2.jpg",
@@ -1103,12 +1101,12 @@ export const technologies: Technology[] = [
         badge: {
           logo: { src: `${hs}/richtap-logo.png`, width: 278, height: 65 },
           alt: "RichTap",
-          note: "An AAC Technologies company",
+          note: "AAC's integrated haptic solution",
         },
         rows: [
           {
             stage: "Design",
-            name: "RichTap Creator",
+            name: "RichTap® design tools",
             description:
               "Design kit for creating haptic effects, covering multiple platforms and devices.",
             audience: "For haptic and interaction designers",
@@ -1119,7 +1117,7 @@ export const technologies: Technology[] = [
           },
           {
             stage: "Playback",
-            name: "RichTap Engine",
+            name: "RichTap® SDK",
             description:
               "The haptic engine that renders effects on the device, giving the same feel across platforms.",
             audience: "For device makers",
@@ -1165,7 +1163,7 @@ export const technologies: Technology[] = [
     spec: { band: ["#8a3a10", 0.95], lower: ["#7a2a05", 0] },
     name: "Thermal",
     strapline: "Heat, at every scale.",
-    lead: "Ultra-thin vapour chambers, micro fans, liquid cold plates and coolant distribution units, engineered from chip to rack to keep phones, laptops and servers running cool. Built for a future where AI runs everywhere, from the pocket to the data centre.",
+    lead: "Ultra-thin liquid cooling, MEMS piezoelectric active cooling chips, cold plates and coolant distribution units, engineered from chip to rack to keep phones, laptops and servers running cool. Built for a future where AI runs everywhere, from the pocket to the data centre.",
     problem: "heat",
     portrait: {
       src: "/images/thermal/landing-portrait.jpg",
@@ -1209,17 +1207,17 @@ export const technologies: Technology[] = [
         tone: 1,
         categories: [
           {
-            title: "Vapour chambers",
+            title: "CDUs",
             icon: 0,
             products: [
               {
-                name: "FCCL vapour chamber",
+                name: "Liquid-cooling CDU",
                 description:
-                  "A copper vapour chamber made from flexible copper clad laminate, shaped around the device to spread heat away from the chip. 0.50mm thick, 5W heat dissipation capacity.",
+                  "The core hub of data-centre liquid cooling, linking servers to the primary-side cold source. Cold-plate and immersion, single-phase and two-phase.",
                 specs: [
-                  "Ultra-Thin SUS VC · 0.25mm · 3W",
-                  "FCCL VC · 0.50mm · 5W",
-                  "Aluminium-Copper Composite VC · 0.41mm · up to 10W",
+                  "CDU range · 15kW–2500kW+",
+                  "Cold-plate · single- and two-phase",
+                  "Immersion · single- and two-phase",
                 ],
                 image: {
                   src: "/images/thermal/hardware/vc-fccl-feature.png",
@@ -1230,13 +1228,13 @@ export const technologies: Technology[] = [
                 box: [37.75, 2.3, 52.25],
               },
               {
-                name: "Ultra-Thin SUS VC",
+                name: "CDU & secondary-side products",
                 description:
-                  "Stainless-steel chamber formed from 0.03mm sheet, at 0.25mm overall the thinnest of the three.",
+                  "Coolant distribution units that link the server loop to the cold source, for cold-plate or immersion cooling.",
                 specs: [
-                  "Ultrapure water working fluid",
-                  "3W heat dissipation",
-                  "70.55 × 56.64 × 0.25mm",
+                  "15kW–2500kW+ range",
+                  "Single- and two-phase",
+                  "Rack-level rapid deployment",
                 ],
                 image: {
                   src: "/images/thermal/hardware/vc-sus.png",
@@ -1246,13 +1244,13 @@ export const technologies: Technology[] = [
                 multiply: true,
               },
               {
-                name: "FCCL VC",
+                name: "Primary-side products",
                 description:
-                  "Flexible copper clad laminate chamber, contoured to the device layout.",
+                  "The external loop that carries heat outdoors: cold source, primary piping and circulation pumps.",
                 specs: [
-                  "Ultrapure water working fluid",
-                  "5W heat dissipation",
-                  "96.56 × 55.2 × 0.50mm",
+                  "Cold source",
+                  "Primary piping",
+                  "Circulation pumps",
                 ],
                 image: {
                   src: "/images/thermal/hardware/vc-fccl.png",
@@ -1262,13 +1260,13 @@ export const technologies: Technology[] = [
                 multiply: true,
               },
               {
-                name: "Aluminium-Copper Composite VC",
+                name: "Integrated products",
                 description:
-                  "Large-format Al/Cu chamber with a C1020 copper mesh wick, carrying the highest load of the three.",
+                  "Multi-module products for a wider range of scenarios.",
                 specs: [
-                  "Ultrapure water working fluid",
-                  "Up to 10W heat dissipation",
-                  "138.83 × [TBC] × 0.41mm",
+                  "Air-liquid hybrid micro-module",
+                  "Liquid-cooling integrated cabinet",
+                  "Power distribution & row-end cabinets",
                 ],
                 image: {
                   src: "/images/thermal/hardware/vc-composite.png",
@@ -1279,9 +1277,9 @@ export const technologies: Technology[] = [
               },
             ],
           },
-          { title: "Micro fans", icon: 1, products: [] },
+          { title: "Active cooling chips", icon: 1, products: [] },
           { title: "Cold plates", icon: 2, products: [] },
-          { title: "Connectors and manifolds", icon: 3, products: [] },
+          { title: "Immersion cooling", icon: 3, products: [] },
         ],
       },
       {
@@ -1296,7 +1294,7 @@ export const technologies: Technology[] = [
         tone: 2,
         categories: [],
         intro:
-          "Vapour chambers, fans, cold plates and coolant distribution combined into one cooling system, from the chip to the rack.",
+          "Liquid cooling from the chip to the rack: ultra-thin cooling for devices and full-stack liquid cooling for data centres.",
         picture: {
           src: "/images/thermal/systems.png",
           width: 1024,
@@ -1306,7 +1304,7 @@ export const technologies: Technology[] = [
           {
             title: "Device cooling",
             description:
-              "Vapour chambers and micro fans in one thin stack that keeps phones, tablets and laptops cool.",
+              "An ultra-thin liquid cooling system for phones, and large-surface cooling for tablets.",
             sections: [
               {
                 label: "Applications",
@@ -1318,7 +1316,7 @@ export const technologies: Technology[] = [
           {
             title: "Liquid cooling",
             description:
-              "Cold plates, manifolds and connectors that carry coolant across a server board.",
+              "Single-phase and two-phase cold plates, and immersion cooling, for AI servers.",
             sections: [
               {
                 label: "Applications",

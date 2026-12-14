@@ -233,7 +233,7 @@ export default function DesignSystemPage() {
               <p className="type-label">Feature</p>
               <h2 className="type-h1">Master-Level SLS</h2>
               <p className="type-body">
-                The flagship of our Super Linear Speaker platform. Built for
+                The flagship of our Super-Linear Structure platform. Built for
                 flagship phones, foldables and AR/VR.
               </p>
               <ul className="list-disc pl-6 type-body">
