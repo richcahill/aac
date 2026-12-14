@@ -69,7 +69,30 @@ function Specs({ items, className }: { items: string[]; className: string }) {
  */
 function Feature({ product }: { product: Product }) {
   const [left, top, width] = product.box ?? [38.75, 3.3, 48.1];
-  const height = top + (width * product.image.height) / product.image.width;
+  const image = product.image;
+  if (!image) {
+    return (
+      <div className="pt-8 text-ink lg:grid lg:grid-cols-[31rem_1fr] lg:gap-x-[7.75rem] lg:pt-[4.28rem] lg:pb-4">
+        <div className="lg:pl-[1.3rem]">
+          <p className="type-label">Feature</p>
+          <h2 className="mt-4 type-h1 text-balance lg:mt-[1.1rem]">
+            {product.name}
+          </h2>
+          <TextLink href="/contact" className="mt-6 inline-block lg:mt-7">
+            Enquire
+          </TextLink>
+        </div>
+        <div className="mt-6 lg:mt-[2.4rem] lg:max-w-[34rem]">
+          <p className="type-body">{product.description}</p>
+          <Specs
+            items={product.specs}
+            className="mt-5 pl-[1.6em] type-body lg:mt-6"
+          />
+        </div>
+      </div>
+    );
+  }
+  const height = top + (width * image.height) / image.width;
   return (
     <div
       className="flex flex-col gap-8 pt-8 text-ink lg:relative lg:block lg:min-h-(--height) lg:pt-[4.28rem]"
@@ -97,10 +120,10 @@ function Feature({ product }: { product: Product }) {
         </TextLink>
       </div>
       <Image
-        src={product.image.src}
+        src={image.src}
         alt={product.name}
-        width={product.image.width}
-        height={product.image.height}
+        width={image.width}
+        height={image.height}
         sizes="(min-width: 64rem) 52vw, 100vw"
         className={`h-auto w-full lg:absolute lg:top-(--top) lg:left-[calc(var(--left)_-_var(--spacing-gutter))] lg:w-(--width) lg:max-w-none ${product.multiply ? "mix-blend-multiply" : ""}`}
       />
@@ -111,16 +134,20 @@ function Feature({ product }: { product: Product }) {
 function ProductCard({ product }: { product: Product }) {
   return (
     <li className="flex items-start gap-5 text-ink lg:gap-[1.5rem]">
-      <div className="relative aspect-[4/5] w-[34%] max-w-[9.6rem] shrink-0 lg:mr-[1.6rem] lg:w-[8rem]">
-        <Image
-          src={product.image.src}
-          alt={product.name}
-          fill
-          sizes="10rem"
-          className={`object-contain ${product.multiply ? "mix-blend-multiply" : ""}`}
-        />
-      </div>
-      <div className="flex flex-col items-start lg:max-w-[14rem]">
+      {product.image && (
+        <div className="relative aspect-[4/5] w-[34%] max-w-[9.6rem] shrink-0 lg:mr-[1.6rem] lg:w-[8rem]">
+          <Image
+            src={product.image.src}
+            alt={product.name}
+            fill
+            sizes="10rem"
+            className={`object-contain ${product.multiply ? "mix-blend-multiply" : ""}`}
+          />
+        </div>
+      )}
+      <div
+        className={`flex flex-col items-start ${product.image ? "lg:max-w-[14rem]" : "border-t border-rule pt-5 lg:max-w-[20rem]"}`}
+      >
         <h3 className="type-small-strong">{product.name}</h3>
         <p className="mt-3 type-small lg:mt-4">{product.description}</p>
         <Specs
@@ -391,7 +418,7 @@ export default async function SpecPage({
                       <>
                         <Feature product={feature} />
                         {rest.length > 0 && (
-                          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-[5.5rem] lg:grid-cols-[27.7rem_27.9rem_1fr] lg:gap-0 lg:pl-[2.3rem]">
+                          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-[5.5rem] lg:grid-cols-[27.7rem_27.9rem_1fr] lg:gap-x-0 lg:gap-y-[4rem] lg:pl-[2.3rem]">
                             {rest.map((product) => (
                               <ProductCard
                                 key={product.name}

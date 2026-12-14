@@ -11,7 +11,8 @@ export type Product = {
   name: string;
   description: string;
   specs: string[];
-  image: { src: string; width: number; height: number };
+  /** Our own picture of the product. Without one it is listed as text. */
+  image?: { src: string; width: number; height: number };
   /** Print the image onto the page (Figma "multiply") instead of over it. */
   multiply?: boolean;
   /** Where a feature's image sits in its panel: left, top, width in rem. */
@@ -223,7 +224,33 @@ export const technologies: Technology[] = [
               },
             ],
           },
-          { title: "Coaxial speakers", icon: 1, products: [] },
+          {
+            title: "Coaxial speakers",
+            icon: 1,
+            products: [
+              {
+                name: "Back-to-back laptop speaker",
+                description:
+                  "Coaxial technology extends the speaker's low and high frequencies while sharply reducing the vibration it passes into the device. A bi-directional diaphragm makes it slimmer and lighter. Built for laptops and other devices that need high volume.",
+                specs: [
+                  "Range 200Hz–14kHz",
+                  "Super-linear FPC structure minimises rolling",
+                ],
+              },
+              {
+                name: "Back-to-back phone speaker",
+                description:
+                  "Suppresses low-frequency sound leakage, with algorithms that raise mid-frequency isolation by an average of 10dB, for private calls on smartphones.",
+                specs: ["Xmax 0.3mm", "Tmax 110°C"],
+              },
+              {
+                name: "Ultimate speaker",
+                description:
+                  "A shared magnetic circuit, an ultra-compliant diaphragm and an ultra-light dome, for high-end smartphones.",
+                specs: ["Xmax ≥ 0.75mm", "High frequencies up to 20kHz"],
+              },
+            ],
+          },
           {
             title: "Microphones and voice pickup",
             icon: 6,
@@ -274,9 +301,7 @@ export const technologies: Technology[] = [
                 name: "Bone vibration sensor",
                 description:
                   "A bone-conduction sensor that picks up the wearer's voice, for clear speech capture in earphones and wearables.",
-                specs: [
-                  "Earphones and XR glasses",
-                ],
+                specs: ["Earphones and XR glasses"],
                 image: {
                   src: `${sls}/vibration-sensor.png`,
                   width: 314,
@@ -285,10 +310,147 @@ export const technologies: Technology[] = [
               },
             ],
           },
-          { title: "Device drivers", icon: 2, products: [] },
-          { title: "System electronics", icon: 4, products: [] },
-          { title: "Automotive Speakers", icon: 5, products: [] },
-          { title: "Vehicle sound and signalling", icon: 3, products: [] },
+          {
+            title: "Device drivers",
+            icon: 2,
+            products: [
+              {
+                name: "TWS earphone drivers",
+                description:
+                  "A full range of drivers for TWS earphones. Our high-excursion, high-sensitivity moving-coil drivers give better low-frequency performance while cutting power consumption.",
+                specs: [
+                  "Ultra-slim driver: 1.7mm",
+                  "High sensitivity, low power consumption",
+                ],
+              },
+              {
+                name: "Smartwatch speakers",
+                description:
+                  "Speaker design and manufacturing for smartwatches: ultra-thin, with high volume.",
+                specs: ["Water resistant (0.5 ATM)"],
+              },
+              {
+                name: "Ultra-slim TV speakers",
+                description:
+                  "Full-range speakers, tweeters and woofers for TVs, led by an ultra-slim series with a 2dB gain in performance.",
+                specs: [],
+              },
+              {
+                name: "All-metal encapsulation",
+                description:
+                  "Ultra-slim all-metal speaker boxes that are louder, smaller, lighter and cooler than classic speaker boxes.",
+                specs: [
+                  "SPL up by over 2.5dB",
+                  "Over 40% less cavity space",
+                  "40–50% lighter",
+                  "Voice coil over 10°C cooler",
+                ],
+              },
+            ],
+          },
+          {
+            title: "System electronics",
+            icon: 4,
+            products: [
+              {
+                name: "20-channel external amplifier",
+                description:
+                  "Lightweight, compact, multi-channel amplifiers with robust cooling, built to stay stable under heavy load. Distortion is under 0.05% and latency under 10ms.",
+                specs: [
+                  "Rated power 1080W",
+                  "12 channels Class AB + 8 channels Class D",
+                  "A²B audio input",
+                  "Processing power 2000 MIPS",
+                ],
+              },
+              {
+                name: "12-channel external amplifier",
+                description: "The same platform for mid-size systems.",
+                specs: [
+                  "Rated power 620W",
+                  "8 channels Class AB + 4 channels Class D",
+                  "Processing power 1000 MIPS",
+                ],
+              },
+              {
+                name: "8-channel booster",
+                description: "A booster to extend an existing head unit.",
+                specs: ["4 channels Class AB + 4 channels Class D"],
+              },
+            ],
+          },
+          {
+            title: "Automotive Speakers",
+            icon: 5,
+            products: [
+              {
+                name: "Coscone headrest speakers",
+                description:
+                  "Patented shallow speaker technology from Premium Sound Solutions (PSS), an AAC company. It scales from 8-inch subwoofers to 2-inch headrest and 3D speakers, with excellent high-frequency performance and off-axis response in a minimal package.",
+                specs: [],
+              },
+              {
+                name: "CDD speakers",
+                description:
+                  "Shallow woofers and subwoofers with high power handling, often used under seats, in subwoofer boxes and as externally coupled subwoofers.",
+                specs: [],
+              },
+              {
+                name: "Ring radiator tweeters",
+                description:
+                  "A dual-surround diaphragm extends ultra-high frequencies for natural, crisp treble.",
+                specs: ["Above 35kHz"],
+              },
+              {
+                name: "100mm dual voice coil midrange",
+                description:
+                  "A dashboard-mounted midrange that combines premium sound with independent E-call for safety.",
+                specs: [],
+              },
+              {
+                name: "WSD tweeter",
+                description:
+                  "A compact, ferrofluid-free tweeter with a patented design, lower resonance and temperature stability.",
+                specs: [],
+              },
+              {
+                name: "Classic woofer",
+                description:
+                  "The standard door speaker for many leading car models, for consistent quality and sound.",
+                specs: [],
+              },
+              {
+                name: "Compact full range speakers",
+                description:
+                  "Wide-band speakers for 3D and immersive audio such as Dolby Atmos.",
+                specs: [],
+              },
+            ],
+          },
+          {
+            title: "Vehicle sound and signalling",
+            icon: 3,
+            products: [
+              {
+                name: "AVAS speakers",
+                description:
+                  "A wide range of acoustic vehicle alerting systems for every system level in size, shape and performance, including wide-range AVAS for propulsion sounds and entertainment.",
+                specs: [],
+              },
+              {
+                name: "EXONO",
+                description:
+                  "Combines AVAS, horn and vehicle communication in a single product, simplifying assembly.",
+                specs: ["Single 25W amplifier"],
+              },
+              {
+                name: "Haptic shakers",
+                description:
+                  "Seat-integrated haptic systems that add a 4D dimension to cabin sound, and carry driver-assistance alerts such as lane assist and collision warnings.",
+                specs: [],
+              },
+            ],
+          },
         ],
       },
       {
@@ -563,7 +725,7 @@ export const technologies: Technology[] = [
             sections: [
               {
                 label: "Types",
-                text: "WLG glass, plastic and glass-plastic hybrid.",
+                text: "WLG glass-plastic hybrid lenses (1G5P, 1G6P, 1G7P, 2G6P) and plastic lenses (3P to 8P, 2 to 200 megapixels).",
                 images: [
                   {
                     src: "/images/optics/hardware-lens.png",
@@ -571,6 +733,16 @@ export const technologies: Technology[] = [
                     height: 1254,
                   },
                 ],
+              },
+              {
+                label: "Performance",
+                text: "A 1G5P hybrid lens reaches F1.65, letting in 15% more light than a 6P plastic lens. A 1G6P hybrid cuts total track length to 6.2mm. Focal length shifts by less than 50µm between −40°C and 80°C.",
+                images: [],
+              },
+              {
+                label: "Sampling",
+                text: "An 8-week sample cycle for new projects.",
+                images: [],
               },
               {
                 label: "Applications",
@@ -586,7 +758,7 @@ export const technologies: Technology[] = [
             sections: [
               {
                 label: "Types",
-                text: "Front, rear, wide-angle and telephoto modules.",
+                text: "Large-aperture main cameras, ultra-wide-angle modules and low-TTL ultra-zoom telephoto modules.",
                 images: [
                   {
                     src: "/images/optics/systems/imaging-configurations.jpg",
@@ -594,6 +766,16 @@ export const technologies: Technology[] = [
                     height: 762,
                   },
                 ],
+              },
+              {
+                label: "Zoom",
+                text: "A wide-angle and telephoto dual camera with up to 4x optical zoom, and a triple camera with up to 10x hybrid zoom.",
+                images: [],
+              },
+              {
+                label: "Algorithms",
+                text: "Production calibration, image tuning and ISP algorithms developed with the hardware.",
+                images: [],
               },
               {
                 label: "Applications",
@@ -609,7 +791,7 @@ export const technologies: Technology[] = [
             sections: [
               {
                 label: "Types",
-                text: "Optical actuators for camera modules.",
+                text: "VCM and SMA actuators, with our own patents in both.",
                 images: [
                   {
                     src: "/images/optics/systems/imaging-performance-2.jpg",
@@ -617,6 +799,16 @@ export const technologies: Technology[] = [
                     height: 762,
                   },
                 ],
+              },
+              {
+                label: "Development",
+                text: "Three actuator R&D centres, with electromagnetic, flexure, stamping, moulding and reliability simulation.",
+                images: [],
+              },
+              {
+                label: "Manufacturing",
+                text: "Vertically integrated from raw materials through stamping and injection moulding to automated assembly.",
+                images: [],
               },
               {
                 label: "Applications",
@@ -916,6 +1108,16 @@ export const technologies: Technology[] = [
               "Lateral (ELA, SLA) and ultra-wide (ESA) linear actuators and the CSA biomimetic actuator, for crisp, rich feedback.",
             sections: [
               {
+                label: "Range",
+                text: "ELA entry-level and SLA advanced lateral actuators, ESA ultra-wide actuators and the CSA biomimetic series.",
+                images: [],
+              },
+              {
+                label: "Performance",
+                text: "Starts and stops in 1–5ms with RichTap®. Proven in more than 10 mainstream products.",
+                images: [],
+              },
+              {
                 label: "Applications",
                 text: "Phones, tablets and game controllers.",
                 images: [],
@@ -928,6 +1130,11 @@ export const technologies: Technology[] = [
               "Slim, lightweight actuators from 2mm, tailored for slim devices.",
             sections: [
               {
+                label: "Range",
+                text: "An ultra-slim actuator series from 2mm, and a 1.8mm virtual button with built-in pressure and position sensing.",
+                images: [],
+              },
+              {
                 label: "Applications",
                 text: "Foldable phones and laptop touchpads.",
                 images: [],
@@ -939,6 +1146,21 @@ export const technologies: Technology[] = [
             description:
               "In-house haptic ICs that complete a hardware, algorithm and chip solution, so RichTap® effects play back as intended.",
             sections: [
+              {
+                label: "Range",
+                text: "RT6010 and RT6612, Class-D high-voltage, high-efficiency drivers for linear actuators.",
+                images: [],
+              },
+              {
+                label: "Key parameters",
+                text: "FCQFN-20 package, 3 × 2 × 0.5mm. 11V peak output, 85% typical efficiency, 1.2ms start-up, −40°C to 85°C.",
+                images: [],
+              },
+              {
+                label: "Algorithms",
+                text: "Adaptive F0 calibration and automatic braking, with full support for RichTap®.",
+                images: [],
+              },
               {
                 label: "Applications",
                 text: "Devices with AAC haptic actuators.",
@@ -1245,13 +1467,8 @@ export const technologies: Technology[] = [
               },
               {
                 name: "Primary-side products",
-                description:
-                  "The external loop that carries heat outdoors.",
-                specs: [
-                  "Cold source",
-                  "Primary piping",
-                  "Circulation pumps",
-                ],
+                description: "The external loop that carries heat outdoors.",
+                specs: ["Cold source", "Primary piping", "Circulation pumps"],
                 image: {
                   src: "/images/thermal/hardware/vc-fccl.png",
                   width: 268,
@@ -1277,9 +1494,87 @@ export const technologies: Technology[] = [
               },
             ],
           },
-          { title: "Active cooling chips", icon: 1, products: [] },
-          { title: "Cold plates", icon: 2, products: [] },
-          { title: "Immersion cooling", icon: 3, products: [] },
+          {
+            title: "Active cooling chips",
+            icon: 1,
+            products: [
+              {
+                name: "CoolFan active cooling chips",
+                description:
+                  "MEMS piezoelectric fans that drive fast, directional airflow at the hottest parts of a device. Chip-scale packaging with SMT support lets them sit almost anywhere in AI phones, smartwatches and XR glasses. In small-batch trial production, with mass production expected in early 2027.",
+                specs: [
+                  "1mm thick",
+                  "Airflow over 3 L/min",
+                  "Power under 100mW",
+                  "Back pressure over 500Pa",
+                  "Noise 30dB",
+                ],
+              },
+            ],
+          },
+          {
+            title: "Cold plates",
+            icon: 2,
+            products: [
+              {
+                name: "Radiating channel cold plate",
+                description:
+                  "Our highest-performing cold plate, for high-power, high-heat-flux chips. Made by 3D printing, laser ablation, chemical etching and laser welding.",
+                specs: [
+                  "Heat source power 3000W",
+                  "Heat flux 120+ W/cm²",
+                  "Tmax 88.4°C",
+                ],
+              },
+              {
+                name: "Manifold channel cold plate",
+                description:
+                  "For the most demanding heat loads. Made by CNC, skiving, brazing and laser welding.",
+                specs: [
+                  "Heat source power 2800W",
+                  "Heat flux 110+ W/cm²",
+                  "Tmax 94.3°C at 4 LPM",
+                ],
+              },
+              {
+                name: "Laser welding cold plate",
+                description:
+                  "Cost-effective cooling for mainstream servers. Made by CNC, skiving and laser welding.",
+                specs: [
+                  "Heat source power 1000W",
+                  "Heat flux 60+ W/cm²",
+                  "Tmax 71.5°C at 1 LPM",
+                ],
+              },
+            ],
+          },
+          {
+            title: "Immersion cooling",
+            icon: 3,
+            products: [
+              {
+                name: "Immersion CDU",
+                description:
+                  "A single-phase immersion CDU that drives cool secondary-side coolant through the tank and past the IT equipment inside it, with temperature, flow and pressure control and anti-condensation. For retrofitting legacy data centres, high-density computing, and sites that need low noise and dust protection.",
+                specs: [
+                  "Variable-frequency 2N pumps",
+                  "Tank temperature monitored at three points",
+                  "RS485 interface",
+                ],
+              },
+              {
+                name: "Immersion tank",
+                description:
+                  "Houses IT equipment in fluorinated fluid, silicone oil or mineral oil, with a uniform-flow loop for inlet and outlet coolant.",
+                specs: [
+                  "Capacity 13U–54U",
+                  "Heat dissipation 5kW–400kW",
+                  "10-inch HMI touch-screen",
+                  "Optional integrated CDU",
+                ],
+              },
+            ],
+          },
         ],
       },
       {
@@ -1306,6 +1601,11 @@ export const technologies: Technology[] = [
             description:
               "An ultra-thin liquid cooling system for phones, and large-surface cooling for tablets.",
             sections: [
+              {
+                label: "Range",
+                text: "Vapour chambers from 0.25mm, heat pipes from D2 to D8, and cooling modules for laptops, servers and robotics.",
+                images: [],
+              },
               {
                 label: "Applications",
                 text: "Phones, tablets and laptops.",

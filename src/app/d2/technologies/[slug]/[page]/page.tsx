@@ -88,14 +88,16 @@ function CategoryPanel({ category }: { category: Category }) {
   return (
     <>
       <div className="pt-12 lg:pt-[3.6rem]">
-        <Feature
-          image={{ ...feature.image, alt: feature.name }}
-          contain
-          kicker="Feature"
-          title={feature.name}
-          body={feature.description}
-          specs={feature.specs}
-        />
+        {feature.image && (
+          <Feature
+            image={{ ...feature.image, alt: feature.name }}
+            contain
+            kicker="Feature"
+            title={feature.name}
+            body={feature.description}
+            specs={feature.specs}
+          />
+        )}
       </div>
       <SectionHeading className="mt-20 lg:mt-[7rem]">
         All {category.title.toLowerCase()}
@@ -112,13 +114,15 @@ function CategoryPanel({ category }: { category: Category }) {
               className={`grid grid-cols-[5rem_1fr] gap-x-5 gap-y-3 border-b border-ink/25 py-6 text-ink-strong lg:py-[1.6rem] ${productGrid}`}
             >
               <div className="relative row-span-4 aspect-[5/4] w-full lg:row-span-1 lg:w-[5.4rem]">
-                <Image
-                  src={product.image.src}
-                  alt=""
-                  fill
-                  sizes="6rem"
-                  className="object-contain mix-blend-multiply"
-                />
+                {product.image && (
+                  <Image
+                    src={product.image.src}
+                    alt=""
+                    fill
+                    sizes="6rem"
+                    className="object-contain mix-blend-multiply"
+                  />
+                )}
               </div>
               <h3 className="type-label font-medium uppercase">
                 {product.name}
