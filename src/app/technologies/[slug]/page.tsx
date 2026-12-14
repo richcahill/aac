@@ -7,7 +7,7 @@ import { ArrowCircle } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
 import { MarketChip } from "@/components/market";
 import { Tile } from "@/components/tile";
-import { TintedTexture } from "@/components/tinted-texture";
+import { TextureWash } from "@/components/aac-texture";
 import { getTechnology, technologies } from "@/lib/technologies";
 
 /*
@@ -146,11 +146,8 @@ export default async function TechnologyLanding({
           }
         >
           {texture && (
-            <TintedTexture
-              src={texture.src}
-              tint={texture.tint === "light" ? undefined : texture.tint}
-              light={texture.tint === "light"}
-              position="50% 0%"
+            <TextureWash
+              name={slug}
               className={`bottom-0 -z-10 h-[22rem] lg:h-(--texture) ${
                 texture.span === "full"
                   ? `left-1/2 w-screen -translate-x-1/2 ${texture.tint === "light" ? "[mask-image:linear-gradient(transparent,black_18%)]" : "[mask-image:linear-gradient(transparent,black_35%)]"}`
@@ -161,7 +158,6 @@ export default async function TechnologyLanding({
               style={
                 {
                   "--texture": texture.height,
-                  opacity: texture.opacity,
                 } as React.CSSProperties
               }
             />

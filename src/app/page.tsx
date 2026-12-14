@@ -1,11 +1,11 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
+import { AacTexture } from "@/components/aac-texture";
 import { SiteLink } from "@/components/site-link";
 import { HeroSlider } from "@/components/hero-slider";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
 import { ClosingCta } from "@/components/closing-cta";
-import { DitheredImage } from "@/components/dithered-image";
 
 /*
  * Homepage, from Figma "AAC_Brand #2_Homepage" (1051:1379).
@@ -178,36 +178,15 @@ export default function Home() {
                   </>
                 }
               >
-                {/*
-                 * The plate is laid over the card with Figma's "linear
-                 * burn", which CSS lacks. Inverting both layers, adding
-                 * them with plus-lighter and inverting the result gives
-                 * the same sum (base + plate - 1).
-                 */}
-                <div className="absolute inset-0 invert">
-                  <div className="absolute inset-0 isolate invert">
-                    <Layer
-                      src="/images/acoustics/background.png"
-                      className="-scale-x-100 object-cover"
-                    />
-                    <Turned
-                      src="/images/acoustics/texture-overlay.png"
-                      className="opacity-75 mix-blend-overlay"
-                      turn="-rotate-90"
-                      fit="object-cover"
-                      dither={{ steps: 4, drift: 0.03 }}
-                    />
-                  </div>
-                  <div className="absolute top-[23.787%] left-[23.008%] h-[52.312%] w-[53.983%] opacity-90 mix-blend-plus-lighter invert">
-                    <Image
-                      src="/images/home/acoustics-product.png"
-                      alt=""
-                      fill
-                      sizes="(min-width: 64rem) 18vw, 16rem"
-                      className="object-fill"
-                    />
-                  </div>
-                </div>
+                <AacTexture name="acoustics" />
+                <Image
+                  src="/images/home/acoustics-tile.jpg"
+                  alt=""
+                  width={482}
+                  height={469}
+                  sizes="(min-width: 64rem) 18vw, 16rem"
+                  className="absolute top-[23.84%] left-[23.05%] h-[52.33%] w-[54%]"
+                />
               </TechnologyCard>
               <TechnologyCard
                 title="Optics"
@@ -215,27 +194,15 @@ export default function Home() {
                 caption="bg-[#d9e1e6]"
                 description="Glass, plastic and hybrid lenses, camera modules and waveguides, engineered from wafer to module."
               >
-                <Layer
-                  src="/images/home/optics-background.png"
-                  className="rotate-180 object-fill"
+                <AacTexture name="optics" />
+                <Image
+                  src="/images/home/optics-tile.jpg"
+                  alt=""
+                  width={480}
+                  height={469}
+                  sizes="(min-width: 64rem) 18vw, 16rem"
+                  className="absolute top-[23.95%] left-[23.05%] h-[52.33%] w-[54%]"
                 />
-                <Turned
-                  src="/images/home/optics-texture.png"
-                  className="opacity-50 mix-blend-color-burn"
-                  turn="-rotate-90 -scale-y-100"
-                  fit="object-fill"
-                  dither={{ steps: 4, drift: 0.03 }}
-                />
-                <div className="absolute top-[23.897%] left-[23.119%] h-[52.312%] w-[53.762%] overflow-hidden mix-blend-luminosity">
-                  <div className="absolute top-[-76.37%] left-[-94.26%] h-[428.31%] w-[418.62%]">
-                    <Image
-                      src="/images/optics/hardware.png"
-                      alt=""
-                      fill
-                      sizes="(min-width: 64rem) 72vw, 64rem"
-                    />
-                  </div>
-                </div>
               </TechnologyCard>
               <TechnologyCard
                 title="Thermal"
@@ -243,23 +210,15 @@ export default function Home() {
                 caption="bg-[#e4c7a4]"
                 description="Ultra-thin liquid cooling, MEMS piezoelectric active cooling chips, cold plates and coolant distribution units, engineered from chip to rack."
               >
-                <Layer
-                  src="/images/thermal/background.png"
-                  className="-scale-x-100 object-cover"
+                <AacTexture name="thermal" />
+                <Image
+                  src="/images/home/thermal-tile.jpg"
+                  alt=""
+                  width={482}
+                  height={470}
+                  sizes="(min-width: 64rem) 18vw, 16rem"
+                  className="absolute top-[24.17%] left-[23.05%] h-[52.55%] w-[54%]"
                 />
-                <Dithered
-                  src="/images/home/thermal-texture.png"
-                  fit="cover"
-                  className="opacity-60 mix-blend-color-burn"
-                  dither={{ steps: 4, drift: 0.02 }}
-                />
-                <div className="absolute top-[24.229%] left-[23.008%] h-[52.532%] w-[53.983%]">
-                  <Turned
-                    src="/images/home/thermal-product.png"
-                    turn="rotate-90"
-                    fit="object-fill"
-                  />
-                </div>
               </TechnologyCard>
               <TechnologyCard
                 title="Haptics"
@@ -267,22 +226,14 @@ export default function Home() {
                 caption="bg-[#dcdedc]"
                 description="Haptic actuators, haptic ICs and RichTap® design tools and SDK, engineered from signal to sensation."
               >
-                {/* White card, the brushed plate, then the fingerprints printed over both. */}
-                <div className="absolute inset-0 bg-white" />
-                <div className="absolute top-[24.229%] left-[23.008%] h-[52.532%] w-[53.983%]">
-                  <Image
-                    src="/images/home/haptics-product.png"
-                    alt=""
-                    fill
-                    sizes="(min-width: 64rem) 18vw, 16rem"
-                    className="object-fill"
-                  />
-                </div>
-                <Dithered
-                  src="/images/home/haptics-texture.png"
-                  fit="cover"
-                  className="opacity-30 mix-blend-multiply"
-                  dither={{ steps: 4, drift: 0.02 }}
+                <AacTexture name="haptics" />
+                <Image
+                  src="/images/home/haptics-tile.jpg"
+                  alt=""
+                  width={482}
+                  height={470}
+                  sizes="(min-width: 64rem) 18vw, 16rem"
+                  className="absolute top-[24.08%] left-[23.05%] h-[52.05%] w-[53.56%] mix-blend-multiply"
                 />
               </TechnologyCard>
             </Carousel>
@@ -436,103 +387,5 @@ function TechnologyCard({
         </div>
       </SiteLink>
     </li>
-  );
-}
-
-/** A full-bleed image layer inside a technology card. */
-function Layer({ src, className }: { src: string; className: string }) {
-  return (
-    <Image
-      src={src}
-      alt=""
-      fill
-      sizes="(min-width: 64rem) 32vw, 28rem"
-      className={className}
-    />
-  );
-}
-
-/**
- * An image layer Figma has turned a quarter turn: the image box takes the
- * parent's height as its width and the other way round, then rotates to
- * fill the parent exactly.
- */
-function Turned({
-  src,
-  turn,
-  fit,
-  dither,
-  className = "",
-}: {
-  src: string;
-  /** Rotation and flip classes, e.g. "-rotate-90 -scale-y-100". */
-  turn: string;
-  /** "object-cover", or "object-fill" for an image Figma has pre-cropped. */
-  fit: "object-cover" | "object-fill";
-  /** Set to redraw the layer as a dither. */
-  dither?: Dither;
-  className?: string;
-}) {
-  return (
-    <div className={`absolute inset-0 [container-type:size] ${className}`}>
-      <div
-        className={`absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 ${turn}`}
-      >
-        {dither ? (
-          <Dithered
-            src={src}
-            fit={fit === "object-fill" ? "fill" : "cover"}
-            dither={dither}
-          />
-        ) : (
-          <Image
-            src={src}
-            alt=""
-            fill
-            sizes="(min-width: 64rem) 32vw, 28rem"
-            className={fit}
-          />
-        )}
-      </div>
-    </div>
-  );
-}
-
-type Dither = Omit<React.ComponentProps<typeof DitheredImage>, "src">;
-
-/**
- * An image layer redrawn as a dither (see DitheredImage). The plain image
- * is what the server sends and what stays where WebGL is missing; once the
- * dither has its canvas, the image steps aside so the two are not drawn on
- * top of each other. The dither always covers its box, so a layer Figma
- * stretches is cropped a little instead.
- */
-function Dithered({
-  src,
-  fit,
-  dither,
-  className = "",
-}: {
-  src: string;
-  fit: "cover" | "fill";
-  dither: Dither;
-  className?: string;
-}) {
-  // The dither reads the same optimised file the browser would be sent.
-  const texture = getImageProps({ src, alt: "", width: 540, height: 540 }).props
-    .src;
-  return (
-    <div
-      className={`absolute inset-0 [&:has(canvas)>img]:invisible ${className}`}
-    >
-      <Image
-        src={src}
-        alt=""
-        fill
-        sizes="(min-width: 64rem) 32vw, 28rem"
-        className={fit === "fill" ? "object-fill" : "object-cover"}
-      />
-      <DitheredImage src={texture} {...dither} />
-    </div>
   );
 }

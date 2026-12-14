@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { MarketAccordion, MarketChip, MarketColumn } from "@/components/market";
 import { ClosingCta } from "@/components/closing-cta";
 import { TextLink } from "@/components/text-link";
-import { TintedTexture } from "@/components/tinted-texture";
+import { TextureWash } from "@/components/aac-texture";
 import {
   getTechnologyPage,
   technologies,
@@ -343,13 +343,12 @@ export default async function SpecPage({
   const found = getTechnologyPage(slug, pageSlug);
   if (!found) notFound();
   const { technology, page } = found;
-  const [bandTint, bandOpacity] = technology.spec?.band ?? ["#6e6436", 0.25];
   /* Markets something on this page is tagged for. */
   const available = [
     ...page.categories.flatMap((category) => category.markets ?? []),
     ...(page.columns ?? []).flatMap((column) => column.markets ?? []),
   ];
-  const [lowerTint, lowerOpacity] = technology.spec?.lower ?? ["#6b5a1e", 0.7];
+  const lowerOpacity = technology.spec?.lower[1] ?? 0.7;
 
   return (
     <PageShell
@@ -364,14 +363,9 @@ export default async function SpecPage({
             className="object-cover"
           />
           {/* The title band's texture, which runs up behind the header. */}
-          <TintedTexture
-            src={
-              technology.spec?.bandSrc ??
-              `/images/${technology.slug}/texture-overlay.png`
-            }
-            tint={bandTint}
+          <TextureWash
+            name={technology.slug}
             className="inset-x-0 top-0 h-(--band)"
-            style={{ opacity: bandOpacity }}
           />
         </>
       }
@@ -445,12 +439,7 @@ export default async function SpecPage({
 
       <section className="relative">
         {lowerOpacity > 0 && (
-          <TintedTexture
-            src={`/images/${technology.slug}/hardware/texture-lower.png`}
-            tint={lowerTint}
-            className="inset-0"
-            style={{ opacity: lowerOpacity }}
-          />
+          <TextureWash name={technology.slug} className="inset-0" />
         )}
         <div className="relative mx-auto w-full max-w-page px-inset pt-20 pb-24 lg:pt-[4.2rem] lg:pb-[3.8rem] lg:pl-[58rem]">
           <ClosingCta problem={technology.problem} gap="1.3rem" size="large" />
