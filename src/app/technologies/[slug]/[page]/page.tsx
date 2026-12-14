@@ -69,30 +69,10 @@ function Specs({ items, className }: { items: string[]; className: string }) {
  */
 function Feature({ product }: { product: Product }) {
   const [left, top, width] = product.box ?? [38.75, 3.3, 48.1];
+  /* Without a picture of our own, the same space is kept for one. */
   const image = product.image;
-  if (!image) {
-    return (
-      <div className="pt-8 text-ink lg:grid lg:grid-cols-[31rem_1fr] lg:gap-x-[7.75rem] lg:pt-[4.28rem] lg:pb-4">
-        <div className="lg:pl-[1.3rem]">
-          <p className="type-label">Feature</p>
-          <h2 className="mt-4 type-h1 text-balance lg:mt-[1.1rem]">
-            {product.name}
-          </h2>
-          <TextLink href="/contact" className="mt-6 inline-block lg:mt-7">
-            Enquire
-          </TextLink>
-        </div>
-        <div className="mt-6 lg:mt-[2.4rem] lg:max-w-[34rem]">
-          <p className="type-body">{product.description}</p>
-          <Specs
-            items={product.specs}
-            className="mt-5 pl-[1.6em] type-body lg:mt-6"
-          />
-        </div>
-      </div>
-    );
-  }
-  const height = top + (width * image.height) / image.width;
+  const size = image ?? { width: 1303, height: 751 };
+  const height = top + (width * size.height) / size.width;
   return (
     <div
       className="flex flex-col gap-8 pt-8 text-ink lg:relative lg:block lg:min-h-(--height) lg:pt-[4.28rem]"
@@ -107,7 +87,9 @@ function Feature({ product }: { product: Product }) {
     >
       <div className="lg:w-[31rem] lg:pl-[1.3rem]">
         <p className="type-label">Feature</p>
-        <h2 className="mt-4 type-h1 lg:mt-[1.1rem] lg:whitespace-nowrap">
+        <h2
+          className={`mt-4 type-h1 lg:mt-[1.1rem] ${image ? "lg:whitespace-nowrap" : "text-balance"}`}
+        >
           {product.name}
         </h2>
         <p className="mt-5 type-body lg:mt-[1.6rem]">{product.description}</p>
@@ -119,14 +101,22 @@ function Feature({ product }: { product: Product }) {
           Enquire
         </TextLink>
       </div>
-      <Image
-        src={image.src}
-        alt={product.name}
-        width={image.width}
-        height={image.height}
-        sizes="(min-width: 64rem) 52vw, 100vw"
-        className={`h-auto w-full lg:absolute lg:top-(--top) lg:left-[calc(var(--left)_-_var(--spacing-gutter))] lg:w-(--width) lg:max-w-none ${product.multiply ? "mix-blend-multiply" : ""}`}
-      />
+      {image ? (
+        <Image
+          src={image.src}
+          alt={product.name}
+          width={image.width}
+          height={image.height}
+          sizes="(min-width: 64rem) 52vw, 100vw"
+          className={`h-auto w-full lg:absolute lg:top-(--top) lg:left-[calc(var(--left)_-_var(--spacing-gutter))] lg:w-(--width) lg:max-w-none ${product.multiply ? "mix-blend-multiply" : ""}`}
+        />
+      ) : (
+        <div
+          aria-hidden
+          className="w-full lg:absolute lg:top-(--top) lg:left-[calc(var(--left)_-_var(--spacing-gutter))] lg:w-(--width) lg:max-w-none border border-dashed border-rule"
+          style={{ aspectRatio: `${size.width} / ${size.height}` }}
+        />
+      )}
     </div>
   );
 }
@@ -134,8 +124,10 @@ function Feature({ product }: { product: Product }) {
 function ProductCard({ product }: { product: Product }) {
   return (
     <li className="flex items-start gap-5 text-ink lg:gap-[1.5rem]">
-      {product.image && (
-        <div className="relative aspect-[4/5] w-[34%] max-w-[9.6rem] shrink-0 lg:mr-[1.6rem] lg:w-[8rem]">
+      <div
+        className={`relative aspect-[4/5] w-[34%] max-w-[9.6rem] shrink-0 lg:mr-[1.6rem] lg:w-[8rem] ${product.image ? "" : "border border-dashed border-rule"}`}
+      >
+        {product.image && (
           <Image
             src={product.image.src}
             alt={product.name}
@@ -143,11 +135,9 @@ function ProductCard({ product }: { product: Product }) {
             sizes="10rem"
             className={`object-contain ${product.multiply ? "mix-blend-multiply" : ""}`}
           />
-        </div>
-      )}
-      <div
-        className={`flex flex-col items-start ${product.image ? "lg:max-w-[14rem]" : "border-t border-rule pt-5 lg:max-w-[20rem]"}`}
-      >
+        )}
+      </div>
+      <div className="flex flex-col items-start lg:max-w-[14rem]">
         <h3 className="type-small-strong">{product.name}</h3>
         <p className="mt-3 type-small lg:mt-4">{product.description}</p>
         <Specs
