@@ -747,6 +747,7 @@ export const technologies: Technology[] = [
         columns: [
           {
             title: "Lenses",
+            markets: ["consumer-electronics", "automotive", "mixed-reality"],
             description:
               "WLG glass lenses, plastic lenses and glass-plastic hybrid lenses, moulded to tight tolerances for sharper images in thinner devices.",
             sections: [
@@ -780,6 +781,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Camera modules",
+            markets: ["consumer-electronics", "mixed-reality"],
             description:
               "Main, wide-angle and telephoto camera modules, assembled and calibrated around the lenses we make.",
             sections: [
@@ -813,6 +815,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Optical actuators",
+            markets: ["consumer-electronics"],
             description:
               "Optical actuators made in-house, so lens, actuator and module are designed together.",
             sections: [
@@ -919,6 +922,7 @@ export const technologies: Technology[] = [
         columns: [
           {
             title: "Imaging systems",
+            markets: ["consumer-electronics", "automotive"],
             description:
               "Cameras that capture the world. Front, main, wide-angle and telephoto in phones, and laptops, vehicle, drone and action cameras.",
             sections: [
@@ -975,6 +979,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Display optics",
+            markets: ["automotive", "mixed-reality"],
             description:
               "Optics putting images in front of the eye. See-through waveguides with Dispelix, SRG diffractive waveguide lenses, light engines, AR-HUD.",
             sections: [
@@ -1031,6 +1036,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Sensing optics",
+            markets: ["automotive"],
             description:
               "Optics helping machines read their surroundings. LiDAR optical parts, driver and cabin monitoring, surround view.",
             sections: [
@@ -1131,6 +1137,7 @@ export const technologies: Technology[] = [
         columns: [
           {
             title: "Linear actuators",
+            markets: ["consumer-electronics", "automotive", "mixed-reality"],
             description:
               "Lateral (ELA, SLA) and ultra-wide (ESA) linear actuators and the CSA biomimetic actuator, for crisp, rich feedback.",
             sections: [
@@ -1153,6 +1160,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Ultra-slim actuators",
+            markets: ["consumer-electronics", "mixed-reality"],
             description:
               "Slim, lightweight actuators from 2mm, tailored for slim devices.",
             sections: [
@@ -1170,6 +1178,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Haptic ICs",
+            markets: ["consumer-electronics", "automotive", "mixed-reality"],
             description:
               "In-house haptic ICs that complete a hardware, algorithm and chip solution, so RichTap® effects play back as intended.",
             sections: [
@@ -1275,6 +1284,7 @@ export const technologies: Technology[] = [
         columns: [
           {
             title: "Cabin haptics",
+            markets: ["automotive"],
             description:
               "Smart surface interaction and safety warnings drivers can feel, for a safer, more intuitive cockpit.",
             sections: [
@@ -1293,6 +1303,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Gaming",
+            markets: ["consumer-electronics", "mixed-reality"],
             description:
               "Controllers and phones that turn what happens in a game into feedback players can feel.",
             sections: [
@@ -1311,6 +1322,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Wearables and XR",
+            markets: ["consumer-electronics", "mixed-reality"],
             description:
               "Spatial haptics for VR/MR, and quiet feedback for watches and wearables.",
             sections: [
@@ -1457,6 +1469,7 @@ export const technologies: Technology[] = [
         categories: [
           {
             title: "CDUs",
+            markets: ["ai-infrastructure"],
             icon: 0,
             products: [
               {
@@ -1523,6 +1536,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Active cooling chips",
+            markets: ["consumer-electronics", "mixed-reality"],
             icon: 1,
             products: [
               {
@@ -1541,6 +1555,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Cold plates",
+            markets: ["ai-infrastructure"],
             icon: 2,
             products: [
               {
@@ -1577,6 +1592,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Immersion cooling",
+            markets: ["ai-infrastructure"],
             icon: 3,
             products: [
               {
@@ -1625,6 +1641,7 @@ export const technologies: Technology[] = [
         columns: [
           {
             title: "Device cooling",
+            markets: ["consumer-electronics"],
             description:
               "An ultra-thin liquid cooling system for phones, and large-surface cooling for tablets.",
             sections: [
@@ -1642,6 +1659,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Liquid cooling",
+            markets: ["ai-infrastructure"],
             description:
               "Single-phase and two-phase cold plates, and immersion cooling, for AI servers.",
             sections: [
@@ -1654,6 +1672,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Coolant distribution",
+            markets: ["ai-infrastructure"],
             description:
               "Coolant distribution units that circulate and monitor coolant for a whole rack.",
             sections: [
