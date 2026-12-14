@@ -1246,7 +1246,7 @@ export const technologies: Technology[] = [
               {
                 name: "Primary-side products",
                 description:
-                  "The external loop that carries heat outdoors: cold source, primary piping and circulation pumps.",
+                  "The external loop that carries heat outdoors.",
                 specs: [
                   "Cold source",
                   "Primary piping",

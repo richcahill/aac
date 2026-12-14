@@ -22,7 +22,7 @@ const other = [
 ];
 
 /*
- * Contact. No Figma frame: it keeps the Solutions index's opening and
+ * Contact. Built before its Figma frame: it keeps the Solutions index's opening and
  * edges, with the enquiry form on the left and other routes on the right.
  */
 export default function ContactPage() {

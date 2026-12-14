@@ -21,9 +21,9 @@ const facts = [
 /* Documents are not published here yet: their links stay greyed out. */
 const reports = [
   { title: "Annual results announcement", href: "/investors/annual-results" },
-  { title: "Financial reports", href: "/investors/annual-report" },
-  { title: "Results presentation", href: "/investors/interim-results" },
-  { title: "Dividend history", href: "/investors/interim-report" },
+  { title: "Financial reports", href: "/investors/financial-reports" },
+  { title: "Results presentation", href: "/investors/results-presentation" },
+  { title: "Dividend history", href: "/investors/dividends" },
   { title: "Sustainability report", href: "/investors/esg-report" },
 ];
 
@@ -31,7 +31,7 @@ const governance = [
   { title: "Board of directors", href: "/investors/board" },
   { title: "Board committees", href: "/investors/committees" },
   { title: "Corporate governance", href: "/investors/governance" },
-  { title: "Shareholders", href: "/investors/meetings" },
+  { title: "Shareholders", href: "/investors/shareholders" },
 ];
 
 const grid = "lg:grid-cols-[22.5rem_1fr]";
