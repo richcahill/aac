@@ -18,7 +18,11 @@ const fixed = new Set([
  */
 export function isLive(href: string) {
   if (/^(https?:|mailto:|tel:)/.test(href)) return true;
-  const path = href.split(/[?#]/)[0].replace(/(.)\/$/, "$1");
+  // Direction 2 mirrors the site under /d2: the same pages are live there.
+  const path = href
+    .split(/[?#]/)[0]
+    .replace(/^\/d2(?=\/|$)/, "")
+    .replace(/(.)\/$/, "$1") || "/";
   if (fixed.has(path)) return true;
   const [section, slug, page, ...rest] = path.split("/").slice(1);
   if (rest.length > 0 || !slug) return false;
@@ -29,4 +33,10 @@ export function isLive(href: string) {
   return Boolean(
     found && (found.categories.length > 0 || found.columns || found.rows),
   );
+}
+
+/** Direction 2's copy of a path: "/news" -> "/d2/news", "/" -> "/d2". */
+export function d2(href: string) {
+  if (!href.startsWith("/") || href.startsWith("/d2")) return href;
+  return href === "/" ? "/d2" : `/d2${href}`;
 }

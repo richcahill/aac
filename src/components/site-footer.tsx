@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ThemeName } from "@/lib/themes";
+import { DirectionToggle } from "./direction-toggle";
 import { Logo } from "./logo";
 
 /**
@@ -105,6 +106,7 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
           </p>
         )}
       </div>
+      <DirectionToggle className="absolute right-2 bottom-1.5 lg:right-3 lg:bottom-2" />
     </footer>
   );
 }

@@ -1,5 +1,6 @@
 import { solutions } from "./solutions";
 import { technologies } from "./technologies";
+import { d2 } from "./routes";
 
 /*
  * The primary navigation. Solutions, Technologies and Sub-brands open a
@@ -97,4 +98,28 @@ export const primaryNav: NavItem[] = [
   },
   { label: "Investors", href: "/investors" },
   { label: "News", href: "/news" },
+];
+
+/*
+ * Direction 2's navigation, as its Figma frames draw it: About, Solutions,
+ * Technologies, Partners, Investors, News. About and Partners have no
+ * pages yet, so they stay greyed out.
+ */
+const toD2 = (link: NavLink): NavLink => ({ ...link, href: d2(link.href) });
+
+export const d2Nav: NavItem[] = [
+  { label: "About", href: "/d2/about" },
+  ...primaryNav
+    .filter((item) => item.label === "Solutions" || item.label === "Technologies")
+    .map((item) => ({
+      ...item,
+      groups: item.groups?.map((group) => ({
+        ...group,
+        links: group.links.map(toD2),
+      })),
+      footer: item.footer && toD2(item.footer),
+    })),
+  { label: "Partners", href: "/d2/partners" },
+  { label: "Investors", href: "/d2/investors" },
+  { label: "News", href: "/d2/news" },
 ];
