@@ -134,7 +134,7 @@ export default async function SolutionPage({
             {solution.tiles.map((tile, index) => (
               <li key={tile.title} className="flex snap-start">
                 <SiteLink
-                  href={`/technologies/${tile.technology}`}
+                  href={`/technologies/${tile.technology}?for=${solution.slug}`}
                   className={`group flex flex-col ${tileWidth}`}
                   style={{ backgroundColor: tile.bar, color: tile.ink }}
                 >

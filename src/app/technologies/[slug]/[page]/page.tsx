@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
-import { Accordion, AccordionItem } from "@/components/accordion";
+import { MarketAccordion, MarketChip, MarketColumn } from "@/components/market";
 import { ClosingCta } from "@/components/closing-cta";
 import { TextLink } from "@/components/text-link";
 import { TintedTexture } from "@/components/tinted-texture";
@@ -169,6 +169,7 @@ function Systems({
   picture?: TechnologyPage["picture"];
   multiply?: boolean;
 }) {
+  const available = columns.flatMap((column) => column.markets ?? []);
   return (
     <PageColumn className="px-inset text-ink lg:pr-[1.94rem] lg:pl-[6.34rem]">
       {intro && (
@@ -191,8 +192,10 @@ function Systems({
       )}
       <ol className="mt-12 border-y border-rule lg:mt-[5.4rem] lg:grid lg:grid-cols-3">
         {columns.map((column, index) => (
-          <li
+          <MarketColumn
             key={column.title}
+            markets={column.markets}
+            available={available}
             className="border-rule pt-6 pb-12 max-lg:border-t max-lg:first:border-t-0 lg:border-l lg:px-[1.7rem] lg:pt-[1.5rem] lg:pb-[2rem] lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
           >
             <div className="flex items-start justify-between gap-6">
@@ -233,7 +236,7 @@ function Systems({
                 </section>
               ))}
             </div>
-          </li>
+          </MarketColumn>
         ))}
       </ol>
     </PageColumn>
@@ -341,6 +344,11 @@ export default async function SpecPage({
   if (!found) notFound();
   const { technology, page } = found;
   const [bandTint, bandOpacity] = technology.spec?.band ?? ["#6e6436", 0.25];
+  /* Markets something on this page is tagged for. */
+  const available = [
+    ...page.categories.flatMap((category) => category.markets ?? []),
+    ...(page.columns ?? []).flatMap((column) => column.markets ?? []),
+  ];
   const [lowerTint, lowerOpacity] = technology.spec?.lower ?? ["#6b5a1e", 0.7];
 
   return (
@@ -370,10 +378,16 @@ export default async function SpecPage({
       className="[--band:15.5rem] lg:[--band:25.2rem]"
     >
       <PageColumn>
-        <h1 className="mx-auto flex h-[calc(var(--band)_-_var(--spacing-header))] flex-col justify-center pb-6 type-h2 text-ink-strong lg:mx-0 lg:justify-start lg:pt-[6.5rem] lg:pb-0 lg:pl-[39.1rem]">
-          <span>{technology.name}</span>
-          <span className="pl-[1.75em]">{page.name}</span>
-        </h1>
+        <div className="mx-auto flex h-[calc(var(--band)_-_var(--spacing-header))] flex-col justify-center pb-6 lg:mx-0 lg:justify-start lg:pt-[6.5rem] lg:pb-0 lg:pl-[39.1rem]">
+          <h1 className="flex flex-col type-h2 text-ink-strong">
+            <span>{technology.name}</span>
+            <span className="pl-[1.75em]">{page.name}</span>
+          </h1>
+          <MarketChip
+            available={available}
+            className="mt-5 self-start lg:mt-6"
+          />
+        </div>
       </PageColumn>
 
       {page.columns && (
@@ -389,44 +403,38 @@ export default async function SpecPage({
       {!page.columns && !page.rows && (
         <PageColumn>
           {page.categories.length > 0 ? (
-            <Accordion>
-              {page.categories.map((category, index) => {
+            <MarketAccordion
+              items={page.categories.map((category) => {
                 const [feature, ...rest] = category.products;
-                return (
-                  <AccordionItem
-                    key={category.title}
-                    title={category.title}
-                    defaultOpen={index === 0}
-                    icon={
-                      <CategoryIcon
-                        theme={technology.slug}
-                        cell={category.icon}
-                      />
-                    }
-                  >
-                    {feature ? (
-                      <>
-                        <Feature product={feature} />
-                        {rest.length > 0 && (
-                          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-[5.5rem] lg:grid-cols-[27.7rem_27.9rem_1fr] lg:gap-x-0 lg:gap-y-[4rem] lg:pl-[2.3rem]">
-                            {rest.map((product) => (
-                              <ProductCard
-                                key={product.name}
-                                product={product}
-                              />
-                            ))}
-                          </ul>
-                        )}
-                      </>
-                    ) : (
-                      <p className="pt-6 type-small text-ink">
-                        Products to follow.
-                      </p>
-                    )}
-                  </AccordionItem>
-                );
+                return {
+                  title: category.title,
+                  markets: category.markets,
+                  lead: category.lead,
+                  icon: (
+                    <CategoryIcon
+                      theme={technology.slug}
+                      cell={category.icon}
+                    />
+                  ),
+                  content: feature ? (
+                    <>
+                      <Feature product={feature} />
+                      {rest.length > 0 && (
+                        <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-[5.5rem] lg:grid-cols-[27.7rem_27.9rem_1fr] lg:gap-x-0 lg:gap-y-[4rem] lg:pl-[2.3rem]">
+                          {rest.map((product) => (
+                            <ProductCard key={product.name} product={product} />
+                          ))}
+                        </ul>
+                      )}
+                    </>
+                  ) : (
+                    <p className="pt-6 type-small text-ink">
+                      Products to follow.
+                    </p>
+                  ),
+                };
               })}
-            </Accordion>
+            />
           ) : (
             <p className="border-y border-rule px-gutter py-10 type-body text-ink">
               This page is still to be designed.

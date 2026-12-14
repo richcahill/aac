@@ -1,3 +1,4 @@
+import { MarketLink } from "@/components/market";
 import { SiteLink } from "@/components/site-link";
 import { ArrowCircle } from "./arrow";
 
@@ -19,6 +20,7 @@ export function Tile({
   children,
   className = "",
   style,
+  scoped = false,
 }: {
   href: string;
   title: string;
@@ -27,9 +29,12 @@ export function Tile({
   children?: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
+  /** Keep the visitor's market (?for=) on the link. */
+  scoped?: boolean;
 }) {
+  const Anchor = scoped ? MarketLink : SiteLink;
   return (
-    <SiteLink
+    <Anchor
       href={href}
       className={`group flex flex-col ${className}`}
       style={style}
@@ -41,6 +46,6 @@ export function Tile({
         <span className="type-h3">{title}</span>
         <ArrowCircle className="transition-transform group-hover:translate-x-1" />
       </div>
-    </SiteLink>
+    </Anchor>
   );
 }

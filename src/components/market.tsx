@@ -1,0 +1,187 @@
+"use client";
+
+import { useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { SiteLink } from "@/components/site-link";
+import { solutions } from "@/lib/solutions";
+
+/*
+ * A visitor who arrives from a solution page carries its market in the
+ * address (/technologies/acoustics?for=automotive). The technology pages
+ * read it here and put what serves that market first. The pages themselves
+ * stay static: with no market, or on reload without one, nothing changes.
+ */
+const changed = "market-change";
+
+function subscribe(listener: () => void) {
+  window.addEventListener(changed, listener);
+  window.addEventListener("popstate", listener);
+  return () => {
+    window.removeEventListener(changed, listener);
+    window.removeEventListener("popstate", listener);
+  };
+}
+
+function read() {
+  return new URLSearchParams(window.location.search).get("for");
+}
+
+/** The market in the address, if it is one of ours. */
+export function useMarket() {
+  const slug = useSyncExternalStore(subscribe, read, () => null);
+  return solutions.find((solution) => solution.slug === slug);
+}
+
+/** Whether this page has anything tagged for the visitor's market. */
+function useScope(available: string[]) {
+  const market = useMarket();
+  return market && available.includes(market.slug) ? market : undefined;
+}
+
+/** A link that keeps the visitor's market as they move between pages. */
+export function MarketLink({
+  href,
+  ...rest
+}: React.ComponentProps<typeof SiteLink>) {
+  const market = useMarket();
+  return (
+    <SiteLink {...rest} href={market ? `${href}?for=${market.slug}` : href} />
+  );
+}
+
+/** "For: Automotive ×", shown while a page is filtered. × shows everything. */
+export function MarketChip({
+  available,
+  className = "",
+}: {
+  available: string[];
+  className?: string;
+}) {
+  const market = useScope(available);
+  const pathname = usePathname();
+  if (!market) return null;
+  return (
+    <p
+      className={`inline-flex items-center gap-3 border border-ink py-[0.35rem] pr-2 pl-3 type-label text-ink-strong ${className}`}
+    >
+      For: {market.name}
+      <button
+        type="button"
+        aria-label={`Show everything, not only ${market.name}`}
+        className="flex size-5 cursor-pointer items-center justify-center text-[1.1rem] leading-none hover:opacity-60"
+        onClick={() => {
+          window.history.replaceState(null, "", pathname);
+          window.dispatchEvent(new Event(changed));
+        }}
+      >
+        ×
+      </button>
+    </p>
+  );
+}
+
+export type MarketItem = {
+  title: string;
+  markets?: string[];
+  /** Place among the matching items, when one should lead. */
+  lead?: boolean;
+  icon?: React.ReactNode;
+  content: React.ReactNode;
+};
+
+/*
+ * The spec-page accordion, aware of the market. Unfiltered it is every
+ * category in order, the first one open. Filtered, the categories for the
+ * market come first, the most specific to it leading, and the rest wait
+ * behind one line.
+ */
+export function MarketAccordion({ items }: { items: MarketItem[] }) {
+  const available = [...new Set(items.flatMap((item) => item.markets ?? []))];
+  const market = useScope(available);
+  const [all, setAll] = useState(false);
+
+  const matching = market
+    ? items
+        .filter((item) => item.markets?.includes(market.slug))
+        .sort(
+          (a, b) =>
+            Number(b.lead ?? false) - Number(a.lead ?? false) ||
+            (a.markets?.length ?? 0) - (b.markets?.length ?? 0),
+        )
+    : items;
+  const others = market ? items.filter((item) => !matching.includes(item)) : [];
+
+  const row = (item: MarketItem, open: boolean) => (
+    <details
+      key={`${market?.slug}/${item.title}`}
+      open={open}
+      className="group border-b border-rule"
+    >
+      <summary className="flex h-[4.5rem] cursor-pointer list-none items-center gap-6 px-gutter text-ink-strong lg:h-[4.6rem] lg:gap-[1.53rem] lg:pr-[4.3rem] lg:pl-12 [&::-webkit-details-marker]:hidden">
+        {item.icon && (
+          <span className="flex size-8 items-center justify-center">
+            {item.icon}
+          </span>
+        )}
+        <span className="flex-1 type-body-strong">{item.title}</span>
+        <span
+          aria-hidden
+          className="rotate-90 font-sans text-title leading-none text-ink transition-transform group-open:-rotate-90"
+        >
+          {">"}
+        </span>
+      </summary>
+      <div className="px-gutter pb-12">{item.content}</div>
+    </details>
+  );
+
+  return (
+    <div className="border-t border-rule">
+      {matching.map((item, index) => row(item, index === 0))}
+      {market && others.length > 0 && (
+        <>
+          <div className="flex h-[4.5rem] items-center gap-3 border-b border-rule px-gutter type-label text-ink lg:h-[4.6rem] lg:pl-12">
+            <span>
+              {others.length} more{" "}
+              {others.length === 1 ? "category" : "categories"} outside{" "}
+              {market.name}
+            </span>
+            <span aria-hidden>·</span>
+            <button
+              type="button"
+              aria-expanded={all}
+              className="cursor-pointer text-accent underline underline-offset-4 hover:opacity-70"
+              onClick={() => setAll(!all)}
+            >
+              {all ? "Hide" : "Show all"}
+            </button>
+          </div>
+          {all && others.map((item) => row(item, false))}
+        </>
+      )}
+    </div>
+  );
+}
+
+/** A systems column: full strength for the market, dimmed outside it. */
+export function MarketColumn({
+  markets,
+  available,
+  className = "",
+  children,
+}: {
+  markets?: string[];
+  available: string[];
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const market = useScope(available);
+  const outside = market && !markets?.includes(market.slug);
+  return (
+    <li
+      className={`${className} transition-opacity ${outside ? "opacity-40 hover:opacity-100" : ""}`}
+    >
+      {children}
+    </li>
+  );
+}

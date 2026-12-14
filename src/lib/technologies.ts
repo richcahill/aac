@@ -23,6 +23,10 @@ export type Category = {
   title: string;
   /** Cell in the category icon sprite. */
   icon: number;
+  /** Solution slugs this serves, so a visitor from one sees it first. */
+  markets?: string[];
+  /** Leads the list for those markets. */
+  lead?: boolean;
   /** The first product is the feature; the rest sit in a row below it. */
   products: Product[];
 };
@@ -32,6 +36,8 @@ type Picture = { src: string; width: number; height: number };
 /** One column of a systems page: a family of systems and how it is built. */
 export type SystemColumn = {
   title: string;
+  /** Solution slugs this serves. */
+  markets?: string[];
   description: string;
   /** Pictures, then a label and a line of text: light path, configurations… */
   sections: { label: string; text: string; images: Picture[] }[];
@@ -175,6 +181,7 @@ export const technologies: Technology[] = [
         categories: [
           {
             title: "Micro speakers",
+            markets: ["consumer-electronics", "mixed-reality"],
             icon: 0,
             products: [
               {
@@ -226,6 +233,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Coaxial speakers",
+            markets: ["consumer-electronics"],
             icon: 1,
             products: [
               {
@@ -253,6 +261,12 @@ export const technologies: Technology[] = [
           },
           {
             title: "Microphones and voice pickup",
+            markets: [
+              "consumer-electronics",
+              "automotive",
+              "robotics",
+              "mixed-reality",
+            ],
             icon: 6,
             products: [
               {
@@ -312,6 +326,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Device drivers",
+            markets: ["consumer-electronics", "mixed-reality"],
             icon: 2,
             products: [
               {
@@ -350,6 +365,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "System electronics",
+            markets: ["automotive"],
             icon: 4,
             products: [
               {
@@ -381,6 +397,8 @@ export const technologies: Technology[] = [
           },
           {
             title: "Automotive Speakers",
+            markets: ["automotive"],
+            lead: true,
             icon: 5,
             products: [
               {
@@ -429,6 +447,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Vehicle sound and signalling",
+            markets: ["automotive"],
             icon: 3,
             products: [
               {
@@ -474,6 +493,7 @@ export const technologies: Technology[] = [
         columns: [
           {
             title: "Cabin sound",
+            markets: ["automotive"],
             description:
               "Speaker and amplifier hardware, algorithms and custom tuning for car cabins, for 720° stereo sound around the occupants.",
             sections: [
@@ -497,6 +517,12 @@ export const technologies: Technology[] = [
           },
           {
             title: "Voice pickup",
+            markets: [
+              "consumer-electronics",
+              "automotive",
+              "robotics",
+              "mixed-reality",
+            ],
             description:
               "Microphone arrays and voice sensors that hear one speaker clearly through road noise, music and other voices.",
             sections: [
@@ -520,6 +546,7 @@ export const technologies: Technology[] = [
           },
           {
             title: "Device audio",
+            markets: ["consumer-electronics", "mixed-reality"],
             description:
               "Speaker boxes and microphone modules for phones, laptops, wearables and home devices, with system design and tuning included.",
             sections: [
