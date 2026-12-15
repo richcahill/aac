@@ -36,7 +36,7 @@ export function PageShell({
   return (
     <div
       data-theme={theme}
-      className={`relative isolate flex w-full flex-col overflow-hidden ${className}`}
+      className={`relative isolate flex w-full flex-1 flex-col overflow-hidden ${className}`}
     >
       {backdrop && (
         <div aria-hidden className="absolute inset-0 -z-10">

@@ -73,7 +73,7 @@ export function SiteFooter({
   return (
     <footer
       data-theme={theme}
-      className="relative isolate h-footer overflow-hidden bg-footer text-footer-ink"
+      className="relative isolate mt-auto h-footer shrink-0 overflow-hidden bg-footer text-footer-ink"
     >
       {texture === "shader" ? (
         <div
