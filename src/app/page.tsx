@@ -119,7 +119,7 @@ export default function Home() {
               cardGap="0.5rem"
             >
               {solutions.map((card) => (
-                <li key={card.title} className="flex snap-start">
+                <li key={card.title} className={`flex snap-start ${cardLift}`}>
                   <SiteLink
                     href={card.href}
                     className={`group flex flex-col ${cardWidth} ${card.card}`}
@@ -354,6 +354,13 @@ function SectionIntro({
   );
 }
 
+/*
+ * A card grows by a hair under the pointer or keyboard focus, as on the
+ * Technologies page. The carousel leaves room above and below for it.
+ */
+const cardLift =
+  "relative transition-transform duration-700 ease-out hover:z-1 hover:scale-[1.03] focus-within:z-1 focus-within:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100";
+
 function TechnologyCard({
   title,
   href,
@@ -368,7 +375,7 @@ function TechnologyCard({
   children: React.ReactNode;
 }) {
   return (
-    <li className="flex snap-start">
+    <li className={`flex snap-start ${cardLift}`}>
       <SiteLink
         href={href}
         className={`group flex flex-col ${cardWidth} ${caption}`}

@@ -97,7 +97,7 @@ export function Carousel({
       <div
         ref={row}
         aria-label={label}
-        className="snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] mx-[calc((100%_-_100vw)_/_2)] scroll-pl-(--start) pl-(--start) [--start:calc(var(--spacing-inset)_+_(100vw_-_100cqw)_/_2)] lg:[--start:calc(var(--inset)_+_(100vw_-_100cqw)_/_2)] [&::-webkit-scrollbar]:hidden"
+        className="-my-4 snap-x snap-mandatory overflow-x-auto py-4 [scrollbar-width:none] mx-[calc((100%_-_100vw)_/_2)] scroll-pl-(--start) pl-(--start) [--start:calc(var(--spacing-inset)_+_(100vw_-_100cqw)_/_2)] lg:[--start:calc(var(--inset)_+_(100vw_-_100cqw)_/_2)] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-x-2.5 pr-inset lg:gap-x-(--card-gap) lg:pr-gutter">
           {children}
