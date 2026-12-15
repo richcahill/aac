@@ -343,11 +343,15 @@ export default async function SpecPage({
   const found = getTechnologyPage(slug, pageSlug);
   if (!found) notFound();
   const { technology, page } = found;
-  /* Markets something on this page is tagged for. */
-  const available = [
-    ...page.categories.flatMap((category) => category.markets ?? []),
-    ...(page.columns ?? []).flatMap((column) => column.markets ?? []),
-  ];
+  /*
+   * Markets anything in this technology is tagged for. The chip shows on
+   * every page of it, the shared software and services pages included,
+   * so a visitor from a solution keeps their place.
+   */
+  const available = technology.pages.flatMap((each) => [
+    ...each.categories.flatMap((category) => category.markets ?? []),
+    ...(each.columns ?? []).flatMap((column) => column.markets ?? []),
+  ]);
   const lowerOpacity = technology.spec?.lower[1] ?? 0.7;
 
   return (
