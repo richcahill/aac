@@ -1135,114 +1135,201 @@ export const technologies: Technology[] = [
           height: 2026,
         },
         tone: 1,
-        categories: [],
-        intro:
-          "Lenses, camera modules and actuators, made from wafer to finished camera for phones, cars and headsets.",
-        picture: {
-          src: "/images/optics/hardware.png",
-          width: 1254,
-          height: 1254,
-        },
-        columns: [
+        categories: [
           {
             title: "Lenses",
             markets: ["consumer-electronics", "automotive", "mixed-reality"],
-            description:
-              "WLG glass lenses, plastic lenses and glass-plastic hybrid lenses, moulded to tight tolerances for sharper images in thinner devices.",
-            sections: [
+            icon: "camera-lenses",
+            products: [
               {
-                label: "Types",
-                text: "WLG glass-plastic hybrid lenses (1G5P, 1G6P, 1G7P, 2G6P) and plastic lenses (3P to 8P, 2 to 200 megapixels).",
-                images: [
-                  {
-                    src: "/images/optics/hardware-lens.png",
-                    width: 1254,
-                    height: 1254,
-                  },
+                name: "WLG hybrid lenses",
+                description:
+                  "Glass-plastic hybrid lenses: wafer-level aspheric glass (WLG) moulded with plastic elements, for better optical performance in a lighter optical system than plastic alone. A multi-layer anti-reflection coating copes with dark, complex light and glare.",
+                specs: [
+                  "1G5P, 1G6P, 1G7P and 2G6P designs",
+                  "F1.65 aperture on a 1G5P lens",
+                  "6.2mm total track length on a 1G6P lens",
+                  "Under 50µm focal shift, −40°C to 80°C",
+                ],
+                image: {
+                  src: "/images/optics/hardware-lens.png",
+                  width: 1254,
+                  height: 1254,
+                },
+                box: [47, 2.2, 30],
+                sheet: {
+                  rows: [
+                    [
+                      "Designs",
+                      "1G5P, 1G6P, 1G7P, 2G6P and other glass-plastic hybrid lenses",
+                    ],
+                    [
+                      "Aperture",
+                      "A 1G5P hybrid lens reaches F1.65; a 6P plastic lens maxes out at F1.75. 15% more light reaches the sensor",
+                    ],
+                    [
+                      "Thickness",
+                      "A 1G6P hybrid lens has a total track length of 6.2 mm, 0.5 mm less than a 7P plastic lens at 6.7 mm",
+                    ],
+                    [
+                      "Resolution",
+                      "Better marginal image quality than plastic lenses, with superior resolution and true colours",
+                    ],
+                    [
+                      "Thermal stability",
+                      "Between −40°C and 80°C, focal and back focal lengths vary by less than 50 µm",
+                    ],
+                    ["Coating", "Multi-layer anti-reflection coating"],
+                    ["Process", "Ultra-precision wafer-level glass processing"],
+                  ],
+                },
+              },
+              {
+                name: "Plastic lenses",
+                description:
+                  "Plastic lenses for single, dual and multi-camera systems, with an 8-week sample cycle for new projects.",
+                specs: ["2 to 200 megapixels", "3P to 8P lens counts"],
+              },
+              {
+                name: "Intelligent driving lenses",
+                description:
+                  "Lenses for driver-assistance cameras, which read the road for autonomous and intelligent driving systems.",
+                specs: [
+                  "High resolution, high stability",
+                  "Reduces ghosting and stray light",
+                  "Superior thermal stability",
                 ],
               },
               {
-                label: "Performance",
-                text: "A 1G5P hybrid lens reaches F1.65, letting in 15% more light than a 6P plastic lens. A 1G6P hybrid cuts total track length to 6.2mm. Focal length shifts by less than 50µm between −40°C and 80°C.",
-                images: [],
+                name: "In-cabin lenses",
+                description:
+                  "Lenses for driver and occupant monitoring (DMS and OMS), which read the state of the people in the cabin.",
+                specs: ["Large aperture", "Compact size", "Wide field of view"],
               },
               {
-                label: "Sampling",
-                text: "An 8-week sample cycle for new projects.",
-                images: [],
+                name: "Surround-view lenses",
+                description:
+                  "Parking assistance, with precise visual data for SLAM and low-speed autonomous driving.",
+                specs: [
+                  "Large aperture, reducing ghosting and stray light",
+                  "Improved resolution",
+                ],
               },
               {
-                label: "Applications",
-                text: "Phone, laptop, vehicle and headset cameras.",
-                images: [],
+                name: "LiDAR lenses",
+                description:
+                  "LiDAR lenses and optical components for autonomous driving, compatible with machine vision.",
+                specs: ["Large aperture", "All-glass structure"],
               },
             ],
           },
           {
             title: "Camera modules",
             markets: ["consumer-electronics", "mixed-reality"],
-            description:
-              "Main, wide-angle and telephoto camera modules, assembled and calibrated around the lenses we make.",
-            sections: [
+            icon: "camera-modules",
+            products: [
               {
-                label: "Types",
-                text: "Large-aperture main cameras, ultra-wide-angle modules and low-TTL ultra-zoom telephoto modules.",
-                images: [
-                  {
-                    src: "/images/optics/systems/imaging-configurations.jpg",
-                    width: 805,
-                    height: 762,
-                  },
+                name: "In-house camera modules",
+                description:
+                  "A complete range of camera modules, developed and built in-house with hardware and image-tuning algorithms designed together. The modules take large image sensors for high-resolution photography.",
+                specs: [
+                  "Main, ultra-wide-angle and telephoto modules",
+                  "Dual and triple-camera solutions",
+                  "Up to 4× optical and 10× hybrid zoom",
                 ],
               },
               {
-                label: "Zoom",
-                text: "A wide-angle and telephoto dual camera with up to 4x optical zoom, and a triple camera with up to 10x hybrid zoom.",
-                images: [],
+                name: "Large-aperture main camera",
+                description: "A main camera module that shines in low light.",
+                specs: [],
               },
               {
-                label: "Algorithms",
-                text: "Production calibration, image tuning and ISP algorithms developed with the hardware.",
-                images: [],
+                name: "Ultra-zoom telephoto",
+                description:
+                  "A telephoto module with a low total track length.",
+                specs: [],
               },
               {
-                label: "Applications",
-                text: "Phones, laptops, vehicles and drones.",
-                images: [],
+                name: "Ultra-wide-angle",
+                description:
+                  "High thermal stability, so the ultra-wide-angle lens focuses easily.",
+                specs: [],
+              },
+              {
+                name: "Dual camera",
+                description: "A wide-angle and telephoto pair.",
+                specs: ["Up to 4× optical zoom"],
+              },
+              {
+                name: "Triple camera",
+                description: "A three-camera solution.",
+                specs: ["Up to 10× hybrid zoom"],
+              },
+              {
+                name: "Imaging algorithms",
+                description:
+                  "Production calibration, ISP and image-tuning algorithms, applied and iterated with our manufacturing experience.",
+                specs: [
+                  "Chromatic aberration and distortion correction",
+                  "Multi-camera calibration",
+                  "Super resolution and wide dynamic range",
+                ],
               },
             ],
           },
           {
             title: "Optical actuators",
             markets: ["consumer-electronics"],
-            description:
-              "Optical actuators made in-house, so lens, actuator and module are designed together.",
-            sections: [
+            icon: "optical-actuators",
+            products: [
               {
-                label: "Types",
-                text: "VCM and SMA actuators, with our own patents in both.",
-                images: [
-                  {
-                    src: "/images/optics/systems/imaging-performance-2.jpg",
-                    width: 804,
-                    height: 762,
-                  },
+                name: "VCM and SMA actuators",
+                description:
+                  "Actuators designed together with the lens and the module, with our own patents in VCM and SMA. The whole process is in-house, from raw materials through stamping and injection moulding to automated assembly.",
+                specs: [
+                  "Integrated design of actuator, module and lens",
+                  "3 global actuator R&D centres",
+                  "SMA core patents",
                 ],
+                sheet: {
+                  rows: [
+                    [
+                      "Design",
+                      "Integrated design of the actuator, module and lens; 3 global actuator R&D centres; full-stack simulation-based design; SMA core patents",
+                    ],
+                    [
+                      "Simulation",
+                      "Electromagnetic, flexure, stamping and injection moulding, and reliability simulation",
+                    ],
+                    [
+                      "Manufacturing",
+                      "In-house development and manufacturing; high-precision smart manufacturing",
+                    ],
+                    [
+                      "Testing",
+                      "Technical support, independent research and development, product quality assurance",
+                    ],
+                  ],
+                },
               },
+            ],
+          },
+          {
+            title: "AR-HUD components",
+            markets: ["automotive"],
+            icon: "ar-hud",
+            products: [
               {
-                label: "Development",
-                text: "Three actuator R&D centres, with electromagnetic, flexure, stamping, moulding and reliability simulation.",
-                images: [],
-              },
-              {
-                label: "Manufacturing",
-                text: "Vertically integrated from raw materials through stamping and injection moulding to automated assembly.",
-                images: [],
-              },
-              {
-                label: "Applications",
-                text: "Camera modules for smart devices.",
-                images: [],
+                name: "AR-HUD optical components",
+                description:
+                  "Optical parts for head-up displays that put driving status, road conditions and navigation in the driver's line of sight. We cover optical design, structural design, system simulation, mould-making and in-house production of the core components.",
+                specs: [
+                  "Transparent cover",
+                  "Freeform mirrors",
+                  "PGU light engine",
+                  "Diffuser",
+                  "Full package ODM services",
+                ],
               },
             ],
           },
@@ -1524,82 +1611,245 @@ export const technologies: Technology[] = [
           height: 2026,
         },
         tone: 1,
-        categories: [],
-        intro:
-          "Haptic actuators and the ICs that drive them, for phones, tablets, laptops, IoT devices and vehicles.",
-        picture: {
-          src: "/images/haptics/hardware.png",
-          width: 1774,
-          height: 887,
-        },
-        multiply: true,
-        columns: [
+        categories: [
           {
             title: "Linear actuators",
             markets: ["consumer-electronics", "automotive", "mixed-reality"],
-            description:
-              "Lateral (ELA, SLA) and ultra-wide (ESA) linear actuators and the CSA biomimetic actuator, for crisp, rich feedback.",
-            sections: [
+            icon: "haptic-actuators",
+            products: [
               {
-                label: "Range",
-                text: "ELA entry-level and SLA advanced lateral actuators, ESA ultra-wide actuators and the CSA biomimetic series.",
-                images: [],
+                name: "Lateral linear actuators",
+                description:
+                  "X-axis linear actuators for smartphones, tablets, IoT devices, automotive displays and virtual buttons. Smaller and stronger than peers, and proven in more than 10 mainstream products.",
+                specs: [
+                  "ELA series: entry level",
+                  "SLA series: advanced",
+                  "170Hz resonance on most models",
+                  "Starts and stops in 1–5ms with RichTap®",
+                ],
+                image: {
+                  src: "/images/haptics/hardware.png",
+                  width: 1774,
+                  height: 887,
+                },
+                multiply: true,
+                box: [41, 5.5, 42],
+                sheet: {
+                  columns: [
+                    "Model",
+                    "Dimensions (mm)",
+                    "Resonance frequency F0",
+                    "Steady acceleration (@100g)",
+                    "Transient acceleration (@10ms)",
+                  ],
+                  table: [
+                    [
+                      "ELA0809",
+                      "8 × 9 × 3.5",
+                      "170 Hz",
+                      "0.66 Grms",
+                      "1.21 Gpp",
+                    ],
+                    [
+                      "ELA9595",
+                      "9.5 × 9.5 × 3.5",
+                      "170 Hz",
+                      "0.84 Grms",
+                      "1.56 Gpp",
+                    ],
+                    [
+                      "SLA1010",
+                      "10 × 10 × 3.5",
+                      "170 Hz",
+                      "0.86 Grms",
+                      "2.10 Gpp",
+                    ],
+                    [
+                      "ELA0815",
+                      "8 × 15 × 3.0",
+                      "170 Hz",
+                      "1.01 Grms",
+                      "1.85 Gpp",
+                    ],
+                    [
+                      "SLA0815",
+                      "8 × 15 × 3.0",
+                      "170 Hz",
+                      "1.18 Grms",
+                      "2.21 Gpp",
+                    ],
+                    [
+                      "SLA0620",
+                      "6 × 20 × 3.4",
+                      "160 Hz",
+                      "1.14 Grms",
+                      "2.20 Gpp",
+                    ],
+                  ],
+                },
               },
               {
-                label: "Performance",
-                text: "Starts and stops in 1–5ms with RichTap®. Proven in more than 10 mainstream products.",
-                images: [],
+                name: "Ultra-wide linear actuator",
+                description:
+                  "For smartphones, tablets, game controllers and VR/AR. A new structure with more driving power, a wider vibration range and an ultra-wide frequency range.",
+                specs: ["ESA series", "10 × 16 × 3.5mm"],
+                sheet: {
+                  rows: [
+                    ["Model", "ESA1016"],
+                    ["Dimensions", "10 × 16 × 3.5 mm"],
+                    ["Resonance frequency F0", "130 Hz"],
+                    ["Steady acceleration (@100g)", "1.1 Grms"],
+                    ["Transient acceleration (@10ms)", "3.69 Gpp"],
+                  ],
+                },
               },
               {
-                label: "Applications",
-                text: "Phones, tablets and game controllers.",
-                images: [],
+                name: "Biomimetic haptic actuator",
+                description:
+                  "For smartphones, tablets, game controllers and VR/AR devices. New materials, structure and magnetic circuits outperform the previous platform.",
+                specs: ["CSA series", "9.0 × 16.3 × 4.1mm"],
+                sheet: {
+                  rows: [
+                    ["Model", "CSA0916"],
+                    ["Dimensions", "9.0 × 16.3 × 4.1 mm"],
+                    ["Resonance frequency F0", "130 Hz"],
+                    ["Steady acceleration (@100g)", "1.4 Grms"],
+                    ["Transient acceleration (@10ms)", "4.2 Gpp"],
+                  ],
+                },
+              },
+              {
+                name: "Combo Ultra",
+                description:
+                  "A speaker and an X-axis linear actuator in one part, switching between speaker and earpiece modes.",
+                specs: [
+                  "Stacking footprint reduced by 50%",
+                  "Weight lowered by 40%",
+                  "IPX8 waterproof",
+                ],
               },
             ],
           },
           {
             title: "Ultra-slim actuators",
             markets: ["consumer-electronics", "mixed-reality"],
-            description:
-              "Slim, lightweight actuators from 2mm, tailored for slim devices.",
-            sections: [
+            icon: "ultra-slim-actuators",
+            products: [
               {
-                label: "Range",
-                text: "An ultra-slim actuator series from 2mm, and a 1.8mm virtual button with built-in pressure and position sensing.",
-                images: [],
+                name: "Ultra-slim actuator series",
+                description:
+                  "Slim, lightweight actuators tailored for slim devices such as foldable smartphones and computer touchpads.",
+                specs: ["From 2mm thin"],
               },
               {
-                label: "Applications",
-                text: "Foldable phones and laptop touchpads.",
-                images: [],
+                name: "Ultra-thin virtual button",
+                description:
+                  "Built into the temples of AR glasses, giving localised feedback that feels like a real button press.",
+                specs: [
+                  "1.8mm thin",
+                  "Pressing and sliding modes",
+                  "Pressure and position detection",
+                ],
               },
             ],
           },
           {
             title: "Haptic ICs",
             markets: ["consumer-electronics", "automotive", "mixed-reality"],
-            description:
-              "In-house haptic ICs that complete a hardware, algorithm and chip solution, so RichTap® effects play back as intended.",
-            sections: [
+            icon: "haptic-ics",
+            products: [
               {
-                label: "Range",
-                text: "RT6010 and RT6612, Class-D high-voltage, high-efficiency drivers for linear actuators.",
-                images: [],
+                name: "RT6010 driver IC",
+                description:
+                  "A Class-D high-voltage, high-efficiency power amplifier designed for linear actuators. Chip, actuator and RichTap® algorithms are tuned together for consistent haptic performance.",
+                specs: [
+                  "FCQFN-20, 3 × 2 × 0.5mm",
+                  "11V peak output",
+                  "85% typical efficiency",
+                  "1.2ms start-up",
+                ],
+                sheet: {
+                  rows: [
+                    ["Package", "FCQFN-20, 3 mm × 2 mm × 0.5 mm"],
+                    ["IO voltage level", "> 1.1 V"],
+                    ["Standby current", "~8 µA"],
+                    ["Input voltage range", "3.0 to 5.5 V"],
+                    [
+                      "Peak output voltage",
+                      "11 V (measured maximum drive output up to 9.5 V at 8 Ω load)",
+                    ],
+                    ["Voltage type", "Boost"],
+                    ["Power conversion efficiency", "85% (typical)"],
+                    ["On-chip storage", "Up to 250 ms of waveform data"],
+                    ["Start-up", "1.2 ms (typical)"],
+                    ["Operating temperature", "−40°C to 85°C"],
+                    [
+                      "Algorithms",
+                      "Adaptive F0 calibration; phase-jump noise filter; waveform adaptive automatic braking; full support for RichTap®",
+                    ],
+                    [
+                      "Playback modes",
+                      "Real-time; built-in waveform triggered by register; built-in waveform triggered by GPIO pin",
+                    ],
+                    [
+                      "Interface",
+                      "I²C at 1 MHz or 400 kHz; up to 2 I²C addresses",
+                    ],
+                    [
+                      "Protection",
+                      "Automatic output short-circuit protection; OTP, OCP, OVP and UVLO",
+                    ],
+                  ],
+                },
               },
               {
-                label: "Key parameters",
-                text: "FCQFN-20 package, 3 × 2 × 0.5mm. 11V peak output, 85% typical efficiency, 1.2ms start-up, −40°C to 85°C.",
-                images: [],
+                name: "RT6612 driver IC",
+                description:
+                  "A Class-D constant-voltage, high-efficiency power amplifier for linear actuators, in a wafer-level package.",
+                specs: [
+                  "WLCSP, 1.125 × 1.125 × 0.557mm",
+                  "92% typical efficiency",
+                  "0.3ms start-up",
+                ],
+                sheet: {
+                  rows: [
+                    ["Package", "WLCSP, 1.125 mm × 1.125 mm × 0.557 mm"],
+                    ["IO voltage level", "> 1.1 V"],
+                    ["Standby current", "~3 µA"],
+                    ["Input voltage range", "3.0 to 5.5 V"],
+                    [
+                      "Peak output voltage",
+                      "5.5 V (maximum drive output 3.6 V with 4.2 V battery and 8 Ω load)",
+                    ],
+                    ["Voltage type", "VBat"],
+                    ["Power conversion efficiency", "92% (typical)"],
+                    ["On-chip storage", "Up to 1000 ms of waveform data"],
+                    ["Start-up", "0.3 ms (typical)"],
+                    ["Operating temperature", "−40°C to 85°C"],
+                    [
+                      "Algorithms",
+                      "Adaptive F0 calibration; on-chip waveform re-synthesis; phase-jump noise filter; waveform adaptive automatic braking; full support for RichTap®",
+                    ],
+                    [
+                      "Playback modes",
+                      "Real-time; built-in waveform triggered by register; built-in waveform triggered by GPIO pin; configurable waveform with F0 auto-tracking",
+                    ],
+                    [
+                      "Interface",
+                      "I²C at 1 MHz or 400 kHz; up to 2 configurable I²C addresses",
+                    ],
+                    [
+                      "Protection",
+                      "Battery voltage detection and compensation; output short-circuit, low battery voltage and over-temperature protection",
+                    ],
+                  ],
+                },
               },
               {
-                label: "Algorithms",
-                text: "Adaptive F0 calibration and automatic braking, with full support for RichTap®.",
-                images: [],
-              },
-              {
-                label: "Applications",
-                text: "Devices with AAC haptic actuators.",
-                images: [],
+                name: "Automotive-grade drive chips",
+                description:
+                  "Drive chips for vehicles, supplied with our linear actuators, algorithms and effects library.",
+                specs: [],
               },
             ],
           },

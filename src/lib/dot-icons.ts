@@ -176,6 +176,36 @@ export const dotIcons = {
     source: "derived",
     art: ["o . o", "|    ", "o o .", "|    ", "s . o"],
   },
+  "camera-modules": {
+    label: "Camera modules",
+    functions: ["sense"],
+    reads:
+      "Light arriving at one fused stack of lens, actuator and sensor on the board.",
+    source: "derived",
+    art: [". o .", "     ", "o-o-o", "| | |", "s-s-s"],
+  },
+  "optical-actuators": {
+    label: "Optical actuators",
+    functions: ["emit"],
+    reads: "A drive seated in the module, pushing a stroke out along one axis.",
+    source: "derived",
+    art: ["o . .", "|    ", "o o o", "|    ", "s . ."],
+  },
+  "ultra-slim-actuators": {
+    label: "Ultra-slim actuators",
+    functions: ["emit"],
+    reads:
+      "A low body flat on the board, with displacement felt just above it.",
+    source: "derived",
+    art: [". . .", "     ", "o o o", "     ", "s-s-s"],
+  },
+  "haptic-ics": {
+    label: "Haptic ICs",
+    functions: ["process", "emit"],
+    reads: "An integrated driver block releasing one drive signal.",
+    source: "derived",
+    art: ["o-o .", "| |  ", "o-o o", "| |  ", "o-o ."],
+  },
 } satisfies Record<string, DotIconDef>;
 
 export type DotIconName = keyof typeof dotIcons;
