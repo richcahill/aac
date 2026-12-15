@@ -6,46 +6,50 @@ import { Logo } from "./logo";
 /**
  * Footer variants from Figma.
  *
- * Optics (and the homepage) lays its texture over the footer colour with
- * Figma's "linear burn", and sets a smaller logo inset and tagline. The
- * other themes turn the shared streak texture 90° and multiply it,
- * softened to match its colour-burn render in the design.
+ * Optics, haptics and the homepage share the blue footer: its texture is
+ * laid over the footer colour with Figma's "linear burn", with a smaller
+ * logo inset and tagline. Acoustics and thermal turn the shared streak
+ * texture 90° and multiply it in their own colour, softened to match its
+ * colour-burn render in the design: grey-brown on acoustics' stone, deep
+ * red on thermal's copper.
  */
+const blue = {
+  src: "/images/optics/footer-texture.png",
+  blend: "linear-burn",
+  compact: true,
+} as const;
+
 const variants: Record<
   ThemeName,
-  { src: string; blend: "linear-burn" | "multiply-rotated"; compact: boolean }
+  | typeof blue
+  | { src: string; blend: "multiply-rotated"; compact: false; tint: string }
 > = {
   acoustics: {
     src: "/images/shared/footer-texture.png",
     blend: "multiply-rotated",
     compact: false,
+    tint: "#4a4336",
   },
-  optics: {
-    src: "/images/optics/footer-texture.png",
-    blend: "linear-burn",
-    compact: true,
-  },
-  haptics: {
-    src: "/images/shared/footer-texture.png",
-    blend: "multiply-rotated",
-    compact: false,
-  },
+  optics: blue,
+  haptics: blue,
   thermal: {
     src: "/images/shared/footer-texture.png",
     blend: "multiply-rotated",
     compact: false,
+    tint: "#87090f",
   },
 };
 
 /** Footer band: logo on the left, staggered "sensing what's next" on the right. */
 export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
-  const { src, blend, compact } = variants[theme];
+  const variant = variants[theme];
+  const { src, compact } = variant;
   return (
     <footer
       data-theme={theme}
       className="relative isolate h-footer overflow-hidden bg-footer text-footer-ink"
     >
-      {blend === "linear-burn" ? (
+      {variant.blend === "linear-burn" ? (
         /*
          * CSS has no linear burn (base + texture - 1). Inverting both
          * layers, adding them with plus-lighter and inverting the result
@@ -71,8 +75,11 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
               sizes="100vw"
               className="object-cover"
             />
-            {/* Prints the streaks in brown, as the design's colour burn does. */}
-            <div className="absolute inset-0 bg-[#5c3d0c] mix-blend-screen" />
+            {/* Prints the streaks in the theme's colour, as the design's colour burn does. */}
+            <div
+              className="absolute inset-0 mix-blend-screen"
+              style={{ backgroundColor: variant.tint }}
+            />
           </div>
         </div>
       )}

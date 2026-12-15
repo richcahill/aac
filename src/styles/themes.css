@@ -43,9 +43,9 @@
   --theme-tile-3: #aaada8; /* Software */
   --theme-tile-4: #b4b6b9; /* Services */
   --theme-on-tile-1: #011051;
-  --theme-footer: #b9ae98;
-  --theme-footer-ink: #d9ddc3;
-  --theme-footer-height: 7.5rem;
+  --theme-footer: #365b74; /* the blue footer, as optics */
+  --theme-footer-ink: #c2c7d3;
+  --theme-footer-height: 6.5625rem;
 }
 
 [data-theme="thermal"] {
@@ -57,7 +57,7 @@
   --theme-tile-3: #d2a270;
   --theme-tile-4: #d2a270;
   --theme-on-tile-1: #ffffff;
-  --theme-footer: #b9ae98;
+  --theme-footer: #a8763c;
   --theme-footer-ink: #d9ddc3;
   --theme-footer-height: 7.5rem;
 }
