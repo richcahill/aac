@@ -130,13 +130,17 @@ export function SiteNav({ items }: { items: NavItem[] }) {
           >
             {panel.groups?.map((group) => (
               <div
-                key={group.heading}
+                key={group.heading ?? "links"}
                 className="min-w-0 border-l border-ink/10 px-3 first:border-l-0"
                 style={{ flex: `${group.columns ?? 1} 1 0` }}
               >
-                <p className="px-3 type-small text-ink/60">{group.heading}</p>
+                {group.heading && (
+                  <p className="mb-3 px-3 type-small text-ink/60">
+                    {group.heading}
+                  </p>
+                )}
                 <ul
-                  className="mt-3 grid gap-x-3 gap-y-1"
+                  className="grid gap-x-3 gap-y-1"
                   style={{
                     gridTemplateColumns: `repeat(${group.columns ?? 1}, minmax(0, 1fr))`,
                   }}

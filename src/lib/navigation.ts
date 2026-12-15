@@ -10,7 +10,8 @@ import { d2 } from "./routes";
 export type NavLink = { label: string; href: string; description?: string };
 
 export type NavGroup = {
-  heading: string;
+  /** A small label over the links; left out when the menu's own label says it. */
+  heading?: string;
   links: NavLink[];
   /** Lay the links out over this many columns instead of one. */
   columns?: number;
@@ -56,7 +57,6 @@ export const primaryNav: NavItem[] = [
     label: "Technologies",
     groups: [
       {
-        heading: "Technologies",
         columns: 2,
         links: technologies.map((technology) => ({
           label: technology.name,

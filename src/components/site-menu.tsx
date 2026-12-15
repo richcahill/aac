@@ -59,10 +59,14 @@ export function SiteMenu({ items }: { items: NavItem[] }) {
                   <div className="grid grid-cols-2 gap-x-6 gap-y-5 pb-5">
                     {item.groups.map((group) => (
                       <div
-                        key={group.heading}
+                        key={group.heading ?? "links"}
                         className={group.columns ? "col-span-2" : ""}
                       >
-                        <p className="type-small opacity-60">{group.heading}</p>
+                        {group.heading && (
+                          <p className="type-small opacity-60">
+                            {group.heading}
+                          </p>
+                        )}
                         <ul
                           className={`mt-1 ${group.columns ? "grid grid-cols-2 gap-x-6" : ""}`}
                         >
