@@ -4,6 +4,7 @@ import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { MarketAccordion, MarketChip, MarketColumn } from "@/components/market";
 import { ClosingCta } from "@/components/closing-cta";
+import { SpecDialog } from "@/components/spec-dialog";
 import { TextLink } from "@/components/text-link";
 import { TextureWash } from "@/components/aac-texture";
 import {
@@ -144,7 +145,19 @@ function ProductCard({ product }: { product: Product }) {
           items={product.specs}
           className="mt-3 pl-[1.6em] type-small lg:mt-4"
         />
-        <TextLink href="/contact" size="small" className="mt-4">
+        {product.sheet && (
+          <SpecDialog
+            name={product.name}
+            sheet={product.sheet}
+            size="small"
+            className="mt-4"
+          />
+        )}
+        <TextLink
+          href="/contact"
+          size="small"
+          className={product.sheet ? "mt-2" : "mt-4"}
+        >
           Enquire
         </TextLink>
       </div>

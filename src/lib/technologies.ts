@@ -1,3 +1,4 @@
+import type { SpecSheet } from "@/components/spec-dialog";
 import type { ThemeName } from "./themes";
 
 /*
@@ -17,6 +18,8 @@ export type Product = {
   multiply?: boolean;
   /** Where a feature's image sits in its panel: left, top, width in rem. */
   box?: [number, number, number];
+  /** The full table of parameters, opened from the card in a dialog. */
+  sheet?: SpecSheet;
 };
 
 export type Category = {
@@ -1587,6 +1590,18 @@ export const technologies: Technology[] = [
                   "Heat flux 60+ W/cm²",
                   "Tmax 71.5°C at 1 LPM",
                 ],
+                sheet: {
+                  rows: [
+                    ["Manufacturing", "CNC, skiving, laser welding"],
+                    ["Heat source size", "40 × 40 × 3 mm"],
+                    ["Heat source power", "1000 W"],
+                    ["Heat flux", "60+ W/cm²"],
+                    ["Inlet temperature", "40°C"],
+                    ["Flow rate", "1 LPM"],
+                    ["Tmax", "71.5°C"],
+                  ],
+                  note: "An excellent cost-performance ratio, meeting the core liquid cooling requirements of mainstream servers.",
+                },
               },
             ],
           },
