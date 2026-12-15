@@ -1,3 +1,4 @@
+import { DotIcon } from "@/components/dot-icon";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageColumn, PageShell } from "@/components/page-shell";
@@ -36,20 +37,6 @@ export async function generateMetadata({
   const { slug, page } = await params;
   const found = getTechnologyPage(slug, page);
   return found ? { title: `${found.page.title} | AAC Technologies` } : {};
-}
-
-/** One cell of the seven-icon category sprite. */
-function CategoryIcon({ theme, cell }: { theme: string; cell: number }) {
-  return (
-    <span
-      aria-hidden
-      className="h-[4rem] w-[3.35rem] shrink-0 bg-[length:700%_100%] bg-no-repeat"
-      style={{
-        backgroundImage: `url(/images/${theme}/hardware/category-icons.png)`,
-        backgroundPosition: `${(cell / 6) * 100}% 50%`,
-      }}
-    />
-  );
 }
 
 function Specs({ items, className }: { items: string[]; className: string }) {
@@ -438,12 +425,7 @@ export default async function SpecPage({
                   title: category.title,
                   markets: category.markets,
                   lead: category.lead,
-                  icon: (
-                    <CategoryIcon
-                      theme={technology.slug}
-                      cell={category.icon}
-                    />
-                  ),
+                  icon: <DotIcon name={category.icon} />,
                   content: feature ? (
                     <>
                       <Feature product={feature} />

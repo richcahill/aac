@@ -120,7 +120,7 @@ export function MarketAccordion({ items }: { items: MarketItem[] }) {
     >
       <summary className="flex h-[4.5rem] cursor-pointer list-none items-center gap-6 px-gutter text-ink-strong lg:h-[4.6rem] lg:gap-[1.53rem] lg:pr-[4.3rem] lg:pl-12 [&::-webkit-details-marker]:hidden">
         {item.icon && (
-          <span className="flex size-8 items-center justify-center">
+          <span className="flex h-8 w-9 items-center justify-center">
             {item.icon}
           </span>
         )}

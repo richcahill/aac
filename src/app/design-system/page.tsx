@@ -3,6 +3,8 @@ import { brandsFor } from "@/lib/brands";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Accordion, AccordionItem } from "@/components/accordion";
+import { DotIcon } from "@/components/dot-icon";
+import { dotIcons, dotIconNames } from "@/lib/dot-icons";
 import { Logo } from "@/components/logo";
 import { ArrowLink } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
@@ -199,6 +201,47 @@ export default function DesignSystemPage() {
               </div>
             ))}
           </div>
+        </Section>
+
+        <Section title="Dot icons">
+          <p className="max-w-[64ch] type-body">
+            Four primitives on a 3 × 3 lattice: dot, bridge, seat and void. Dot
+            diameter D, pitch 1.12 D, bridge waist 0.5 D. The silhouette states
+            the function. Drawn here with the empty lattice showing; on pages
+            they render at 28px with no guides.
+          </p>
+          {(
+            [
+              ["guidelines", "Automotive set, as supplied"],
+              ["reference", "Thermal references, redrawn to the rules"],
+              ["derived", "Drawn to the rules for our other categories"],
+            ] as const
+          ).map(([source, heading]) => (
+            <div key={source} className="flex flex-col gap-6">
+              <h3 className="type-label">{heading}</h3>
+              <ul className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+                {dotIconNames
+                  .filter((name) => dotIcons[name].source === source)
+                  .map((name) => (
+                    <li key={name} className="flex flex-col gap-3">
+                      <span className="flex h-[5.5rem] items-center text-ink-strong">
+                        <DotIcon name={name} size="4.5rem" guides />
+                      </span>
+                      <span className="flex items-center gap-3 text-ink-strong">
+                        <DotIcon name={name} />
+                        <span className="type-body-strong">
+                          {dotIcons[name].label}
+                        </span>
+                      </span>
+                      <span className="type-label">
+                        {dotIcons[name].functions.join(" + ")}
+                      </span>
+                      <span className="type-small">{dotIcons[name].reads}</span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
         </Section>
 
         <Section title="Components">

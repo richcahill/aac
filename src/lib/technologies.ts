@@ -1,4 +1,5 @@
 import type { SpecSheet } from "@/components/spec-dialog";
+import type { DotIconName } from "./dot-icons";
 import type { ThemeName } from "./themes";
 
 /*
@@ -24,8 +25,8 @@ export type Product = {
 
 export type Category = {
   title: string;
-  /** Cell in the category icon sprite. */
-  icon: number;
+  /** Its mark in the dot icon system. */
+  icon: DotIconName;
   /** Solution slugs this serves, so a visitor from one sees it first. */
   markets?: string[];
   /** Leads the list for those markets. */
@@ -185,7 +186,7 @@ export const technologies: Technology[] = [
           {
             title: "Micro speakers",
             markets: ["consumer-electronics", "mixed-reality"],
-            icon: 0,
+            icon: "micro-speakers",
             products: [
               {
                 name: "Master-Level SLS",
@@ -288,7 +289,7 @@ export const technologies: Technology[] = [
           {
             title: "Coaxial speakers",
             markets: ["consumer-electronics"],
-            icon: 1,
+            icon: "coaxial-speakers",
             products: [
               {
                 name: "Back-to-back laptop speaker",
@@ -371,7 +372,7 @@ export const technologies: Technology[] = [
               "robotics",
               "mixed-reality",
             ],
-            icon: 6,
+            icon: "mems-microphones",
             products: [
               {
                 name: "The MEMS microphone",
@@ -675,7 +676,7 @@ export const technologies: Technology[] = [
           {
             title: "Device drivers",
             markets: ["consumer-electronics", "mixed-reality"],
-            icon: 2,
+            icon: "device-drivers",
             products: [
               {
                 name: "TWS earphone drivers",
@@ -731,7 +732,7 @@ export const technologies: Technology[] = [
           {
             title: "System electronics",
             markets: ["automotive"],
-            icon: 4,
+            icon: "amplifiers",
             products: [
               {
                 name: "20-channel external amplifier",
@@ -797,7 +798,7 @@ export const technologies: Technology[] = [
             title: "Automotive Speakers",
             markets: ["automotive"],
             lead: true,
-            icon: 5,
+            icon: "speakers",
             products: [
               {
                 name: "Coscone headrest speakers",
@@ -846,7 +847,7 @@ export const technologies: Technology[] = [
           {
             title: "Vehicle sound and signalling",
             markets: ["automotive"],
-            icon: 3,
+            icon: "vehicle-signalling",
             products: [
               {
                 name: "AVAS speakers",
@@ -1868,7 +1869,7 @@ export const technologies: Technology[] = [
           {
             title: "CDUs",
             markets: ["ai-infrastructure"],
-            icon: 0,
+            icon: "cdus",
             products: [
               {
                 name: "Liquid-cooling CDU",
@@ -1935,7 +1936,7 @@ export const technologies: Technology[] = [
           {
             title: "Active cooling chips",
             markets: ["consumer-electronics", "mixed-reality"],
-            icon: 1,
+            icon: "active-cooling-chips",
             products: [
               {
                 name: "CoolFan active cooling chips",
@@ -1954,7 +1955,7 @@ export const technologies: Technology[] = [
           {
             title: "Cold plates",
             markets: ["ai-infrastructure"],
-            icon: 2,
+            icon: "cold-plates",
             products: [
               {
                 name: "Radiating channel cold plate",
@@ -2029,7 +2030,7 @@ export const technologies: Technology[] = [
           {
             title: "Immersion cooling",
             markets: ["ai-infrastructure"],
-            icon: 3,
+            icon: "immersion-cooling",
             products: [
               {
                 name: "Immersion CDU",

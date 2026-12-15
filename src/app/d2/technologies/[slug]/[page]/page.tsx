@@ -1,3 +1,4 @@
+import { DotIcon } from "@/components/dot-icon";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -57,19 +58,6 @@ const nouns: Record<string, string> = {
   "haptics/systems": "systems",
   "thermal/systems": "systems",
 };
-
-function CategoryIcon({ theme, cell }: { theme: string; cell: number }) {
-  return (
-    <span
-      aria-hidden
-      className="h-[1.1rem] w-[0.92rem] shrink-0 bg-[length:700%_100%] bg-no-repeat"
-      style={{
-        backgroundImage: `url(/images/${theme}/hardware/category-icons.png)`,
-        backgroundPosition: `${(cell / 6) * 100}% 50%`,
-      }}
-    />
-  );
-}
 
 /* ---------- Hardware: a tab per category, its products in a table ---------- */
 
@@ -450,7 +438,7 @@ function Body({
         label={page.title}
         tabs={page.categories.map((category) => ({
           label: category.title,
-          icon: <CategoryIcon theme={technology.slug} cell={category.icon} />,
+          icon: <DotIcon name={category.icon} size="1.25rem" />,
           panel: <CategoryPanel category={category} />,
         }))}
       />
