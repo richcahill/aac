@@ -9,7 +9,6 @@ export type DeckCard = {
   name: string;
   /** What the texture prints over, and the caption's colour. */
   surface: string;
-  strapline: string;
 };
 
 /*
@@ -42,12 +41,9 @@ export function TechnologyDeck({ cards }: { cards: DeckCard[] }) {
                 className="absolute top-[14.4%] left-1/4 h-[75.6%] w-1/2 object-cover"
               />
             </div>
-            {/* The caption every other card on the site has: name, a line, and the arrow pinned to the foot. */}
+            {/* The caption every other card on the site has: name, then the arrow below it. */}
             <div className="flex flex-1 flex-col px-5 pt-5 pb-6 text-ink-strong lg:px-6 lg:pt-6 lg:pb-7">
               <span className="type-h3">{card.name}</span>
-              <span className="mt-3 type-body text-ink lg:mt-4">
-                {card.strapline}
-              </span>
               <span className="mt-auto pt-5">
                 <ArrowCircle className="transition-transform group-hover:translate-x-1" />
               </span>

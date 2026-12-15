@@ -23,7 +23,6 @@ const cards: DeckCard[] = (
   return {
     slug,
     name: technology.name,
-    strapline: technology.strapline,
     surface,
   };
 });
