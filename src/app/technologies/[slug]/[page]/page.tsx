@@ -196,11 +196,11 @@ function Systems({
             key={column.title}
             markets={column.markets}
             available={available}
-            className="border-rule pt-6 pb-12 max-lg:border-t max-lg:first:border-t-0 lg:border-l lg:px-[1.7rem] lg:pt-[1.5rem] lg:pb-[2rem] lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+            className="border-rule pt-6 pb-12 max-lg:border-t max-lg:first:border-t-0 lg:border-l lg:px-[1.7rem] lg:pt-[2.5rem] lg:pb-[2rem] lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
           >
             <div className="flex items-start justify-between gap-6">
               <span className="type-h3">{index + 1}.</span>
-              <h2 className="type-h3 text-right uppercase lg:w-min">
+              <h2 className="type-h3 text-right uppercase lg:min-h-[2lh] lg:w-min">
                 {column.title}
               </h2>
             </div>
@@ -214,7 +214,7 @@ function Systems({
               {column.sections.map((section) => (
                 <section
                   key={section.label}
-                  className="border-t border-rule pt-[0.2rem]"
+                  className="border-t border-rule pt-3 lg:pt-4"
                 >
                   <div className="flex flex-col gap-[0.35rem]">
                     {section.images.map((image) => (

@@ -64,7 +64,7 @@ export function MarketChip({
     <button
       type="button"
       aria-label={`For ${market.name}. Show everything instead`}
-      className={`inline-flex cursor-pointer items-center gap-3 border border-ink py-[0.35rem] pr-2 pl-3 type-label text-ink-strong transition-colors hover:bg-ink/10 ${className}`}
+      className={`inline-flex cursor-pointer items-center gap-3 rounded-full border border-ink py-[0.4rem] pr-2.5 pl-4 type-label text-ink-strong transition-colors hover:bg-ink/10 ${className}`}
       onClick={() => {
         window.history.replaceState(null, "", pathname);
         window.dispatchEvent(new Event(changed));
@@ -132,7 +132,7 @@ export function MarketAccordion({ items }: { items: MarketItem[] }) {
           {">"}
         </span>
       </summary>
-      <div className="px-gutter pb-12">{item.content}</div>
+      <div className="px-gutter pb-16 lg:pb-[6rem]">{item.content}</div>
     </details>
   );
 
