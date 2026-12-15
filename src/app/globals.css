@@ -63,3 +63,39 @@
   opacity: 0.35;
   filter: grayscale(1);
 }
+
+/*
+ * The technology deck (components/technology-deck.tsx): the card in focus
+ * swells and the others ease aside, on a long soft curve that overshoots a
+ * touch before it settles.
+ */
+@media (min-width: 64rem) {
+  .deck-card {
+    transform: translateX(var(--deck-shift)) scale(var(--deck-scale));
+    transition: transform 900ms cubic-bezier(0.3, 1.25, 0.4, 1)
+      var(--deck-delay);
+    will-change: transform;
+  }
+}
+
+.deck-rise {
+  animation: deck-rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--deck-order) * 90ms);
+  transform-origin: 50% 100%;
+}
+
+@keyframes deck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12%) scale(0.86, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card {
+    transition: none;
+  }
+  .deck-rise {
+    animation: none;
+  }
+}
