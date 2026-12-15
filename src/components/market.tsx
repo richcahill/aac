@@ -141,17 +141,19 @@ export function MarketAccordion({ items }: { items: MarketItem[] }) {
       {matching.map((item, index) => row(item, index === 0))}
       {market && others.length > 0 && (
         <>
-          <div className="flex h-[4.5rem] items-center gap-3 border-b border-rule px-gutter type-label text-ink lg:h-[4.6rem] lg:pl-12">
+          <div className="flex min-h-[4.5rem] flex-wrap items-center gap-x-3 gap-y-1 border-b border-rule px-gutter py-4 type-label text-ink lg:min-h-[4.6rem] lg:pl-12">
             <span>
               {others.length} more{" "}
               {others.length === 1 ? "category" : "categories"} outside{" "}
               {market.name}
             </span>
-            <span aria-hidden>·</span>
+            <span aria-hidden className="max-sm:hidden">
+              ·
+            </span>
             <button
               type="button"
               aria-expanded={all}
-              className="cursor-pointer text-accent underline underline-offset-4 hover:opacity-70"
+              className="cursor-pointer whitespace-nowrap text-accent underline underline-offset-4 hover:opacity-70"
               onClick={() => setAll(!all)}
             >
               {all ? "Hide" : "Show all"}

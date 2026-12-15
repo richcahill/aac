@@ -110,7 +110,7 @@ export default async function SolutionPage({
 
         {/* Partner and brand logos: cut from the frame with its pale page behind them; lifting that to white and multiplying leaves only the ink. */}
         <div
-          className="mt-10 ml-auto w-full max-w-(--logos) pl-inset lg:mt-2"
+          className="mt-10 ml-auto w-full max-w-(--logos) overflow-x-auto pl-inset [scrollbar-width:none] lg:mt-2 [&::-webkit-scrollbar]:hidden"
           style={{ "--logos": `${logos.width / 32}rem` } as React.CSSProperties}
         >
           <Image
@@ -119,7 +119,7 @@ export default async function SolutionPage({
             width={logos.width}
             height={logos.height}
             sizes="(min-width: 64rem) 70vw, 100vw"
-            className="h-auto w-full mix-blend-multiply brightness-[1.19]"
+            className="h-auto w-full max-w-none mix-blend-multiply brightness-[1.19] max-sm:w-[44rem]"
           />
         </div>
 
