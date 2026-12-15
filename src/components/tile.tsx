@@ -11,7 +11,7 @@ const tones = {
 
 /**
  * Landing-page tile: an image area with a caption bar underneath carrying
- * the sub-page title and a circled arrow. The whole tile is the link.
+ * the sub-page title and, below it, a circled arrow. The whole tile is the link.
  */
 export function Tile({
   href,
@@ -41,7 +41,7 @@ export function Tile({
     >
       <div className="relative flex-1 overflow-hidden bg-tile">{children}</div>
       <div
-        className={`flex h-bar items-center justify-between gap-4 px-6 ${tones[tone]}`}
+        className={`flex flex-col items-start gap-3 px-6 pt-5 pb-6 ${tones[tone]}`}
       >
         <span className="type-h3">{title}</span>
         <ArrowCircle className="transition-transform group-hover:translate-x-1" />
