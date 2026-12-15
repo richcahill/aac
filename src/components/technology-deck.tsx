@@ -26,7 +26,7 @@ export function TechnologyDeck({ cards }: { cards: DeckCard[] }) {
       {cards.map((card) => (
         <li
           key={card.slug}
-          className="relative min-w-0 transition-transform duration-700 ease-out hover:z-1 hover:scale-[1.015] focus-within:z-1 focus-within:scale-[1.015] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:flex-1"
+          className="relative min-w-0 transition-transform duration-700 ease-out hover:z-1 hover:scale-[1.03] focus-within:z-1 focus-within:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:flex-1"
         >
           <SiteLink
             href={`/technologies/${card.slug}`}
