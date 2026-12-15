@@ -5,7 +5,10 @@ import { TextLink } from "@/components/text-link";
 
 export type SpecSheet = {
   /** One parameter per row: what it is, and its value. */
-  rows: [label: string, value: string][];
+  rows?: [label: string, value: string][];
+  /** For a family of variants: column headings, then one row per variant. */
+  columns?: string[];
+  table?: string[][];
   /** A closing line under the table. */
   note?: string;
 };
@@ -44,7 +47,7 @@ export function SpecDialog({
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current?.close();
         }}
-        className="m-auto w-[min(92vw,44rem)] max-w-none bg-surface p-0 text-ink backdrop:bg-ink-strong/45 backdrop:backdrop-blur-[2px]"
+        className={`m-auto max-w-none ${sheet.table ? "w-[min(94vw,72rem)]" : "w-[min(92vw,44rem)]"} bg-surface p-0 text-ink backdrop:bg-ink-strong/45 backdrop:backdrop-blur-[2px]`}
       >
         <div className="px-6 pt-6 pb-8 lg:px-10 lg:pt-8 lg:pb-10">
           <div className="flex items-start justify-between gap-6">
@@ -63,17 +66,52 @@ export function SpecDialog({
               ×
             </button>
           </div>
-          <dl className="mt-6 border-t border-rule lg:mt-8">
-            {sheet.rows.map(([label, value]) => (
-              <div
-                key={label}
-                className="grid grid-cols-[2fr_3fr] gap-4 border-b border-rule py-3"
-              >
-                <dt className="type-label">{label}</dt>
-                <dd className="type-small-strong">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          {sheet.table && (
+            <div className="mt-6 overflow-x-auto lg:mt-8">
+              <table className="w-full min-w-[52rem] border-collapse text-left">
+                <thead>
+                  <tr className="border-y border-rule">
+                    {sheet.columns?.map((column) => (
+                      <th
+                        key={column}
+                        scope="col"
+                        className="py-3 pr-4 align-top type-label font-normal"
+                      >
+                        {column}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sheet.table.map((row, index) => (
+                    <tr key={index} className="border-b border-rule">
+                      {row.map((cell, column) => (
+                        <td
+                          key={column}
+                          className={`py-3 pr-4 align-top ${column === row.length - 1 && row.length > 7 ? "type-small" : "type-small-strong whitespace-nowrap"}`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {sheet.rows && (
+            <dl className="mt-6 border-t border-rule lg:mt-8">
+              {sheet.rows.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="grid grid-cols-[2fr_3fr] gap-4 border-b border-rule py-3"
+                >
+                  <dt className="type-label">{label}</dt>
+                  <dd className="type-small-strong">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {sheet.note && <p className="mt-5 type-small">{sheet.note}</p>}
           <TextLink href="/contact" className="mt-6 inline-block">
             Enquire
