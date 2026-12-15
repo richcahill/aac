@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Technologies | AAC Technologies" };
 
 /*
  * Each card's colours, from the Figma frame: what its texture prints over,
- * and its caption bar. The order is the frame's, with Acoustics featured.
+ * and its caption bar. The order is the frame's.
  */
 const cards: DeckCard[] = (
   [
@@ -29,7 +29,7 @@ const cards: DeckCard[] = (
 /*
  * Technologies index, from the Figma "Technologies" frame: the title and
  * the line about it side by side under a rule, then the four technologies
- * as a row of portrait cards, Acoustics drawn larger.
+ * as a row of equal portrait cards.
  */
 export default function TechnologiesPage() {
   return (
@@ -40,15 +40,15 @@ export default function TechnologiesPage() {
             <h1 className="type-h1">Technologies</h1>
             <p className="max-w-[40rem] type-body text-pretty lg:pt-2">
               The hardest problems in a product sit where sound, sight, touch
-              and heat compete for the same small space. We design across all
-              of them.
+              and heat compete for the same small space. We design across all of
+              them.
             </p>
           </div>
         </section>
 
         <div className="mt-10 px-inset lg:mt-12 lg:pr-gutter lg:pl-content">
           <div className="lg:ml-auto lg:w-[86%]">
-            <TechnologyDeck cards={cards} featured={1} />
+            <TechnologyDeck cards={cards} />
           </div>
         </div>
 

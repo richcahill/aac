@@ -63,13 +63,3 @@
   opacity: 0.35;
   filter: grayscale(1);
 }
-
-/*
- * The technology deck (components/technology-deck.tsx): the featured card
- * is drawn larger and its neighbours sit clear of it. Nothing moves.
- */
-@media (min-width: 64rem) {
-  .deck-card {
-    transform: translateX(var(--deck-shift)) scale(var(--deck-scale));
-  }
-}
