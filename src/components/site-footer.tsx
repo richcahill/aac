@@ -7,12 +7,13 @@ import { Logo } from "./logo";
 /**
  * Footer variants from Figma.
  *
- * Optics, haptics and the homepage share the blue footer: its texture is
- * laid over the footer colour with Figma's "linear burn", with a smaller
- * logo inset and tagline. Acoustics and thermal turn the shared streak
- * texture 90° and multiply it in their own colour, softened to match its
- * colour-burn render in the design: grey-brown on acoustics' stone, deep
- * red on thermal's copper.
+ * Optics and the homepage share the blue footer: its texture is laid
+ * over the footer colour with Figma's "linear burn", with a smaller logo
+ * inset and tagline. Acoustics, haptics and thermal turn the shared
+ * streak texture 90° and multiply it in their own colour, softened to
+ * match its colour-burn render in the design: grey-brown on acoustics'
+ * stone, deep red on thermal's copper. Haptics has the blue footer in
+ * Figma; here it takes a grey of its own page instead.
  */
 const blue = {
   src: "/images/optics/footer-texture.png",
@@ -32,7 +33,12 @@ const variants: Record<
     tint: "#4a4336",
   },
   optics: blue,
-  haptics: blue,
+  haptics: {
+    src: "/images/shared/footer-texture.png",
+    blend: "multiply-rotated",
+    compact: false,
+    tint: "#3f423f",
+  },
   thermal: {
     src: "/images/shared/footer-texture.png",
     blend: "multiply-rotated",

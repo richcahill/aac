@@ -43,9 +43,9 @@
   --theme-tile-3: #aaada8; /* Software */
   --theme-tile-4: #b4b6b9; /* Services */
   --theme-on-tile-1: #011051;
-  --theme-footer: #365b74; /* the blue footer, as optics */
-  --theme-footer-ink: #c2c7d3;
-  --theme-footer-height: 6.5625rem;
+  --theme-footer: #8b8d87; /* a grey of its own; Figma shares optics' blue */
+  --theme-footer-ink: #e5e3db;
+  --theme-footer-height: 7.5rem;
 }
 
 [data-theme="thermal"] {
