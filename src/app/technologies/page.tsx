@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { SiteLink } from "@/components/site-link";
 import { PageColumn, PageShell } from "@/components/page-shell";
+import { AacTexture } from "@/components/aac-texture";
 import { ArrowCircle } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { technologies } from "@/lib/technologies";
+import type { ThemeName } from "@/lib/themes";
 
 export const metadata: Metadata = { title: "Technologies | AAC Technologies" };
 
+/* Each tile's colour: what its texture prints over, and its caption. */
+const surfaces: Record<ThemeName, string> = {
+  acoustics: "#ede8da",
+  optics: "#d9e1e6",
+  thermal: "#e4c7a4",
+  haptics: "#dcdedc",
+};
+
 /*
- * Technologies index. There is no Figma frame for this page yet: it takes
- * the homepage's "Where disciplines meet" section and gives every
- * technology that has a landing page a tile, on the homepage's edges.
+ * Technologies index. There is no Figma frame for this page yet: every
+ * technology gets a large tile filled with its own animated texture, the
+ * homepage cards' shaders shown at full size, two to a row.
  */
 export default function TechnologiesPage() {
   return (
@@ -26,28 +35,23 @@ export default function TechnologiesPage() {
           </p>
         </section>
 
-        <ul className="mt-10 grid gap-2 px-inset sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:pr-gutter lg:pl-content">
+        <ul className="mt-10 grid gap-2 px-inset sm:grid-cols-2 lg:mt-14 lg:pr-gutter lg:pl-content">
           {technologies.map((technology) => (
             <li key={technology.slug} className="flex">
               <SiteLink
                 href={`/technologies/${technology.slug}`}
-                className="group flex w-full flex-col bg-[#e0dede]"
+                className="group flex w-full flex-col"
+                style={{ backgroundColor: surfaces[technology.slug] }}
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={technology.portrait.src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 50vw, 100vw"
-                    className="object-cover object-[50%_30%]"
-                  />
+                <div className="relative isolate aspect-[4/3] overflow-hidden lg:aspect-[16/11]">
+                  <AacTexture name={technology.slug} maxDpr={1.5} />
                 </div>
                 <div className="flex flex-1 flex-col items-start gap-2 px-5 pt-5 pb-6 text-ink-strong lg:px-6 lg:pt-6 lg:pb-7">
                   <span className="type-h3">{technology.name}</span>
-                  <span className="type-small text-ink">
+                  <span className="type-body text-ink">
                     {technology.strapline}
                   </span>
-                  <span className="mt-auto pt-2">
+                  <span className="mt-auto pt-4">
                     <ArrowCircle className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
