@@ -1152,9 +1152,9 @@ export const technologies: Technology[] = [
                   "Under 50µm focal shift, −40°C to 80°C",
                 ],
                 image: {
-                  src: "/images/optics/hardware-lens.png",
-                  width: 1254,
-                  height: 1254,
+                  src: "/images/optics/hardware-lens.webp",
+                  width: 1757,
+                  height: 1800,
                 },
                 box: [47, 2.2, 30],
                 sheet: {
