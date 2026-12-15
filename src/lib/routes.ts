@@ -3,6 +3,7 @@ import { getTechnology, getTechnologyPage } from "./technologies";
 
 const fixed = new Set([
   "/",
+  // Only Direction 2 has a solutions index (/d2/solutions).
   "/solutions",
   "/technologies",
   "/design-system",

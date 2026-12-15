@@ -51,7 +51,6 @@ export const primaryNav: NavItem[] = [
         })),
       },
     ],
-    footer: { label: "All solutions", href: "/solutions" },
   },
   {
     label: "Technologies",
@@ -89,14 +88,21 @@ export const d2Nav: NavItem[] = [
     .filter(
       (item) => item.label === "Solutions" || item.label === "Technologies",
     )
-    .map((item) => ({
-      ...item,
-      groups: item.groups?.map((group) => ({
-        ...group,
-        links: group.links.map(toD2),
-      })),
-      footer: item.footer && toD2(item.footer),
-    })),
+    .map((item) => {
+      // Direction 2 still has its solutions index; the main site does not.
+      const footer =
+        item.label === "Solutions"
+          ? { label: "All solutions", href: "/solutions" }
+          : item.footer;
+      return {
+        ...item,
+        groups: item.groups?.map((group) => ({
+          ...group,
+          links: group.links.map(toD2),
+        })),
+        footer: footer && toD2(footer),
+      };
+    }),
   { label: "Partners", href: "/d2/partners" },
   { label: "Investors", href: "/d2/investors" },
   { label: "News", href: "/d2/news" },
