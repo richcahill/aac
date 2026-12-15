@@ -63,6 +63,11 @@ function Specs({ items, className }: { items: string[]; className: string }) {
   );
 }
 
+/** The contact page, told which technology and what the visitor was reading. */
+function enquiry(technology: string, about: string) {
+  return `/contact?technology=${technology}&about=${encodeURIComponent(about)}`;
+}
+
 /*
  * The feature: text on the left, and from 1024px up the product placed
  * where the frame has it (left, top and width, measured from the panel's
@@ -98,9 +103,13 @@ function Feature({ product }: { product: Product }) {
           items={product.specs}
           className="mt-5 pl-[1.6em] type-body lg:mt-6"
         />
-        <TextLink href="/contact" className="mt-6 inline-block lg:mt-7">
-          Enquire
-        </TextLink>
+        {product.sheet && (
+          <SpecDialog
+            name={product.name}
+            sheet={product.sheet}
+            className="mt-6 lg:mt-7"
+          />
+        )}
       </div>
       {image ? (
         <Image
@@ -153,13 +162,6 @@ function ProductCard({ product }: { product: Product }) {
             className="mt-4"
           />
         )}
-        <TextLink
-          href="/contact"
-          size="small"
-          className={product.sheet ? "mt-2" : "mt-4"}
-        >
-          Enquire
-        </TextLink>
       </div>
     </li>
   );
@@ -172,11 +174,13 @@ function ProductCard({ product }: { product: Product }) {
  * rules. Below 1024px the columns follow one another.
  */
 function Systems({
+  technology,
   intro,
   columns,
   picture,
   multiply,
 }: {
+  technology: string;
   intro?: string;
   columns: SystemColumn[];
   picture?: TechnologyPage["picture"];
@@ -220,7 +224,10 @@ function Systems({
             <p className="mt-6 type-body lg:mt-[2.2rem] lg:min-h-[6.5rem]">
               {column.description}
             </p>
-            <TextLink href="/contact" className="mt-4 inline-block">
+            <TextLink
+              href={enquiry(technology, column.title)}
+              className="mt-4 inline-block"
+            >
               Enquire
             </TextLink>
             <div className="mt-10 lg:mt-[4.2rem]">
@@ -262,7 +269,13 @@ function Systems({
  * what it is and who it is for on the left, two panels of pictures or use
  * cases on the right.
  */
-function Software({ page }: { page: TechnologyPage }) {
+function Software({
+  technology,
+  page,
+}: {
+  technology: string;
+  page: TechnologyPage;
+}) {
   const rows: SoftwareRow[] = page.rows ?? [];
   return (
     <PageColumn className="relative px-inset text-ink lg:pr-[1.45rem] lg:pl-[6.34rem]">
@@ -308,7 +321,10 @@ function Software({ page }: { page: TechnologyPage }) {
               </h2>
               <p className="mt-5 type-lead lg:mt-[2rem]">{row.description}</p>
               <p className="mt-4 type-lead">{row.audience}</p>
-              <TextLink href="/contact" className="mt-5 inline-block">
+              <TextLink
+                href={enquiry(technology, row.name)}
+                className="mt-5 inline-block"
+              >
                 Enquire
               </TextLink>
             </div>
@@ -403,13 +419,14 @@ export default async function SpecPage({
 
       {page.columns && (
         <Systems
+          technology={technology.slug}
           intro={page.intro}
           columns={page.columns}
           picture={page.picture}
           multiply={page.multiply}
         />
       )}
-      {page.rows && <Software page={page} />}
+      {page.rows && <Software technology={technology.slug} page={page} />}
 
       {!page.columns && !page.rows && (
         <PageColumn>
@@ -437,6 +454,14 @@ export default async function SpecPage({
                           ))}
                         </ul>
                       )}
+                      {/* One way to ask, for the whole category. */}
+                      <p className="mt-12 lg:mt-[4rem] lg:pl-[1.3rem]">
+                        <TextLink
+                          href={enquiry(technology.slug, category.title)}
+                        >
+                          Enquire about {category.title}
+                        </TextLink>
+                      </p>
                     </>
                   ) : (
                     <p className="pt-6 type-small text-ink">

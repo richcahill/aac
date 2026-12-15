@@ -15,6 +15,7 @@ export function ContactForm() {
   const [sent, setSent] = useState(false);
   const technologyRef = useRef<HTMLSelectElement>(null);
   const marketRef = useRef<HTMLSelectElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   // A link from a solution page names its market and technology
   // (/contact?market=automotive&technology=acoustics): start from those.
@@ -29,6 +30,12 @@ export function ContactForm() {
       if (value && select && [...select.options].some((o) => o.value === value))
         select.value = value;
     }
+    // A category's Enquire link also says what the visitor was reading
+    // (&about=Cold plates): open the message with it.
+    const about = query.get("about")?.slice(0, 80);
+    const message = messageRef.current;
+    if (about && message && !message.value)
+      message.value = `I'd like to know more about ${about}. `;
   }, [sent]);
 
   if (sent) {
@@ -107,6 +114,7 @@ export function ContactForm() {
       <label className="flex flex-col gap-1 sm:col-span-2">
         <span className="type-label text-ink">What are you building?</span>
         <textarea
+          ref={messageRef}
           required
           name="message"
           rows={5}
