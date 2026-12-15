@@ -1,6 +1,7 @@
 import type { ThemeName } from "@/lib/themes";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { StickyBar } from "./sticky-bar";
 
 /**
  * The frame every page shares: the theme, the texture behind the page, the
@@ -26,6 +27,7 @@ export function PageShell({
   /**
    * "flow": the header takes its own row above the page. "overlay": from
    * 1024px up it lies over the first section, for pages opening on a photo.
+   * Either way it stays at the top of the window as the page scrolls.
    */
   header?: "flow" | "overlay";
   /** Header colour, when it lies over a photo. */
@@ -36,22 +38,19 @@ export function PageShell({
   return (
     <div
       data-theme={theme}
-      className={`relative isolate flex w-full flex-1 flex-col overflow-hidden ${className}`}
+      className={`relative isolate flex w-full flex-1 flex-col overflow-clip ${className}`}
     >
       {backdrop && (
         <div aria-hidden className="absolute inset-0 -z-10">
           {backdrop}
         </div>
       )}
-      <div
-        className={`mx-auto w-full max-w-page ${
-          header === "overlay"
-            ? "relative z-20 lg:absolute lg:inset-x-0 lg:top-0"
-            : "relative z-20"
-        }`}
-      >
-        <SiteHeader className={headerClassName} />
-      </div>
+      <StickyBar overlay={header === "overlay"}>
+        {/* Once the bar has its own colour, the header goes back to ink. */}
+        <SiteHeader
+          className={`${headerClassName ?? ""} group-data-[stuck=true]/bar:text-ink-strong!`}
+        />
+      </StickyBar>
       {children}
       <SiteFooter theme={theme} />
     </div>
