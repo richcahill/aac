@@ -285,6 +285,15 @@ export default function DesignSystemPage() {
               <SiteFooter theme={theme} />
             </Specimen>
           ))}
+
+          {themeNames.map((theme) => (
+            <Specimen
+              key={theme}
+              name={`Trial: SiteFooter theme="${theme}" texture="shader"`}
+            >
+              <SiteFooter theme={theme} texture="shader" />
+            </Specimen>
+          ))}
         </Section>
 
         <Section title="Imagery">

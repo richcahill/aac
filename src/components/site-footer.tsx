@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ThemeName } from "@/lib/themes";
+import { AacTexture } from "./aac-texture";
 import { DirectionToggle } from "./direction-toggle";
 import { Logo } from "./logo";
 
@@ -41,7 +42,26 @@ const variants: Record<
 };
 
 /** Footer band: logo on the left, staggered "sensing what's next" on the right. */
-export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
+/*
+ * A trial: each technology's own animated texture (the homepage cards'
+ * shaders) printed over a footer colour of its own, in place of the
+ * pictures above.
+ */
+const shaderFooter: Record<ThemeName, string> = {
+  acoustics: "#b9ae98",
+  optics: "#365b74",
+  haptics: "#8b8d87",
+  thermal: "#a8763c",
+};
+
+export function SiteFooter({
+  theme = "acoustics",
+  texture = "image",
+}: {
+  theme?: ThemeName;
+  /** "shader" draws the technology's animated texture instead of a picture. */
+  texture?: "image" | "shader";
+}) {
   const variant = variants[theme];
   const { src, compact } = variant;
   return (
@@ -49,7 +69,21 @@ export function SiteFooter({ theme = "acoustics" }: { theme?: ThemeName }) {
       data-theme={theme}
       className="relative isolate h-footer overflow-hidden bg-footer text-footer-ink"
     >
-      {variant.blend === "linear-burn" ? (
+      {texture === "shader" ? (
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{ backgroundColor: shaderFooter[theme] }}
+        >
+          <AacTexture
+            name={theme}
+            speed={0.6}
+            opacity={1}
+            maxDpr={1.5}
+            className="mix-blend-multiply"
+          />
+        </div>
+      ) : variant.blend === "linear-burn" ? (
         /*
          * CSS has no linear burn (base + texture - 1). Inverting both
          * layers, adding them with plus-lighter and inverting the result
