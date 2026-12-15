@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Horizontal card row with the boxed "<  >" controls from the homepage.
- * The row runs on to the window's right edge, past the page column, so
- * the next card peeks in. From 1024px up its left edge is the page's
- * content inset: cards scrolled away are cut there, in line with the rule
- * above, and leave nothing in the gutter. When the cards run past the
+ * The row spans the whole window, past the page column on both sides.
+ * Its first card starts at the page's content inset, the next card peeks
+ * in on the right, and cards scrolled away slide off the window's left
+ * edge rather than being cut inside the page. When the cards run past the
  * right edge the controls scroll the row by one card, and when they all
  * fit the controls are left out.
  *
@@ -60,7 +60,7 @@ export function Carousel({
 
   return (
     <div
-      className="flex flex-col gap-5 lg:gap-(--gap)"
+      className="@container flex flex-col gap-5 lg:gap-(--gap)"
       style={
         {
           "--inset": inset,
@@ -97,7 +97,7 @@ export function Carousel({
       <div
         ref={row}
         aria-label={label}
-        className="snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] mr-[calc((100%_-_100vw)_/_2)] max-lg:scroll-pl-inset max-lg:pl-inset lg:ml-(--inset) [&::-webkit-scrollbar]:hidden"
+        className="snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] mx-[calc((100%_-_100vw)_/_2)] scroll-pl-(--start) pl-(--start) [--start:calc(var(--spacing-inset)_+_(100vw_-_100cqw)_/_2)] lg:[--start:calc(var(--inset)_+_(100vw_-_100cqw)_/_2)] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-x-2.5 pr-inset lg:gap-x-(--card-gap) lg:pr-gutter">
           {children}
