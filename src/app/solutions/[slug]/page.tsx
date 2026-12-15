@@ -8,7 +8,7 @@ import { Carousel } from "@/components/carousel";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { getSolution, solutions } from "@/lib/solutions";
-import { BrandFeature, BrandList } from "@/components/brand-feature";
+import { BrandGroups } from "@/components/brand-feature";
 import { brandsFor } from "@/lib/brands";
 
 /*
@@ -43,7 +43,7 @@ export default async function SolutionPage({
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
   const { hero, logos } = solution;
-  const [lead, ...others] = brandsFor({ market: solution.slug });
+  const groupBrands = brandsFor({ market: solution.slug });
 
   return (
     <PageShell
@@ -165,10 +165,10 @@ export default async function SolutionPage({
         </section>
 
         {/*
-         * The group's companies, brands and partners for this market: the
-         * nearest one in full, the rest as a list.
+         * The group's companies, brands and partners for this market,
+         * sorted by how they relate to AAC.
          */}
-        {lead && (
+        {groupBrands.length > 0 && (
           <section
             id="brands"
             aria-labelledby="brands-heading"
@@ -181,13 +181,10 @@ export default async function SolutionPage({
             >
               Brands and partners for {solution.name.toLowerCase()}.
             </h2>
-            <BrandFeature brand={lead} className="mt-8 lg:mt-10" />
-            {others.length > 0 && (
-              <BrandList
-                brands={others}
-                className="mt-10 border-t-0 lg:mt-12"
-              />
-            )}
+            <BrandGroups
+              brands={groupBrands}
+              className="mt-8 border-b border-rule lg:mt-10"
+            />
           </section>
         )}
 

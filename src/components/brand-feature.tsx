@@ -1,5 +1,10 @@
 import { TextLink } from "@/components/text-link";
-import { brandsFor, tierLabel, type Brand } from "@/lib/brands";
+import {
+  brandsFor,
+  tierLabel,
+  type Brand,
+  type BrandTier,
+} from "@/lib/brands";
 
 /** "premiumsoundsolutions.com" from the full address. */
 function host(url: string) {
@@ -46,11 +51,20 @@ export function BrandFeature({
   );
 }
 
+/** The groups in the order they are shown, with their headings. */
+const groups: { tier: BrandTier; heading: string }[] = [
+  { tier: "company", heading: "AAC companies" },
+  { tier: "brand", heading: "AAC brands" },
+  { tier: "partner", heading: "Technology partners" },
+];
+
 /*
- * The group's brands as a compact list: one ruled line each, for a page
- * that has several. Relationship, name, business and link.
+ * Several of the group's brands on one page, sorted by how they relate to
+ * AAC: each relationship is a ruled band with its heading on the left and
+ * its brands side by side on the right. Companies are few and carry their
+ * description; brands and partners are a name, a line and a link.
  */
-export function BrandList({
+export function BrandGroups({
   brands,
   className = "",
 }: {
@@ -58,29 +72,43 @@ export function BrandList({
   className?: string;
 }) {
   return (
-    <ul className={`border-t border-rule text-ink ${className}`}>
-      {brands.map((brand) => (
-        <li
-          key={brand.name}
-          className="grid gap-x-8 gap-y-1 border-b border-rule py-4 lg:grid-cols-[11rem_20rem_minmax(0,1fr)_13rem] lg:items-baseline lg:py-5"
-        >
-          <span className="type-label">{tierLabel[brand.tier]}</span>
-          <span className="type-h3 text-ink-strong">{brand.name}</span>
-          <span className="type-small">{brand.business}</span>
-          {brand.url ? (
-            <TextLink
-              href={brand.url}
-              size="small"
-              className="lg:justify-self-end"
-            >
-              {host(brand.url)}
-            </TextLink>
-          ) : (
-            <span />
-          )}
-        </li>
-      ))}
-    </ul>
+    <div className={`text-ink ${className}`}>
+      {groups.map(({ tier, heading }) => {
+        const members = brands.filter((brand) => brand.tier === tier);
+        if (members.length === 0) return null;
+        const detailed = tier === "company";
+        return (
+          <section
+            key={tier}
+            className="grid gap-x-8 gap-y-6 border-t border-rule py-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:py-10"
+          >
+            <h3 className="type-label lg:pt-[0.35rem]">{heading}</h3>
+            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+              {members.map((brand) => (
+                <li key={brand.name} className="flex flex-col items-start">
+                  <p className="type-h3 text-balance text-ink-strong">
+                    {brand.name}
+                  </p>
+                  <p className="mt-2 type-small text-pretty">
+                    {brand.business}
+                  </p>
+                  {detailed && brand.description && (
+                    <p className="mt-3 type-small text-pretty opacity-75">
+                      {brand.description}
+                    </p>
+                  )}
+                  {brand.url && (
+                    <TextLink href={brand.url} size="small" className="mt-3">
+                      {host(brand.url)}
+                    </TextLink>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 

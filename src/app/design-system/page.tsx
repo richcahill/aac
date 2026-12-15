@@ -1,4 +1,4 @@
-import { BrandList, RelevantBrand } from "@/components/brand-feature";
+import { BrandGroups, RelevantBrand } from "@/components/brand-feature";
 import { brandsFor } from "@/lib/brands";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -326,9 +326,9 @@ export default function DesignSystemPage() {
             </div>
           </Specimen>
 
-          <Specimen name="Brand list: every brand for a market (automotive)">
+          <Specimen name="Brand groups: every brand for a market (automotive)">
             <div className="p-inset">
-              <BrandList brands={brandsFor({ market: "automotive" })} />
+              <BrandGroups brands={brandsFor({ market: "automotive" })} />
             </div>
           </Specimen>
 
