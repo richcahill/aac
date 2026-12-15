@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Horizontal card row with the boxed "<  >" controls from the homepage.
- * From 1024px up the row is a window the width of the page's content:
- * cards are cut cleanly at both of its edges, in line with the rule above,
- * so a row of thirds shows exactly three. When there are more cards than
- * fit, the controls scroll the row by one card; when they all fit the
- * controls are left out.
+ * The row runs on to the window's right edge, past the page column, so
+ * the next card peeks in. From 1024px up its left edge is the page's
+ * content inset: cards scrolled away are cut there, in line with the rule
+ * above, and leave nothing in the gutter. When the cards run past the
+ * right edge the controls scroll the row by one card, and when they all
+ * fit the controls are left out.
  *
  * The lengths passed in are the desktop frame's and apply from 1024px up.
- * Below that the row starts at the page inset, runs on to the window's
- * right edge so the next card peeks in, and swipes.
+ * Below that the row starts at the page inset and swipes.
  */
 export function Carousel({
   label,
@@ -97,9 +97,9 @@ export function Carousel({
       <div
         ref={row}
         aria-label={label}
-        className="snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] max-lg:mr-[calc((100%_-_100vw)_/_2)] max-lg:scroll-pl-inset max-lg:pl-inset lg:mr-gutter lg:ml-(--inset) [&::-webkit-scrollbar]:hidden"
+        className="snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] mr-[calc((100%_-_100vw)_/_2)] max-lg:scroll-pl-inset max-lg:pl-inset lg:ml-(--inset) [&::-webkit-scrollbar]:hidden"
       >
-        <ul className="flex w-max gap-x-2.5 max-lg:pr-inset lg:gap-x-(--card-gap)">
+        <ul className="flex w-max gap-x-2.5 pr-inset lg:gap-x-(--card-gap) lg:pr-gutter">
           {children}
         </ul>
       </div>
