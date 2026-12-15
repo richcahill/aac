@@ -379,11 +379,12 @@ function TechnologyCard({
           {children}
         </div>
         <div className="flex flex-1 flex-col px-5 pt-5 pb-7 text-ink-strong lg:px-6 lg:pt-6 lg:pb-8">
-          <span className="flex items-start gap-[0.875rem]">
-            <span className="type-h3">{title}</span>
+          <span className="type-h3">{title}</span>
+          <span className="mt-4 type-body text-ink lg:mt-5">{description}</span>
+          {/* Pinned to the foot, so the arrows line up across the row. */}
+          <span className="mt-auto pt-6">
             <ArrowCircle className="transition-transform group-hover:translate-x-1" />
           </span>
-          <span className="mt-4 type-body text-ink lg:mt-5">{description}</span>
         </div>
       </SiteLink>
     </li>
