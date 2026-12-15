@@ -1,3 +1,5 @@
+import { BrandList, RelevantBrand } from "@/components/brand-feature";
+import { brandsFor } from "@/lib/brands";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Accordion, AccordionItem } from "@/components/accordion";
@@ -241,6 +243,26 @@ export default function DesignSystemPage() {
                 <li>Tmax 110°C · 50% smaller</li>
               </ul>
               <TextLink href="#">Enquire</TextLink>
+            </div>
+          </Specimen>
+
+          <Specimen name="Brand feature: the relevant brand for a market (automotive)">
+            <div className="p-inset">
+              <RelevantBrand market="automotive" />
+            </div>
+          </Specimen>
+
+          <Specimen name="Brand feature: for a technology (thermal, optics, haptics)">
+            <div className="flex flex-col gap-8 p-inset">
+              <RelevantBrand technology="thermal" />
+              <RelevantBrand technology="optics" />
+              <RelevantBrand technology="haptics" />
+            </div>
+          </Specimen>
+
+          <Specimen name="Brand list: every brand for a market (automotive)">
+            <div className="p-inset">
+              <BrandList brands={brandsFor({ market: "automotive" })} />
             </div>
           </Specimen>
 
