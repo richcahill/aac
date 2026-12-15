@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowCircle } from "@/components/arrow";
 import { SiteLink } from "@/components/site-link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { NavItem } from "@/lib/navigation";
@@ -10,10 +9,6 @@ import type { NavItem } from "@/lib/navigation";
  * focus or click: a compact sheet under the label holding that section's
  * links in two columns, with a link to the section's own page at its foot.
  * Moving along the labels slides the sheet across and swaps its contents.
- *
- * The sheet is drawn like the rest of the site: square and flat, a rule
- * along its top, mono names and the circled arrow. Nothing is rounded and
- * nothing casts a shadow.
  */
 export function SiteNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -97,8 +92,8 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                 onMouseEnter={() => show(index)}
                 onFocus={() => show(index)}
                 onClick={() => (open === index ? close() : show(index))}
-                className={`cursor-pointer px-[0.875rem] py-2 decoration-1 underline-offset-[0.45em] hover:underline ${
-                  open === index ? "underline" : ""
+                className={`cursor-pointer rounded-full px-[0.875rem] py-2 transition-colors ${
+                  open === index ? "bg-current/10" : "hover:bg-current/10"
                 }`}
               >
                 {item.label}
@@ -107,7 +102,7 @@ export function SiteNav({ items }: { items: NavItem[] }) {
               <SiteLink
                 href={item.href ?? "/"}
                 onMouseEnter={closeSoon}
-                className="block px-[0.875rem] py-2 decoration-1 underline-offset-[0.45em] hover:underline"
+                className="block rounded-full px-[0.875rem] py-2 transition-colors hover:bg-current/10"
               >
                 {item.label}
               </SiteLink>
@@ -128,20 +123,20 @@ export function SiteNav({ items }: { items: NavItem[] }) {
             : "visible translate-y-0 opacity-100"
         }`}
       >
-        <div className="border-t border-ink-strong bg-paper px-7 text-ink">
+        <div className="rounded-[1.25rem] bg-paper p-2 text-ink shadow-[0_1.5rem_4rem_-1rem_rgb(19_32_94_/_0.35),0_0_0_1px_rgb(19_32_94_/_0.08)]">
           <div
             key={shown}
-            className="flex animate-[nav-panel_240ms_ease-out] gap-x-7 pt-6 pb-7"
+            className="flex animate-[nav-panel_240ms_ease-out] rounded-[0.875rem] border border-ink/10 px-3 py-5"
           >
             {panel.groups?.map((group) => (
               <div
                 key={group.heading}
-                className="min-w-0"
+                className="min-w-0 border-l border-ink/10 px-3 first:border-l-0"
                 style={{ flex: `${group.columns ?? 1} 1 0` }}
               >
-                <p className="type-label">{group.heading}</p>
+                <p className="px-3 type-small text-ink/60">{group.heading}</p>
                 <ul
-                  className="mt-5 grid gap-x-7 gap-y-5"
+                  className="mt-3 grid gap-x-3 gap-y-1"
                   style={{
                     gridTemplateColumns: `repeat(${group.columns ?? 1}, minmax(0, 1fr))`,
                   }}
@@ -151,13 +146,13 @@ export function SiteNav({ items }: { items: NavItem[] }) {
                       <SiteLink
                         href={link.href}
                         onClick={close}
-                        className="group/link block whitespace-normal"
+                        className="block rounded-[0.625rem] px-3 py-2 whitespace-normal transition-colors hover:bg-ink/[0.07]"
                       >
-                        <span className="block type-h3 text-ink-strong decoration-1 underline-offset-[0.3em] group-hover/link:underline">
+                        <span className="block type-body-strong text-ink-strong">
                           {link.label}
                         </span>
                         {link.description && (
-                          <span className="mt-1.5 block type-small text-ink/75">
+                          <span className="mt-1 block type-small text-ink/60">
                             {link.description}
                           </span>
                         )}
@@ -172,10 +167,15 @@ export function SiteNav({ items }: { items: NavItem[] }) {
             <SiteLink
               href={panel.footer.href}
               onClick={close}
-              className="group flex items-center justify-between border-t border-ink/25 py-4 type-label text-ink-strong"
+              className="group flex items-center justify-between rounded-[0.875rem] px-6 pt-4 pb-3 type-small-strong text-ink-strong"
             >
               {panel.footer.label}
-              <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+              <span
+                aria-hidden
+                className="transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
             </SiteLink>
           )}
         </div>
