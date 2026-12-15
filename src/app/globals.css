@@ -65,35 +65,11 @@
 }
 
 /*
- * The technology deck (components/technology-deck.tsx): the card in focus
- * scales up and the others make room, on one slow, even curve with no
- * bounce. On load the row fades in, settling up from a slightly smaller
- * size.
+ * The technology deck (components/technology-deck.tsx): the featured card
+ * is drawn larger and its neighbours sit clear of it. Nothing moves.
  */
 @media (min-width: 64rem) {
   .deck-card {
     transform: translateX(var(--deck-shift)) scale(var(--deck-scale));
-    transition: transform 800ms cubic-bezier(0.25, 0.6, 0.25, 1);
-    will-change: transform;
-  }
-}
-
-.deck-rise {
-  animation: deck-rise 900ms cubic-bezier(0.25, 0.6, 0.25, 1) both;
-}
-
-@keyframes deck-rise {
-  from {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .deck-card {
-    transition: none;
-  }
-  .deck-rise {
-    animation: none;
   }
 }

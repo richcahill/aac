@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import { AacTexture } from "@/components/aac-texture";
 import { ArrowCircle } from "@/components/arrow";
 import { SiteLink } from "@/components/site-link";
@@ -17,27 +14,26 @@ export type DeckCard = {
   ink: string;
 };
 
-/** How much the card in focus grows: the Figma frame's 323 against 265. */
+/** How much larger the featured card is: the Figma frame's 323 against 265. */
 const GROW = 1.22;
 
 /*
  * The technology cards as one row, from the Figma "Technologies" frame:
- * four portrait cards, the one in focus larger than the rest. Pointing at
- * (or tabbing to) a card scales it up slowly while its neighbours make
- * room; the motion is kept quiet.
+ * four portrait cards, the featured one larger than the rest. The cards
+ * do not move; only their textures are live.
  *
- * Only transforms change, so the live textures are never resized. Below
- * 1024px the cards are a plain two-by-two grid.
+ * The size difference is a transform, so every texture renders at one
+ * size. Below 1024px the cards are a plain two-by-two grid.
  */
 export function TechnologyDeck({
   cards,
-  initial = 0,
+  featured = 0,
 }: {
   cards: DeckCard[];
-  /** The card in focus before anyone points at one. */
-  initial?: number;
+  /** The card drawn larger. */
+  featured?: number;
 }) {
-  const [active, setActive] = useState(initial);
+  const active = featured;
   return (
     <ul className="grid grid-cols-2 gap-2 lg:flex lg:items-center lg:gap-[1.7%] lg:px-[2.5%] lg:py-[4%]">
       {cards.map((card, index) => {
@@ -45,8 +41,6 @@ export function TechnologyDeck({
         return (
           <li
             key={card.slug}
-            onPointerEnter={() => setActive(index)}
-            onFocus={() => setActive(index)}
             className="deck-card relative min-w-0 lg:flex-1"
             style={
               {
@@ -58,7 +52,7 @@ export function TechnologyDeck({
           >
             <SiteLink
               href={`/technologies/${card.slug}`}
-              className="deck-rise group flex flex-col"
+              className="group flex flex-col"
               style={{ backgroundColor: card.surface }}
             >
               <div className="relative isolate aspect-[477/675] overflow-hidden">

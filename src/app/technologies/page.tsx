@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Technologies | AAC Technologies" };
 
 /*
  * Each card's colours, from the Figma frame: what its texture prints over,
- * and its caption bar. The order is the frame's, with Acoustics in focus.
+ * and its caption bar. The order is the frame's, with Acoustics featured.
  */
 const cards: DeckCard[] = (
   [
@@ -29,7 +29,7 @@ const cards: DeckCard[] = (
 /*
  * Technologies index, from the Figma "Technologies" frame: the title and
  * the line about it side by side under a rule, then the four technologies
- * as a row of portrait cards that swell under the pointer.
+ * as a row of portrait cards, Acoustics drawn larger.
  */
 export default function TechnologiesPage() {
   return (
@@ -48,7 +48,7 @@ export default function TechnologiesPage() {
 
         <div className="mt-10 px-inset lg:mt-12 lg:pr-gutter lg:pl-content">
           <div className="lg:ml-auto lg:w-[86%]">
-            <TechnologyDeck cards={cards} initial={1} />
+            <TechnologyDeck cards={cards} featured={1} />
           </div>
         </div>
 
