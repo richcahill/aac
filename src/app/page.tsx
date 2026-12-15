@@ -356,8 +356,7 @@ function SectionIntro({
  * A card grows by a hair under the pointer or keyboard focus, as on the
  * Technologies page. The carousel leaves room above and below for it.
  */
-const cardLift =
-  "relative transition-transform duration-700 ease-out hover:z-1 hover:scale-[1.03] focus-within:z-1 focus-within:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100";
+const cardLift = "card-lift";
 
 function TechnologyCard({
   title,

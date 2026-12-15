@@ -63,3 +63,36 @@
   opacity: 0.35;
   filter: grayscale(1);
 }
+
+/*
+ * A card in a row that grows a little under the pointer and nudges its
+ * neighbours aside. Growing by --lift widens the card by half of that on
+ * each side, so the cards before and after it move by exactly that much
+ * and the gaps between them stay as they were. The cards must share a
+ * width, since each one's shift is measured against its own.
+ */
+.card-lift {
+  --lift: 0.03;
+  --push: calc(var(--lift) * 50%);
+  position: relative;
+  transition:
+    scale 700ms ease-out,
+    translate 700ms ease-out;
+}
+.card-lift:hover,
+.card-lift:focus-within {
+  z-index: 1;
+  scale: calc(1 + var(--lift));
+}
+.card-lift:is(:hover, :focus-within) ~ .card-lift {
+  translate: var(--push);
+}
+.card-lift:has(~ .card-lift:is(:hover, :focus-within)) {
+  translate: calc(var(--push) * -1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift {
+    --lift: 0;
+    transition: none;
+  }
+}
