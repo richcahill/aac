@@ -157,17 +157,16 @@ export const dotIcons = {
   "coaxial-speakers": {
     label: "Coaxial speakers",
     functions: ["emit"],
-    reads: "One shared motor on the centre axis, sound released to both sides.",
+    reads: "Two diaphragm planes in line on one axis, releasing sound ahead.",
     source: "derived",
-    art: ["o o o", "  |  ", ". o .", "  |  ", "o o o"],
+    art: ["o o .", "| |  ", "o o o", "| |  ", "o o ."],
   },
   "device-drivers": {
     label: "Device drivers",
     functions: ["emit"],
-    reads:
-      "A driver wrapped by its housing, releasing sound from the open side.",
+    reads: "A diaphragm plane with the listener close against it.",
     source: "derived",
-    art: ["o-o .", "|    ", "o . o", "|    ", "o-o ."],
+    art: ["o . .", "|    ", "o o .", "|    ", "o . ."],
   },
   "vehicle-signalling": {
     label: "Vehicle sound and signalling",

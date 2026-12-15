@@ -1,15 +1,16 @@
 import { dotIcons, type DotIconDef, type DotIconName } from "@/lib/dot-icons";
 
 /*
- * Geometry from the guidelines, in units of the dot diameter D:
- * pitch 1.12 D, bridge waist 0.5 D. A bridge is the two dots plus a neck
+ * The guidelines' master: viewBox 36.4, dot diameter D = 10, pitch 11.2,
+ * padding 2, bridge waist 0.5 D. A bridge is the two dots plus a neck
  * whose sides are arcs tangent to both, so the join has no corner.
  */
-const R = 0.5;
-const PITCH = 1.12;
-const WAIST = 0.25;
-/** The 3 × 3 lattice with its dots: every lattice icon shares this box. */
-const BOX = 2 * PITCH + 1;
+const R = 5;
+const PITCH = 11.2;
+const WAIST = 2.5;
+const PADDING = 2;
+/** The 3 × 3 lattice, its dots and the padding: 36.4 for every icon. */
+const BOX = 2 * PITCH + 2 * R + 2 * PADDING;
 
 type Point = { x: number; y: number; seat?: boolean };
 
@@ -93,9 +94,11 @@ function neck(a: Point, b: Point) {
 }
 
 /**
- * One icon of the dot system. Sized by the height of the 3 × 3 lattice, so
- * a dot is the same size in every icon; the guidelines ask for 24–28 px and
- * never a dot under 6 px. Takes the text colour.
+ * One icon of the dot system. Sized by the master box, so a dot is the
+ * same size in every icon; the guidelines ask for 24–28 px and never a dot
+ * under 6 px, which 24 px just clears. Takes the text colour. Hidden from
+ * screen readers unless given a title, since a text label usually sits
+ * beside it.
  */
 export function DotIcon({
   name,
@@ -105,7 +108,7 @@ export function DotIcon({
   className = "",
 }: {
   name: DotIconName;
-  /** Height of the lattice, as a CSS length. */
+  /** Side of the master box, as a CSS length. */
   size?: string;
   /** Show the empty lattice cells, as the guidelines do. */
   guides?: boolean;
@@ -118,7 +121,7 @@ export function DotIcon({
 
   const half = BOX / 2;
   const reach = (axis: "x" | "y") =>
-    Math.max(half, ...points.map((p) => Math.abs(p[axis]) + R));
+    Math.max(half, ...points.map((p) => Math.abs(p[axis]) + R + PADDING));
   const w = reach("x");
   const h = reach("y");
 
@@ -144,19 +147,19 @@ export function DotIcon({
       className={`shrink-0 ${className}`}
       fill="currentColor"
       role={title ? "img" : undefined}
-      aria-label={title}
       aria-hidden={title ? undefined : true}
     >
+      {title && <title>{title}</title>}
       {empty.map((cell) => (
         <circle
           key={`${cell.x},${cell.y}`}
           cx={n(cell.x)}
           cy={n(cell.y)}
-          r={R - 0.015}
+          r={R - 0.15}
           fill="none"
           stroke="currentColor"
           strokeOpacity={0.25}
-          strokeWidth={0.03}
+          strokeWidth={0.3}
         />
       ))}
       <path d={path} />

@@ -205,10 +205,11 @@ export default function DesignSystemPage() {
 
         <Section title="Dot icons">
           <p className="max-w-[64ch] type-body">
-            Four primitives on a 3 × 3 lattice: dot, bridge, seat and void. Dot
-            diameter D, pitch 1.12 D, bridge waist 0.5 D. The silhouette states
-            the function. Drawn here with the empty lattice showing; on pages
-            they render at 28px with no guides.
+            Four primitives on a 3 × 3 lattice: dot, bridge, seat and void.
+            Master viewBox 36.4, D = 10, pitch 11.2, padding 2, bridge waist 0.5
+            D. The silhouette states the function. Drawn here with the empty
+            lattice showing; on pages they render at 28px with no guides, and
+            never below 24px.
           </p>
           {(
             [
@@ -225,7 +226,12 @@ export default function DesignSystemPage() {
                   .map((name) => (
                     <li key={name} className="flex flex-col gap-3">
                       <span className="flex h-[5.5rem] items-center text-ink-strong">
-                        <DotIcon name={name} size="4.5rem" guides />
+                        <DotIcon
+                          name={name}
+                          size="5rem"
+                          guides
+                          title={dotIcons[name].label}
+                        />
                       </span>
                       <span className="flex items-center gap-3 text-ink-strong">
                         <DotIcon name={name} />
@@ -241,6 +247,23 @@ export default function DesignSystemPage() {
                   ))}
               </ul>
             </div>
+          ))}
+        </Section>
+
+        <Section title="Dot icons at 24px">
+          {(
+            [
+              ["bg-surface text-ink-strong", "Light ground"],
+              ["bg-ink-strong text-surface", "Dark ground"],
+            ] as const
+          ).map(([ground, name]) => (
+            <Specimen key={name} name={name}>
+              <div className={`flex flex-wrap gap-6 p-6 ${ground}`}>
+                {dotIconNames.map((icon) => (
+                  <DotIcon key={icon} name={icon} size="24px" />
+                ))}
+              </div>
+            </Specimen>
           ))}
         </Section>
 
