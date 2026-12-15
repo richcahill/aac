@@ -102,7 +102,7 @@ function neck(a: Point, b: Point) {
  */
 export function DotIcon({
   name,
-  size = "1.75rem",
+  size = "max(24px, 1.75rem)",
   guides = false,
   title,
   className = "",

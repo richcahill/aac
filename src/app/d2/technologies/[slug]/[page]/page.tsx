@@ -438,7 +438,7 @@ function Body({
         label={page.title}
         tabs={page.categories.map((category) => ({
           label: category.title,
-          icon: <DotIcon name={category.icon} size="1.5rem" />,
+          icon: <DotIcon name={category.icon} size="24px" />,
           panel: <CategoryPanel category={category} />,
         }))}
       />
