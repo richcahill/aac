@@ -23,8 +23,8 @@ const GROW = 1.22;
 /*
  * The technology cards as one row, from the Figma "Technologies" frame:
  * four portrait cards, the one in focus larger than the rest. Pointing at
- * (or tabbing to) a card swells it and eases its neighbours aside, each a
- * beat later the further away it is, so the row moves like one soft body.
+ * (or tabbing to) a card scales it up slowly while its neighbours make
+ * room; the motion is kept quiet.
  *
  * Only transforms change, so the live textures are never resized. Below
  * 1024px the cards are a plain two-by-two grid.
@@ -52,8 +52,6 @@ export function TechnologyDeck({
               {
                 "--deck-scale": index === active ? GROW : 1,
                 "--deck-shift": `${side * (GROW - 1) * 50}%`,
-                "--deck-delay": `${Math.abs(index - active) * 45}ms`,
-                "--deck-order": index,
                 zIndex: index === active ? 1 : 0,
               } as React.CSSProperties
             }

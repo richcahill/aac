@@ -66,28 +66,26 @@
 
 /*
  * The technology deck (components/technology-deck.tsx): the card in focus
- * swells and the others ease aside, on a long soft curve that overshoots a
- * touch before it settles.
+ * scales up and the others make room, on one slow, even curve with no
+ * bounce. On load the row fades in, settling up from a slightly smaller
+ * size.
  */
 @media (min-width: 64rem) {
   .deck-card {
     transform: translateX(var(--deck-shift)) scale(var(--deck-scale));
-    transition: transform 900ms cubic-bezier(0.3, 1.25, 0.4, 1)
-      var(--deck-delay);
+    transition: transform 800ms cubic-bezier(0.25, 0.6, 0.25, 1);
     will-change: transform;
   }
 }
 
 .deck-rise {
-  animation: deck-rise 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--deck-order) * 90ms);
-  transform-origin: 50% 100%;
+  animation: deck-rise 900ms cubic-bezier(0.25, 0.6, 0.25, 1) both;
 }
 
 @keyframes deck-rise {
   from {
     opacity: 0;
-    transform: translateY(12%) scale(0.86, 0.72);
+    transform: scale(0.97);
   }
 }
 
