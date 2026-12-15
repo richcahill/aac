@@ -115,7 +115,6 @@ export default function Home() {
             <Carousel
               label="solutions"
               inset="var(--spacing-content)"
-              gap="1.628rem"
               cardGap="0.5rem"
             >
               {solutions.map((card) => (
@@ -162,7 +161,6 @@ export default function Home() {
             <Carousel
               label="technologies"
               inset="var(--spacing-content)"
-              gap="2.0875rem"
               cardGap="0.5rem"
             >
               <TechnologyCard
