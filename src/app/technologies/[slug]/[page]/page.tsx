@@ -399,7 +399,7 @@ export default async function SpecPage({
           </h1>
           <MarketChip
             available={available}
-            className="mt-5 self-start lg:mt-6"
+            className="mt-8 self-start lg:mt-10"
           />
         </div>
       </PageColumn>

@@ -116,9 +116,9 @@ export function MarketAccordion({ items }: { items: MarketItem[] }) {
     <details
       key={`${market?.slug}/${item.title}`}
       open={open}
-      className="group border-b border-rule"
+      className="group border-b border-ink/25 transition-colors duration-300 has-[summary:hover]:border-rule"
     >
-      <summary className="flex h-[4.5rem] cursor-pointer list-none items-center gap-6 px-gutter text-ink-strong lg:h-[4.6rem] lg:gap-[1.53rem] lg:pr-[4.3rem] lg:pl-12 [&::-webkit-details-marker]:hidden">
+      <summary className="group/row flex h-[4.5rem] cursor-pointer list-none items-center gap-6 px-gutter text-ink-strong lg:h-[4.6rem] lg:gap-[1.53rem] lg:pr-[4.3rem] lg:pl-12 [&::-webkit-details-marker]:hidden">
         {item.icon && (
           <span className="flex h-8 w-9 items-center justify-center">
             {item.icon}
@@ -127,7 +127,7 @@ export function MarketAccordion({ items }: { items: MarketItem[] }) {
         <span className="flex-1 type-body-strong">{item.title}</span>
         <span
           aria-hidden
-          className="rotate-90 font-sans text-title leading-none text-ink transition-transform group-open:-rotate-90"
+          className="rotate-90 font-sans text-title leading-none text-ink opacity-40 transition-[rotate,opacity] duration-300 group-open:-rotate-90 group-hover/row:opacity-100"
         >
           {">"}
         </span>
@@ -137,11 +137,11 @@ export function MarketAccordion({ items }: { items: MarketItem[] }) {
   );
 
   return (
-    <div className="border-t border-rule">
+    <div className="border-t border-ink/25">
       {matching.map((item, index) => row(item, index === 0))}
       {market && others.length > 0 && (
         <>
-          <div className="flex min-h-[4.5rem] flex-wrap items-center gap-x-3 gap-y-1 border-b border-rule px-gutter py-4 type-label text-ink lg:min-h-[4.6rem] lg:pl-12">
+          <div className="flex min-h-[4.5rem] flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink/25 px-gutter py-4 type-label text-ink lg:min-h-[4.6rem] lg:pl-12">
             <span>
               {others.length} more{" "}
               {others.length === 1 ? "category" : "categories"} outside{" "}

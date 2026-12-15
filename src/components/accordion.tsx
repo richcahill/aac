@@ -14,8 +14,11 @@ export function AccordionItem({
   children: React.ReactNode;
 }) {
   return (
-    <details open={defaultOpen} className="group border-b border-rule">
-      <summary className="flex h-[4.5rem] cursor-pointer list-none items-center gap-6 px-gutter lg:h-[4.6rem] lg:gap-[1.53rem] lg:pr-[4.3rem] lg:pl-12 text-ink-strong [&::-webkit-details-marker]:hidden">
+    <details
+      open={defaultOpen}
+      className="group border-b border-ink/25 transition-colors duration-300 has-[summary:hover]:border-rule"
+    >
+      <summary className="group/row flex h-[4.5rem] cursor-pointer list-none items-center gap-6 px-gutter lg:h-[4.6rem] lg:gap-[1.53rem] lg:pr-[4.3rem] lg:pl-12 text-ink-strong [&::-webkit-details-marker]:hidden">
         {icon && (
           <span className="flex h-8 w-9 items-center justify-center">
             {icon}
@@ -24,7 +27,7 @@ export function AccordionItem({
         <span className="flex-1 type-body-strong">{title}</span>
         <span
           aria-hidden
-          className="font-sans text-title leading-none text-ink transition-transform rotate-90 group-open:-rotate-90"
+          className="rotate-90 font-sans text-title leading-none text-ink opacity-40 transition-[rotate,opacity] duration-300 group-open:-rotate-90 group-hover/row:opacity-100"
         >
           {">"}
         </span>
@@ -35,5 +38,5 @@ export function AccordionItem({
 }
 
 export function Accordion({ children }: { children: React.ReactNode }) {
-  return <div className="border-t border-rule">{children}</div>;
+  return <div className="border-t border-ink/25">{children}</div>;
 }
