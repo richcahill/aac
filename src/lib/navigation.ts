@@ -1,3 +1,4 @@
+import { brands as groupBrands } from "./brands";
 import { solutions } from "./solutions";
 import { technologies } from "./technologies";
 import { d2 } from "./routes";
@@ -25,41 +26,16 @@ export type NavItem = {
 };
 
 /*
- * AAC's own brands, as the logo rows on the solution pages show them.
- * None has a page yet, so each leads to the logos on its market's page.
+ * The companies AAC owns and its own sub-brands, from the group list. None
+ * has a page yet, so each leads to the brands on its market's page.
  */
-const brands: NavLink[] = [
-  {
-    label: "Premium Sound Solutions",
-    href: "/solutions/automotive#brands",
-    description: "Automotive",
-  },
-  {
-    label: "PSG",
-    href: "/solutions/automotive#brands",
-    description: "Automotive",
-  },
-  {
-    label: "First Light",
-    href: "/solutions/automotive#brands",
-    description: "Automotive",
-  },
-  {
-    label: "RichTap",
-    href: "/solutions/consumer-electronics#brands",
-    description: "Consumer Electronics",
-  },
-  {
-    label: "Dispelix",
-    href: "/solutions/mixed-reality#brands",
-    description: "Mixed Reality",
-  },
-  {
-    label: "Yuandi Technology",
-    href: "/solutions/ai-infrastructure#brands",
-    description: "AI Infrastructure",
-  },
-];
+const brands: NavLink[] = groupBrands
+  .filter((brand) => brand.tier !== "partner" && brand.markets.length > 0)
+  .map((brand) => ({
+    label: brand.name,
+    href: `/solutions/${brand.markets[0]}#brands`,
+    description: brand.business,
+  }));
 
 export const primaryNav: NavItem[] = [
   {
@@ -110,7 +86,9 @@ const toD2 = (link: NavLink): NavLink => ({ ...link, href: d2(link.href) });
 export const d2Nav: NavItem[] = [
   { label: "About", href: "/d2/about" },
   ...primaryNav
-    .filter((item) => item.label === "Solutions" || item.label === "Technologies")
+    .filter(
+      (item) => item.label === "Solutions" || item.label === "Technologies",
+    )
     .map((item) => ({
       ...item,
       groups: item.groups?.map((group) => ({

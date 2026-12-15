@@ -7,10 +7,9 @@ import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
-import { Accordion, AccordionItem } from "@/components/accordion";
-import { TextLink } from "@/components/text-link";
 import { getSolution, solutions } from "@/lib/solutions";
-import { solutionSystems } from "@/lib/solution-systems";
+import { BrandFeature, BrandList } from "@/components/brand-feature";
+import { brandsFor } from "@/lib/brands";
 
 /*
  * Solution page, from the five Figma "Solution Pages" frames (Automotive,
@@ -44,7 +43,7 @@ export default async function SolutionPage({
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
   const { hero, logos } = solution;
-  const systems = solutionSystems[solution.slug] ?? [];
+  const [lead, ...others] = brandsFor({ market: solution.slug });
 
   return (
     <PageShell
@@ -111,8 +110,7 @@ export default async function SolutionPage({
 
         {/* Partner and brand logos: cut from the frame with its pale page behind them; lifting that to white and multiplying leaves only the ink. */}
         <div
-          id="brands"
-          className="mt-10 ml-auto w-full max-w-(--logos) scroll-mt-24 pl-inset lg:mt-2"
+          className="mt-10 ml-auto w-full max-w-(--logos) pl-inset lg:mt-2"
           style={{ "--logos": `${logos.width / 32}rem` } as React.CSSProperties}
         >
           <Image
@@ -165,70 +163,29 @@ export default async function SolutionPage({
         </section>
 
         {/*
-         * What AAC builds for this market, under each technology: a short,
-         * hand-picked list rather than a filter over the technology pages.
-         * The first is open; the rest stay folded so the page stays short.
+         * The group's companies, brands and partners for this market: the
+         * nearest one in full, the rest as a list.
          */}
-        {systems.length > 0 && (
+        {lead && (
           <section
-            id="systems"
-            aria-labelledby="systems-heading"
+            id="brands"
+            aria-labelledby="brands-heading"
             className="mt-20 scroll-mt-24 px-inset lg:mt-24 lg:pl-content"
           >
-            <div>
-              <p className="type-label text-ink">What we build</p>
-              <h2
-                id="systems-heading"
-                className="mt-3 type-h2 text-ink-strong lg:mt-4"
-              >
-                For {solution.name.toLowerCase()}, by technology.
-              </h2>
-            </div>
-            <div className="mt-8 lg:mt-10">
-              <Accordion>
-                {systems.map((system, index) => (
-                  <AccordionItem
-                    key={system.title}
-                    title={`${system.label}: ${system.title}`}
-                    defaultOpen={index === 0}
-                  >
-                    {system.intro && (
-                      <p className="max-w-[44rem] type-body text-ink">
-                        {system.intro}
-                      </p>
-                    )}
-                    <ul className="mt-6 border-b border-ink/30 lg:mt-8">
-                      {system.items.map((item) => (
-                        <li
-                          key={item.name}
-                          className="grid gap-1 border-t border-ink/30 py-4 lg:grid-cols-[17rem_1fr_15rem] lg:gap-8 lg:py-5"
-                        >
-                          <p className="type-body-strong text-ink-strong">
-                            {item.name}
-                          </p>
-                          <p className="type-small text-ink">{item.text}</p>
-                          {item.detail && (
-                            <p className="type-small text-ink/70 lg:text-right">
-                              {item.detail}
-                            </p>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                      <TextLink href={`/technologies/${system.technology}`}>
-                        See the full {system.label.toLowerCase()} range
-                      </TextLink>
-                      <TextLink
-                        href={`/contact?market=${solution.slug}&technology=${system.technology}`}
-                      >
-                        Enquire
-                      </TextLink>
-                    </div>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
+            <p className="type-label text-ink">The AAC group</p>
+            <h2
+              id="brands-heading"
+              className="mt-3 type-h2 text-ink-strong lg:mt-4"
+            >
+              Brands and partners for {solution.name.toLowerCase()}.
+            </h2>
+            <BrandFeature brand={lead} className="mt-8 lg:mt-10" />
+            {others.length > 0 && (
+              <BrandList
+                brands={others}
+                className="mt-10 border-t-0 lg:mt-12"
+              />
+            )}
           </section>
         )}
 
