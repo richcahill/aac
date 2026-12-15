@@ -124,7 +124,7 @@ export default function Home() {
                     href={card.href}
                     className={`group flex flex-col ${cardWidth} ${card.card}`}
                   >
-                    <div className="relative aspect-[2/3] overflow-hidden lg:aspect-[3/4]">
+                    <div className="relative aspect-[2/3] overflow-hidden">
                       <Image
                         src={card.image}
                         alt=""
@@ -134,7 +134,7 @@ export default function Home() {
                         style={{ objectPosition: card.position }}
                       />
                     </div>
-                    <div className="flex flex-col items-start gap-2 pt-5 pb-6 pl-5 text-ink-strong lg:pt-6 lg:pb-7 lg:pl-6">
+                    <div className="flex flex-col items-start gap-3 pt-5 pb-6 pl-5 text-ink-strong lg:gap-4 lg:pt-8 lg:pb-9 lg:pl-8">
                       <span className="type-h3">{card.title}</span>
                       <ArrowCircle className="transition-transform group-hover:translate-x-1" />
                     </div>
