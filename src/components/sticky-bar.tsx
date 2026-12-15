@@ -4,19 +4,22 @@ import { useEffect, useState } from "react";
 
 /*
  * The strip the header sits in. It stays at the top of the window as the
- * page scrolls. At the very top of a page it is clear, so the header reads
- * against the page or photo as designed; once the page has moved it takes
- * the page's own colour and a hairline, so the nav stays legible over
- * whatever passes beneath.
+ * page scrolls, in the page's own colour, so the nav stays legible over
+ * whatever passes beneath. The colour is there from the start, so nothing
+ * changes as the page moves.
  *
- * `overlay`: from 1024px up the bar takes no room, so the first section
- * starts behind it (for pages opening on a photo).
+ * `overlay`: from 1024px up the bar takes no room and starts clear, so the
+ * first section (a photo) shows behind the header; it takes its colour
+ * once the page has moved.
  */
 export function StickyBar({
   overlay = false,
+  scrim = false,
   children,
 }: {
   overlay?: boolean;
+  /** A soft shadow behind a white header, so it reads on a pale photo. */
+  scrim?: boolean;
   children: React.ReactNode;
 }) {
   const [stuck, setStuck] = useState(false);
@@ -29,10 +32,18 @@ export function StickyBar({
   return (
     <div
       data-stuck={stuck}
-      className={`group/bar sticky top-0 z-40 w-full transition-[background-color,box-shadow] duration-300 max-lg:max-h-svh max-lg:overflow-y-auto ${
-        stuck ? "bg-surface shadow-[0_1px_0_rgb(19_32_94_/_0.2)]" : ""
-      } ${overlay ? "lg:-mb-header" : ""}`}
+      className={`group/bar sticky top-0 z-40 w-full max-lg:max-h-svh max-lg:overflow-y-auto ${
+        overlay
+          ? `transition-colors duration-300 max-lg:bg-surface lg:-mb-header ${stuck ? "lg:bg-surface" : ""}`
+          : "bg-surface"
+      }`}
     >
+      {overlay && scrim && (
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[170%] bg-linear-to-b from-black/45 via-black/20 to-transparent transition-opacity duration-300 max-lg:hidden ${stuck ? "opacity-0" : ""}`}
+        />
+      )}
       <div className="mx-auto w-full max-w-page">{children}</div>
     </div>
   );

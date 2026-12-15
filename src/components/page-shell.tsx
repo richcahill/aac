@@ -45,7 +45,10 @@ export function PageShell({
           {backdrop}
         </div>
       )}
-      <StickyBar overlay={header === "overlay"}>
+      <StickyBar
+        overlay={header === "overlay"}
+        scrim={Boolean(headerClassName?.includes("text-white"))}
+      >
         {/* Once the bar has its own colour, the header goes back to ink. */}
         <SiteHeader
           className={`${headerClassName ?? ""} group-data-[stuck=true]/bar:text-ink-strong!`}

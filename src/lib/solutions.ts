@@ -51,7 +51,7 @@ export const solutions: Solution[] = [
       mirrored: true,
       position: "100% 0%",
       ink: "#011051",
-      header: "",
+      header: "lg:text-white",
     },
     logos: {
       src: "/images/solutions/automotive-logos.png",
