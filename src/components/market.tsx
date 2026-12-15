@@ -49,8 +49,16 @@ export function MarketLink({
   );
 }
 
-/** "For: Automotive ×", shown while a page is filtered. Pressing it anywhere shows everything. */
-export function MarketChip({
+function clear(pathname: string) {
+  window.history.replaceState(null, "", pathname);
+  window.dispatchEvent(new Event(changed));
+}
+
+/*
+ * "For Automotive", with a way back to everything, set above whatever a
+ * page has arranged for the visitor's market. Nothing without a market.
+ */
+export function MarketHeading({
   available,
   className = "",
 }: {
@@ -61,23 +69,18 @@ export function MarketChip({
   const pathname = usePathname();
   if (!market) return null;
   return (
-    <button
-      type="button"
-      aria-label={`For ${market.name}. Show everything instead`}
-      className={`inline-flex cursor-pointer items-center gap-3 rounded-full border border-ink py-[0.4rem] pr-2.5 pl-4 type-label text-ink-strong transition-colors hover:bg-ink/10 ${className}`}
-      onClick={() => {
-        window.history.replaceState(null, "", pathname);
-        window.dispatchEvent(new Event(changed));
-      }}
+    <div
+      className={`flex items-baseline justify-between gap-6 type-label ${className}`}
     >
-      For: {market.name}
-      <span
-        aria-hidden
-        className="flex size-5 items-center justify-center text-[1.1rem] leading-none"
+      <h2 className="text-ink-strong">For {market.name}</h2>
+      <button
+        type="button"
+        className="cursor-pointer whitespace-nowrap text-ink underline underline-offset-4 hover:opacity-70"
+        onClick={() => clear(pathname)}
       >
-        ×
-      </span>
-    </button>
+        View all
+      </button>
+    </div>
   );
 }
 
@@ -137,31 +140,37 @@ export function MarketAccordion({ items }: { items: MarketItem[] }) {
   );
 
   return (
-    <div className="border-t border-ink/25">
-      {matching.map((item, index) => row(item, index === 0))}
-      {market && others.length > 0 && (
-        <>
-          <div className="flex min-h-[4.5rem] flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink/25 px-gutter py-4 type-label text-ink lg:min-h-[4.6rem] lg:pl-12">
-            <span>
-              {others.length} more{" "}
-              {others.length === 1 ? "category" : "categories"} outside{" "}
-              {market.name}
-            </span>
-            <span aria-hidden className="max-sm:hidden">
-              ·
-            </span>
-            <button
-              type="button"
-              aria-expanded={all}
-              className="cursor-pointer whitespace-nowrap text-accent underline underline-offset-4 hover:opacity-70"
-              onClick={() => setAll(!all)}
-            >
-              {all ? "Hide" : "Show all"}
-            </button>
-          </div>
-          {all && others.map((item) => row(item, false))}
-        </>
-      )}
+    <div className="pt-10 lg:pt-16">
+      <MarketHeading
+        available={available}
+        className="px-gutter pb-5 lg:pr-[4.3rem] lg:pb-6 lg:pl-12"
+      />
+      <div className="border-t border-ink/25">
+        {matching.map((item, index) => row(item, index === 0))}
+        {market && others.length > 0 && (
+          <>
+            <div className="flex min-h-[4.5rem] flex-wrap items-center gap-x-3 gap-y-1 border-b border-ink/25 px-gutter py-4 type-label text-ink lg:min-h-[4.6rem] lg:pl-12">
+              <span>
+                {others.length} more{" "}
+                {others.length === 1 ? "category" : "categories"} outside{" "}
+                {market.name}
+              </span>
+              <span aria-hidden className="max-sm:hidden">
+                ·
+              </span>
+              <button
+                type="button"
+                aria-expanded={all}
+                className="cursor-pointer whitespace-nowrap text-accent underline underline-offset-4 hover:opacity-70"
+                onClick={() => setAll(!all)}
+              >
+                {all ? "Hide" : "Show all"}
+              </button>
+            </div>
+            {all && others.map((item) => row(item, false))}
+          </>
+        )}
+      </div>
     </div>
   );
 }

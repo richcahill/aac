@@ -3,7 +3,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
-import { MarketAccordion, MarketChip, MarketColumn } from "@/components/market";
+import {
+  MarketAccordion,
+  MarketColumn,
+  MarketHeading,
+} from "@/components/market";
 import { ClosingCta } from "@/components/closing-cta";
 import { SpecDialog } from "@/components/spec-dialog";
 import { TextLink } from "@/components/text-link";
@@ -194,6 +198,10 @@ function Systems({
           />
         </div>
       )}
+      <MarketHeading
+        available={available}
+        className="mt-12 -mb-7 lg:mt-[5.4rem] lg:-mb-[3.9rem]"
+      />
       <ol className="mt-12 border-y border-rule lg:mt-[5.4rem] lg:grid lg:grid-cols-3">
         {columns.map((column, index) => (
           <MarketColumn
@@ -359,15 +367,6 @@ export default async function SpecPage({
   const found = getTechnologyPage(slug, pageSlug);
   if (!found) notFound();
   const { technology, page } = found;
-  /*
-   * Markets anything in this technology is tagged for. The chip shows on
-   * every page of it, the shared software and services pages included,
-   * so a visitor from a solution keeps their place.
-   */
-  const available = technology.pages.flatMap((each) => [
-    ...each.categories.flatMap((category) => category.markets ?? []),
-    ...(each.columns ?? []).flatMap((column) => column.markets ?? []),
-  ]);
   const lowerOpacity = technology.spec?.lower[1] ?? 0.7;
 
   return (
@@ -397,10 +396,6 @@ export default async function SpecPage({
             <span>{technology.name}</span>
             <span className="pl-[1.75em]">{page.name}</span>
           </h1>
-          <MarketChip
-            available={available}
-            className="mt-8 self-start lg:mt-10"
-          />
         </div>
       </PageColumn>
 

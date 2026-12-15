@@ -5,7 +5,6 @@ import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { ArrowCircle } from "@/components/arrow";
 import { ClosingCta } from "@/components/closing-cta";
-import { MarketChip } from "@/components/market";
 import { Tile } from "@/components/tile";
 import { TextureWash } from "@/components/aac-texture";
 import { getTechnology, technologies } from "@/lib/technologies";
@@ -101,19 +100,6 @@ export default async function TechnologyLanding({
             } as React.CSSProperties
           }
         >
-          <div className="relative">
-            <MarketChip
-              available={pages.flatMap((page) => [
-                ...page.categories.flatMap(
-                  (category) => category.markets ?? [],
-                ),
-                ...(page.columns ?? []).flatMap(
-                  (column) => column.markets ?? [],
-                ),
-              ])}
-              className="mb-5 lg:absolute lg:bottom-full lg:mb-4"
-            />
-          </div>
           <h1 className="type-h1 lg:h-[7.4rem]">
             AAC {technology.name}.
             <br />
