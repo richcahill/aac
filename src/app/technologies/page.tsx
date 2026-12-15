@@ -42,12 +42,14 @@ export default function TechnologiesPage() {
                     className="object-cover object-[50%_30%]"
                   />
                 </div>
-                <div className="flex flex-col items-start gap-2 px-5 pt-5 pb-6 text-ink-strong lg:px-6 lg:pt-6 lg:pb-7">
+                <div className="flex flex-1 flex-col items-start gap-2 px-5 pt-5 pb-6 text-ink-strong lg:px-6 lg:pt-6 lg:pb-7">
                   <span className="type-h3">{technology.name}</span>
                   <span className="type-small text-ink">
                     {technology.strapline}
                   </span>
-                  <ArrowCircle className="mt-2 transition-transform group-hover:translate-x-1" />
+                  <span className="mt-auto pt-2">
+                    <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
               </SiteLink>
             </li>

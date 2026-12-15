@@ -49,7 +49,7 @@ export function MarketLink({
   );
 }
 
-/** "For: Automotive ×", shown while a page is filtered. × shows everything. */
+/** "For: Automotive ×", shown while a page is filtered. Pressing it anywhere shows everything. */
 export function MarketChip({
   available,
   className = "",
@@ -61,22 +61,23 @@ export function MarketChip({
   const pathname = usePathname();
   if (!market) return null;
   return (
-    <p
-      className={`inline-flex items-center gap-3 border border-ink py-[0.35rem] pr-2 pl-3 type-label text-ink-strong ${className}`}
+    <button
+      type="button"
+      aria-label={`For ${market.name}. Show everything instead`}
+      className={`inline-flex cursor-pointer items-center gap-3 border border-ink py-[0.35rem] pr-2 pl-3 type-label text-ink-strong transition-colors hover:bg-ink/10 ${className}`}
+      onClick={() => {
+        window.history.replaceState(null, "", pathname);
+        window.dispatchEvent(new Event(changed));
+      }}
     >
       For: {market.name}
-      <button
-        type="button"
-        aria-label={`Show everything, not only ${market.name}`}
-        className="flex size-5 cursor-pointer items-center justify-center text-[1.1rem] leading-none hover:opacity-60"
-        onClick={() => {
-          window.history.replaceState(null, "", pathname);
-          window.dispatchEvent(new Event(changed));
-        }}
+      <span
+        aria-hidden
+        className="flex size-5 items-center justify-center text-[1.1rem] leading-none"
       >
         ×
-      </button>
-    </p>
+      </span>
+    </button>
   );
 }
 

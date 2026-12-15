@@ -47,7 +47,9 @@ export default function NewsPage() {
                     {story.category} · {story.date}
                   </span>
                   <span className="type-h3 text-pretty">{story.title}</span>
-                  <ArrowCircle className="mt-auto pt-2 transition-transform group-hover:translate-x-1" />
+                  <span className="mt-auto pt-2">
+                    <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
               </SiteLink>
             </li>

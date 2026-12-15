@@ -154,7 +154,9 @@ export default async function SolutionPage({
                     <p className="mt-4 type-small lg:mt-5">
                       {tile.description}
                     </p>
-                    <ArrowCircle className="mt-6 transition-transform group-hover:translate-x-1" />
+                    <span className="mt-auto pt-6">
+                      <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </SiteLink>
               </li>

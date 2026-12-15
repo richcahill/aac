@@ -87,16 +87,14 @@ export default function Home() {
             We see changes coming. With ambitious innovators, we turn undefined
             problems into tangible products and experiences that shape how
             people work, live and play.
-            <br />
-            <br />
-            <span>Bring us your engineering problem.</span>
           </p>
+          {/* The sentence and its arrow are one link, as on the solution and technology pages. */}
           <SiteLink
             href="/contact"
-            aria-label="Bring us your engineering problem"
-            className="relative mt-4 flex w-fit text-ink-strong after:absolute after:-inset-2 hover:opacity-70"
+            className="group mt-[1lh] flex w-fit flex-col gap-4 type-intro text-ink hover:opacity-70"
           >
-            <ArrowCircle />
+            Bring us your engineering problem.
+            <ArrowCircle className="text-ink-strong transition-transform group-hover:translate-x-1" />
           </SiteLink>
         </section>
 
