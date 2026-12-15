@@ -55,14 +55,14 @@ export function BrandFeature({
 const groups: { tier: BrandTier; heading: string }[] = [
   { tier: "company", heading: "AAC companies" },
   { tier: "brand", heading: "AAC brands" },
-  { tier: "partner", heading: "Technology partners" },
 ];
 
 /*
  * Several of the group's brands on one page, sorted by how they relate to
  * AAC: each relationship is a ruled band with its heading on the left and
  * its brands side by side on the right. Companies are few and carry their
- * description; brands and partners are a name, a line and a link.
+ * description; brands are a name, a line and a link. Partners are not
+ * shown.
  */
 export function BrandGroups({
   brands,

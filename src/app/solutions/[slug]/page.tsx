@@ -43,7 +43,9 @@ export default async function SolutionPage({
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
   const { hero, logos } = solution;
-  const groupBrands = brandsFor({ market: solution.slug });
+  const groupBrands = brandsFor({ market: solution.slug }).filter(
+    (brand) => brand.tier !== "partner",
+  );
 
   return (
     <PageShell
@@ -165,7 +167,7 @@ export default async function SolutionPage({
         </section>
 
         {/*
-         * The group's companies, brands and partners for this market,
+         * The group's companies and brands for this market,
          * sorted by how they relate to AAC.
          */}
         {groupBrands.length > 0 && (
@@ -179,7 +181,7 @@ export default async function SolutionPage({
               id="brands-heading"
               className="mt-3 type-h2 text-ink-strong lg:mt-4"
             >
-              Brands and partners for {solution.name.toLowerCase()}.
+              Companies and brands for {solution.name.toLowerCase()}.
             </h2>
             <BrandGroups
               brands={groupBrands}
