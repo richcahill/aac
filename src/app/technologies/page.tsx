@@ -8,23 +8,25 @@ import { TechnologyDeck, type DeckCard } from "@/components/technology-deck";
 export const metadata: Metadata = { title: "Technologies | AAC Technologies" };
 
 /*
- * Each card's colours, from the Figma frame: what its texture prints over,
- * and its caption bar. The order is the frame's.
+ * Each card's colour: what its texture prints over, and its caption. The
+ * order is the Figma frame's.
  */
 const cards: DeckCard[] = (
   [
-    ["thermal", "#e4c7a4", "#923a0d", "#ffffff"],
-    ["acoustics", "#ede8da", "#8b6213", "#ffffff"],
-    ["haptics", "#dcdedc", "#383b3f", "#ffffff"],
-    ["optics", "#d9e1e6", "#799cdb", "var(--color-ink-strong)"],
+    ["thermal", "#e4c7a4"],
+    ["acoustics", "#ede8da"],
+    ["haptics", "#dcdedc"],
+    ["optics", "#d9e1e6"],
   ] as const
-).map(([slug, surface, bar, ink]) => ({
-  slug,
-  name: technologies.find((technology) => technology.slug === slug)!.name,
-  surface,
-  bar,
-  ink,
-}));
+).map(([slug, surface]) => {
+  const technology = technologies.find((entry) => entry.slug === slug)!;
+  return {
+    slug,
+    name: technology.name,
+    strapline: technology.strapline,
+    surface,
+  };
+});
 
 /*
  * Technologies index, from the Figma "Technologies" frame: the title and

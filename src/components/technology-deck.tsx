@@ -7,11 +7,9 @@ import type { TextureName } from "@/lib/aac-textures.js";
 export type DeckCard = {
   slug: TextureName;
   name: string;
-  /** What the texture prints over. */
+  /** What the texture prints over, and the caption's colour. */
   surface: string;
-  /** The caption bar and the ink on it. */
-  bar: string;
-  ink: string;
+  strapline: string;
 };
 
 /*
@@ -30,7 +28,7 @@ export function TechnologyDeck({ cards }: { cards: DeckCard[] }) {
         >
           <SiteLink
             href={`/technologies/${card.slug}`}
-            className="group flex flex-col"
+            className="group flex h-full flex-col"
             style={{ backgroundColor: card.surface }}
           >
             <div className="relative isolate aspect-[477/675] overflow-hidden">
@@ -44,12 +42,15 @@ export function TechnologyDeck({ cards }: { cards: DeckCard[] }) {
                 className="absolute top-[14.4%] left-1/4 h-[75.6%] w-1/2 object-cover"
               />
             </div>
-            <div
-              className="flex items-center justify-between gap-3 px-[4%] py-[2.6%] font-mono text-label tracking-mono"
-              style={{ backgroundColor: card.bar, color: card.ink }}
-            >
-              {card.name}
-              <ArrowCircle className="!size-[1.2em] transition-transform group-hover:translate-x-0.5" />
+            {/* The caption every other card on the site has: name, a line, and the arrow pinned to the foot. */}
+            <div className="flex flex-1 flex-col px-5 pt-5 pb-6 text-ink-strong lg:px-6 lg:pt-6 lg:pb-7">
+              <span className="type-h3">{card.name}</span>
+              <span className="mt-3 type-body text-ink lg:mt-4">
+                {card.strapline}
+              </span>
+              <span className="mt-auto pt-5">
+                <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+              </span>
             </div>
           </SiteLink>
         </li>
