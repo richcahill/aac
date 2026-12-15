@@ -61,7 +61,6 @@ export const primaryNav: NavItem[] = [
         links: technologies.map((technology) => ({
           label: technology.name,
           href: `/technologies/${technology.slug}`,
-          description: technology.strapline,
         })),
       },
     ],
