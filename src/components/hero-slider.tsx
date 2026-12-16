@@ -160,21 +160,6 @@ export function HeroSlider() {
         );
       })}
 
-      <div
-        aria-hidden
-        className="absolute inset-0 overflow-hidden opacity-80 mix-blend-soft-light"
-      >
-        <div className="absolute top-[-34.8%] left-0 h-[177.51%] w-[166.53%]">
-          <Image
-            src="/images/home/hero-grain.png"
-            alt=""
-            fill
-            sizes="170vw"
-            className="max-lg:object-cover"
-          />
-        </div>
-      </div>
-
       <div className="relative mx-auto h-full w-full max-w-page">
         {/*
          * Each word is placed from the top-left corner and moved with
