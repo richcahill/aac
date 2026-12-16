@@ -5,6 +5,7 @@ import { PageColumn, PageShell } from "@/components/page-shell";
 import { notFound } from "next/navigation";
 import { ArrowCircle } from "@/components/arrow";
 import { Carousel } from "@/components/carousel";
+import { PartnerMarquee } from "@/components/partner-marquee";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { getSolution, solutions } from "@/lib/solutions";
@@ -43,8 +44,16 @@ export default async function SolutionPage({
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
   const { hero, logos } = solution;
-  const groupBrands = brandsFor({ market: solution.slug }).filter(
-    (brand) => brand.tier !== "partner",
+  const marketBrands = brandsFor({ market: solution.slug });
+  /*
+   * Trial: where a market has enough companies and partners to fill a
+   * moving band, they drift past in one, and only AAC's own brands stay
+   * in the list below. Otherwise the list is as before, without partners.
+   */
+  const partners = marketBrands.filter((brand) => brand.tier !== "brand");
+  const moving = partners.length >= 6;
+  const groupBrands = marketBrands.filter((brand) =>
+    moving ? brand.tier === "brand" : brand.tier !== "partner",
   );
 
   return (
@@ -170,7 +179,7 @@ export default async function SolutionPage({
          * The group's companies and brands for this market,
          * sorted by how they relate to AAC.
          */}
-        {groupBrands.length > 0 && (
+        {(groupBrands.length > 0 || moving) && (
           <section
             id="brands"
             aria-labelledby="brands-heading"
@@ -181,11 +190,15 @@ export default async function SolutionPage({
               id="brands-heading"
               className="mt-3 type-h2 text-ink-strong lg:mt-4"
             >
-              Companies and brands for {solution.name.toLowerCase()}.
+              {moving ? "Partners and brands" : "Companies and brands"} for{" "}
+              {solution.name.toLowerCase()}.
             </h2>
+            {moving && (
+              <PartnerMarquee partners={partners} className="mt-8 lg:mt-10" />
+            )}
             <BrandGroups
               brands={groupBrands}
-              className="mt-8 border-b border-rule lg:mt-10"
+              className={`border-b border-rule ${moving ? "[&>*:first-child]:border-t-0" : "mt-8 lg:mt-10"}`}
             />
           </section>
         )}

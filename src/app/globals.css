@@ -96,3 +96,25 @@
     transition: none;
   }
 }
+
+/* The partner band: two copies of the list, moved left by one copy. */
+@keyframes partner-marquee {
+  to {
+    translate: -50%;
+  }
+}
+.partner-marquee-track {
+  animation: partner-marquee var(--loop, 48s) linear infinite;
+}
+.partner-marquee:hover .partner-marquee-track,
+.partner-marquee:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-track {
+    animation: none;
+  }
+  .partner-marquee-track > [aria-hidden] {
+    display: none;
+  }
+}
