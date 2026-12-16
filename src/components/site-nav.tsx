@@ -146,6 +146,11 @@ export function SiteNav({
             open === null ? "invisible opacity-0" : "visible opacity-100"
           }`}
         >
+          {/* The page below the band, dimmed while a menu is open. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-full h-screen bg-ink-strong/20"
+          />
           <div
             key={shown}
             className="mx-auto grid w-full max-w-page animate-[nav-panel_240ms_ease-out] grid-cols-[1fr_3fr] gap-x-8 px-[2.7025rem] pt-6 pb-12"
