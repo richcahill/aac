@@ -10,7 +10,7 @@ import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { getSolution, solutions } from "@/lib/solutions";
 import { BrandGroups } from "@/components/brand-feature";
-import { brandLogos, brandsFor } from "@/lib/brands";
+import { brandLogos, brands, brandsFor } from "@/lib/brands";
 
 /*
  * Solution page, from the five Figma "Solution Pages" frames (Automotive,
@@ -44,25 +44,15 @@ export default async function SolutionPage({
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
   const { hero, logos } = solution;
-  const marketBrands = brandsFor({ market: solution.slug });
   /*
-   * Trial: a market's companies and partners sit in a band of logos, which
-   * drifts when there are enough to fill it, and only AAC's own brands
-   * stay in the list below. The band holds only those the client's own
-   * site shows, which are the ones there is a logo for.
+   * Trial: the group's companies and partners, the ones the client's own
+   * site shows, drift past in one band that is the same on every page.
+   * AAC's own brands for this market stay in the list below it.
    */
-  const partners = marketBrands.filter(
+  const partners = brands.filter(
     (brand) => brand.tier !== "brand" && brand.name in brandLogos,
   );
-  const groupBrands = marketBrands.filter((brand) => brand.tier === "brand");
-  const heading = [
-    partners.some((brand) => brand.tier === "company") && "companies",
-    partners.some((brand) => brand.tier === "partner") && "partners",
-    groupBrands.length > 0 && "brands",
-  ]
-    .filter(Boolean)
-    .join(", ")
-    .replace(/, (\w+)$/, " and $1");
+  const groupBrands = brandsFor({ market: solution.slug, tier: "brand" });
 
   return (
     <PageShell
@@ -183,35 +173,35 @@ export default async function SolutionPage({
           </Carousel>
         </section>
 
-        {/*
-         * The group's companies and brands for this market,
-         * sorted by how they relate to AAC.
-         */}
-        {(partners.length > 0 || groupBrands.length > 0) && (
-          <section
-            id="brands"
-            aria-labelledby="brands-heading"
-            className="mt-20 scroll-mt-24 px-inset lg:mt-24 lg:pl-content"
-          >
+        {/* The group's companies and partners, then AAC's brands for this market. */}
+        <section
+          id="brands"
+          aria-labelledby="brands-heading"
+          className="mt-20 scroll-mt-24 lg:mt-24"
+        >
+          <div className="px-inset lg:pl-content">
             <p className="type-label text-ink">The AAC group</p>
             <h2
               id="brands-heading"
               className="mt-3 type-h2 text-ink-strong lg:mt-4"
             >
-              {heading.charAt(0).toUpperCase() + heading.slice(1)} for{" "}
-              {solution.name.toLowerCase().replace(/\bai\b/, "AI")}.
+              Companies and strategic partners.
             </h2>
-            {partners.length > 0 && (
-              <PartnerMarquee partners={partners} className="mt-8 lg:mt-10" />
-            )}
-            {groupBrands.length > 0 && (
+          </div>
+          <PartnerMarquee
+            partners={partners}
+            market={solution.slug}
+            className="mt-8 lg:mt-10"
+          />
+          {groupBrands.length > 0 && (
+            <div className="px-inset lg:pl-content">
               <BrandGroups
                 brands={groupBrands}
-                className={`border-b border-rule ${partners.length > 0 ? "[&>*:first-child]:border-t-0" : "mt-8 lg:mt-10"}`}
+                className="border-b border-rule [&>*:first-child]:border-t-0"
               />
-            )}
-          </section>
-        )}
+            </div>
+          )}
+        </section>
 
         <section className="mt-20 mb-24 px-inset lg:mt-24 lg:mb-28 lg:px-0 lg:pl-content">
           <ClosingCta problem="engineering" gap="1.211rem" />

@@ -258,55 +258,80 @@ export function getBrand(name: string) {
  */
 export const brandLogos: Record<
   string,
-  { src: string; width: number; height: number }
+  /** `show`: the height it is drawn at, in rem, so the logos weigh the same. */
+  { src: string; width: number; height: number; show: number }
 > = {
   "Premium Sound Solutions": {
     src: "/images/partners/premium-sound-solutions.webp",
     width: 478,
     height: 160,
+    show: 2.9,
   },
   "First Light Auto Parts": {
     src: "/images/partners/first-light.webp",
     width: 562,
     height: 160,
+    show: 2.7,
   },
-  PSG: { src: "/images/partners/psg.webp", width: 876, height: 160 },
+  PSG: { src: "/images/partners/psg.webp", width: 876, height: 160, show: 1.5 },
   "Yuandi Technology": {
     src: "/images/partners/yuandi.webp",
     width: 229,
     height: 160,
+    show: 3.4,
   },
-  Dispelix: { src: "/images/partners/dispelix.webp", width: 950, height: 160 },
-  Sensibel: { src: "/images/partners/sensibel.webp", width: 623, height: 160 },
+  Dispelix: {
+    src: "/images/partners/dispelix.webp",
+    width: 950,
+    height: 160,
+    show: 1.45,
+  },
+  Sensibel: {
+    src: "/images/partners/sensibel.webp",
+    width: 623,
+    height: 160,
+    show: 2.3,
+  },
   "Transcend Semiconductor": {
     src: "/images/partners/transcend.webp",
     width: 953,
     height: 160,
+    show: 1.7,
   },
   "Sixents Technology": {
     src: "/images/partners/sixents.webp",
     width: 467,
     height: 160,
+    show: 2.9,
   },
   "UltraSense Systems": {
     src: "/images/partners/ultrasense.webp",
     width: 620,
     height: 160,
+    show: 2.8,
   },
   "LE Automatix": {
     src: "/images/partners/le-automatix.webp",
     width: 1066,
     height: 160,
+    show: 1.75,
   },
-  Raysolve: { src: "/images/partners/raysolve.webp", width: 830, height: 160 },
+  Raysolve: {
+    src: "/images/partners/raysolve.webp",
+    width: 830,
+    height: 160,
+    show: 2.0,
+  },
   "Xlink Semiconductor": {
     src: "/images/partners/xlink.svg",
     width: 200,
     height: 49,
+    show: 2.0,
   },
   "LannRay Optoelectronics": {
     src: "/images/partners/lannray.webp",
     width: 366,
     height: 160,
+    show: 2.7,
   },
 };
