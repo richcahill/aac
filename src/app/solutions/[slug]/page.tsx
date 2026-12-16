@@ -9,8 +9,7 @@ import { PartnerMarquee } from "@/components/partner-marquee";
 import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { getSolution, solutions } from "@/lib/solutions";
-import { BrandGroups } from "@/components/brand-feature";
-import { brandLogos, brands, brandsFor } from "@/lib/brands";
+import { brandLogos, brands } from "@/lib/brands";
 
 /*
  * Solution page, from the five Figma "Solution Pages" frames (Automotive,
@@ -52,7 +51,6 @@ export default async function SolutionPage({
   const partners = brands.filter(
     (brand) => brand.tier !== "brand" && brand.name in brandLogos,
   );
-  const groupBrands = brandsFor({ market: solution.slug, tier: "brand" });
 
   return (
     <PageShell
@@ -177,12 +175,6 @@ export default async function SolutionPage({
               market={solution.slug}
               className="mt-8 lg:mt-10"
             />
-            {groupBrands.length > 0 && (
-              <BrandGroups
-                brands={groupBrands}
-                className="border-b border-rule [&>*:first-child]:border-t-0"
-              />
-            )}
           </div>
         </section>
 
