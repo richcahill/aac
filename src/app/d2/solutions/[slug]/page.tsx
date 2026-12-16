@@ -8,7 +8,9 @@ import {
   D2Column,
   D2Shell,
 } from "@/components/d2/kit";
+import { PartnerMarquee } from "@/components/partner-marquee";
 import { SiteLink } from "@/components/site-link";
+import { brandLogos, brands } from "@/lib/brands";
 import { d2 } from "@/lib/routes";
 import { getSolution, solutions } from "@/lib/solutions";
 
@@ -16,7 +18,7 @@ import { getSolution, solutions } from "@/lib/solutions";
  * Direction 2 solution page (Figma "AAC_Brand D2 - Solution page /
  * Automotive"): a full-width photo under the header, the market's name and
  * story, three numbered rows that alternate picture and text, each leading
- * to a technology, then who AAC builds with.
+ * to a technology, then the group's companies and partners in a band.
  */
 export function generateStaticParams() {
   return solutions.map(({ slug }) => ({ slug }));
@@ -34,7 +36,10 @@ export default async function D2SolutionPage({
 }: PageProps<"/d2/solutions/[slug]">) {
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
-  const { hero, logos } = solution;
+  const { hero } = solution;
+  const partners = brands.filter(
+    (brand) => brand.tier !== "brand" && brand.name in brandLogos,
+  );
 
   return (
     <D2Shell theme="optics" backdrop="neutral">
@@ -131,22 +136,14 @@ export default async function D2SolutionPage({
           id="brands"
           className="scroll-mt-24 border-t border-ink/20 pt-8 lg:pt-[2.6rem]"
         >
-          <h2 className="type-h3 text-ink-strong">Who we build with</h2>
-          <div
-            className="mt-8 w-full max-w-(--logos) lg:mt-[2.4rem] lg:ml-[1.4rem]"
-            style={
-              { "--logos": `${logos.width / 32}rem` } as React.CSSProperties
-            }
-          >
-            <Image
-              src={logos.src}
-              alt={logos.alt}
-              width={logos.width}
-              height={logos.height}
-              sizes="(min-width: 64rem) 70vw, 100vw"
-              className="h-auto w-full mix-blend-multiply brightness-[1.19]"
-            />
-          </div>
+          <h2 className="type-h3 text-ink-strong">
+            Companies and strategic partners
+          </h2>
+          <PartnerMarquee
+            partners={partners}
+            market={solution.slug}
+            className="mt-8 lg:mt-[2.4rem]"
+          />
         </div>
       </D2Column>
 

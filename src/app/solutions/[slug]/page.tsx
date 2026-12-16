@@ -46,7 +46,6 @@ export default async function SolutionPage({
   /*
    * Trial: the group's companies and partners, the ones the client's own
    * site shows, drift past in one band that is the same on every page.
-   * AAC's own brands for this market stay in the list below it.
    */
   const partners = brands.filter(
     (brand) => brand.tier !== "brand" && brand.name in brandLogos,
