@@ -51,7 +51,7 @@ export function PageShell({
       >
         {/* Once the bar has its own colour, the header goes back to ink. */}
         <SiteHeader
-          className={`${headerClassName ?? ""} group-data-[stuck=true]/bar:text-ink-strong!`}
+          className={`${headerClassName ?? ""} group-data-[stuck=true]/bar:text-ink-strong! group-has-[nav[data-open=true]]/bar:text-ink-strong!`}
         />
       </StickyBar>
       {children}
