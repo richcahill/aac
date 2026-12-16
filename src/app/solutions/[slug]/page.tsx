@@ -43,7 +43,7 @@ export default async function SolutionPage({
 }: PageProps<"/solutions/[slug]">) {
   const solution = getSolution((await params).slug);
   if (!solution) notFound();
-  const { hero, logos } = solution;
+  const { hero } = solution;
   /*
    * Trial: the group's companies and partners, the ones the client's own
    * site shows, drift past in one band that is the same on every page.
@@ -117,21 +117,6 @@ export default async function SolutionPage({
           </SiteLink>
         </section>
 
-        {/* Partner and brand logos: cut from the frame with its pale page behind them; lifting that to white and multiplying leaves only the ink. */}
-        <div
-          className="mt-10 ml-auto w-full max-w-(--logos) overflow-x-auto pl-inset [scrollbar-width:none] lg:mt-2 [&::-webkit-scrollbar]:hidden"
-          style={{ "--logos": `${logos.width / 32}rem` } as React.CSSProperties}
-        >
-          <Image
-            src={logos.src}
-            alt={logos.alt}
-            width={logos.width}
-            height={logos.height}
-            sizes="(min-width: 64rem) 70vw, 100vw"
-            className="h-auto w-full max-w-none mix-blend-multiply brightness-[1.19] max-sm:w-[44rem]"
-          />
-        </div>
-
         <section className="mt-14 lg:mt-20">
           <Carousel
             label={`${solution.name} technologies`}
@@ -187,20 +172,18 @@ export default async function SolutionPage({
             >
               Companies and strategic partners.
             </h2>
-          </div>
-          <PartnerMarquee
-            partners={partners}
-            market={solution.slug}
-            className="mt-8 lg:mt-10"
-          />
-          {groupBrands.length > 0 && (
-            <div className="px-inset lg:pl-content">
+            <PartnerMarquee
+              partners={partners}
+              market={solution.slug}
+              className="mt-8 lg:mt-10"
+            />
+            {groupBrands.length > 0 && (
               <BrandGroups
                 brands={groupBrands}
                 className="border-b border-rule [&>*:first-child]:border-t-0"
               />
-            </div>
-          )}
+            )}
+          </div>
         </section>
 
         <section className="mt-20 mb-24 px-inset lg:mt-24 lg:mb-28 lg:px-0 lg:pl-content">

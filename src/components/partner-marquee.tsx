@@ -3,8 +3,8 @@ import { brandLogos, type Brand } from "@/lib/brands";
 
 /*
  * The group's companies and strategic partners as one slow band of logos
- * between two rules, the same on every page it appears on. It runs the
- * full width of the window, as the card rows do. Each logo is shown in one
+ * between two rules, the same on every page it appears on. It keeps to
+ * the page's column and fades out at both ends. Each logo is shown in one
  * ink colour, at a height chosen so they carry the same weight.
  *
  * AAC's companies come first, then its partners; within each, those for
@@ -82,7 +82,7 @@ export function PartnerMarquee({
   );
   return (
     <div
-      className={`partner-marquee relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-y border-ink/25 motion-reduce:overflow-x-auto ${className}`}
+      className={`partner-marquee overflow-hidden border-y border-ink/25 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto ${className}`}
       style={{ "--loop": `${ordered.length * 6}s` } as React.CSSProperties}
     >
       <div className="partner-marquee-track flex w-max">
