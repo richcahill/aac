@@ -53,6 +53,16 @@ export function PartnerMarquee({
       ))}
     </ul>
   );
+  /* Too few to fill a moving band: the same cells, standing still. */
+  if (partners.length < 6) {
+    return (
+      <div
+        className={`overflow-x-auto border-y border-ink/25 [scrollbar-width:none] [&_li:first-child]:border-l-0 [&_li:first-child_a]:pl-0 ${className}`}
+      >
+        {row(false)}
+      </div>
+    );
+  }
   return (
     <div
       className={`partner-marquee overflow-hidden border-y border-ink/25 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto ${className}`}

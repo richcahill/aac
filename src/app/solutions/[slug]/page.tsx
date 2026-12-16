@@ -46,15 +46,18 @@ export default async function SolutionPage({
   const { hero, logos } = solution;
   const marketBrands = brandsFor({ market: solution.slug });
   /*
-   * Trial: where a market has enough companies and partners to fill a
-   * moving band, they drift past in one, and only AAC's own brands stay
-   * in the list below. Otherwise the list is as before, without partners.
+   * Trial: a market's companies and partners sit in a band of logos, which
+   * drifts when there are enough to fill it, and only AAC's own brands
+   * stay in the list below.
    */
   const partners = marketBrands.filter((brand) => brand.tier !== "brand");
-  const moving = partners.length >= 6;
-  const groupBrands = marketBrands.filter((brand) =>
-    moving ? brand.tier === "brand" : brand.tier !== "partner",
-  );
+  const groupBrands = marketBrands.filter((brand) => brand.tier === "brand");
+  const heading = [
+    partners.length > 0 && "Partners",
+    groupBrands.length > 0 && "brands",
+  ]
+    .filter(Boolean)
+    .join(" and ");
 
   return (
     <PageShell
@@ -179,7 +182,7 @@ export default async function SolutionPage({
          * The group's companies and brands for this market,
          * sorted by how they relate to AAC.
          */}
-        {(groupBrands.length > 0 || moving) && (
+        {marketBrands.length > 0 && (
           <section
             id="brands"
             aria-labelledby="brands-heading"
@@ -190,16 +193,18 @@ export default async function SolutionPage({
               id="brands-heading"
               className="mt-3 type-h2 text-ink-strong lg:mt-4"
             >
-              {moving ? "Partners and brands" : "Companies and brands"} for{" "}
-              {solution.name.toLowerCase()}.
+              {heading.charAt(0).toUpperCase() + heading.slice(1)} for{" "}
+              {solution.name.toLowerCase().replace(/\bai\b/, "AI")}.
             </h2>
-            {moving && (
+            {partners.length > 0 && (
               <PartnerMarquee partners={partners} className="mt-8 lg:mt-10" />
             )}
-            <BrandGroups
-              brands={groupBrands}
-              className={`border-b border-rule ${moving ? "[&>*:first-child]:border-t-0" : "mt-8 lg:mt-10"}`}
-            />
+            {groupBrands.length > 0 && (
+              <BrandGroups
+                brands={groupBrands}
+                className={`border-b border-rule ${partners.length > 0 ? "[&>*:first-child]:border-t-0" : "mt-8 lg:mt-10"}`}
+              />
+            )}
           </section>
         )}
 

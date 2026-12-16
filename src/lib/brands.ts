@@ -119,7 +119,7 @@ export const brands: Brand[] = [
     tier: "partner",
     name: "Sixents Technology",
     business: "High-precision positioning",
-    markets: ["automotive"],
+    markets: ["automotive", "robotics"],
     technologies: [],
     url: "https://www.sixents.com/",
     description:
@@ -129,7 +129,7 @@ export const brands: Brand[] = [
     tier: "partner",
     name: "UltraSense Systems",
     business: "Touch solutions for vehicles and consumer electronics",
-    markets: ["automotive"],
+    markets: ["automotive", "consumer-electronics"],
     technologies: ["haptics"],
     url: "https://ultrasensesys.com/",
     description:
