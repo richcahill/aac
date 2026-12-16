@@ -51,7 +51,7 @@ function D2Header() {
         <Logo className="w-[7.5rem] lg:w-[9.4rem]" />
       </Link>
       <SiteMenu items={d2Nav} />
-      <SiteNav items={d2Nav} />
+      <SiteNav items={d2Nav} band inset={edge} />
     </header>
   );
 }
@@ -88,7 +88,8 @@ export function D2Shell({
           />
         )}
       </div>
-      <div className="relative z-20 mx-auto w-full max-w-page">
+      {/* While a menu is open the header takes the band's colour, edge to edge. */}
+      <div className="relative z-20 mx-auto w-full max-w-page before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-surface before:opacity-0 before:transition-opacity before:duration-200 has-[nav[data-open=true]]:before:opacity-100">
         <D2Header />
       </div>
       <main className="flex flex-1 flex-col pb-24 lg:pb-[7rem]">

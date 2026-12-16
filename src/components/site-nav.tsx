@@ -9,20 +9,23 @@ import type { NavItem } from "@/lib/navigation";
  * The primary nav from 1024px up. Labels with a panel open it on hover,
  * focus or click.
  *
- * `band` (the main site): the header grows downwards into a band the full
+ * `band` (both directions today): the header grows downwards into a band the full
  * width of the window, in the header's own colour, with the section's
  * links in ruled columns as the rest of the site sets its lists.
  *
- * Otherwise (Direction 2): a compact sheet under the label holding the
+ * Otherwise: a compact sheet under the label holding the
  * links in two columns, with a link to the section's own page at its foot.
  * Moving along the labels slides the sheet across and swaps its contents.
  */
 export function SiteNav({
   items,
   band = false,
+  inset = "px-[2.7025rem]",
 }: {
   items: NavItem[];
   band?: boolean;
+  /** The band's side padding, to match the header it hangs from. */
+  inset?: string;
 }) {
   const [open, setOpen] = useState<number | null>(null);
   // The panel last shown, kept so its contents stay while the sheet fades.
@@ -153,13 +156,16 @@ export function SiteNav({
           />
           {/*
            * Five columns between the header's own edges: the first under
-           * the logo, the last ending where the nav does.
+           * the logo, the last ending where the nav does. Six when that
+           * keeps a section on one row.
            */}
           <div
             key={shown}
-            className="mx-auto w-full max-w-page animate-[nav-panel_240ms_ease-out] px-[2.7025rem] pt-6 pb-12"
+            className={`mx-auto w-full max-w-page animate-[nav-panel_240ms_ease-out] pt-6 pb-12 ${inset}`}
           >
-            <ul className="grid grid-cols-5 gap-x-8">
+            <ul
+              className={`grid gap-x-8 ${links.length + (panel.footer ? 1 : 0) === 6 ? "grid-cols-6" : "grid-cols-5"}`}
+            >
               {links.map((link) => (
                 <li key={link.label}>
                   <SiteLink
