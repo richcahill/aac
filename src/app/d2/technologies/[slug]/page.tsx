@@ -15,8 +15,9 @@ import { getTechnology, technologies } from "@/lib/technologies";
 
 /*
  * Direction 2 technology landing (Figma "AAC_Brand D2 - Tech page / …"):
- * the name and strapline beside the opening paragraph, one wide photo,
- * then a ruled row of cards, one per sub-page.
+ * the name and strapline beside the opening paragraph, then a ruled row of
+ * cards, one per sub-page. Below 1024px a photo sits between the two; on
+ * desktop it filled the window and is left out.
  */
 export function generateStaticParams() {
   return technologies.map(({ slug }) => ({ slug }));
@@ -62,21 +63,20 @@ export default async function D2TechnologyPage({
         </div>
       </D2Column>
 
-      <D2Column className="mt-12 lg:mt-[2.3rem]">
+      <D2Column className="mt-12 lg:hidden">
         <div className="relative aspect-[3/2] overflow-hidden lg:aspect-[1050/577]">
           <Image
             src={technology.portrait.src}
             alt={technology.portrait.alt}
             fill
-            priority
-            sizes="(min-width: 64rem) 92vw, 100vw"
+            sizes="100vw"
             className="object-cover"
             style={{ objectPosition: "50% 35%" }}
           />
         </div>
       </D2Column>
 
-      <D2Column className="mt-14 lg:mt-[2.6rem]">
+      <D2Column className="mt-14 lg:mt-[4.5rem]">
         <ul
           className="grid border border-ink/15 sm:grid-cols-2 lg:grid-cols-(--cards)"
           style={
