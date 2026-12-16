@@ -151,25 +151,15 @@ export function SiteNav({
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-full h-screen bg-ink-strong/20"
           />
+          {/*
+           * Five columns between the header's own edges: the first under
+           * the logo, the last ending where the nav does.
+           */}
           <div
             key={shown}
-            className="mx-auto grid w-full max-w-page animate-[nav-panel_240ms_ease-out] grid-cols-[1fr_3fr] gap-x-8 px-[2.7025rem] pt-6 pb-12"
+            className="mx-auto w-full max-w-page animate-[nav-panel_240ms_ease-out] px-[2.7025rem] pt-6 pb-12"
           >
-            <div className="pt-4">
-              {panel.footer && (
-                <SiteLink
-                  href={panel.footer.href}
-                  onClick={close}
-                  className="group flex w-fit flex-col gap-3 type-body-strong text-ink-strong"
-                >
-                  {panel.footer.label}
-                  <ArrowCircle className="transition-transform group-hover:translate-x-1" />
-                </SiteLink>
-              )}
-            </div>
-            <ul
-              className={`grid gap-x-8 ${links.length === 5 || links.length === 6 ? "grid-cols-3" : "grid-cols-4"}`}
-            >
+            <ul className="grid grid-cols-5 gap-x-8">
               {links.map((link) => (
                 <li key={link.label}>
                   <SiteLink
@@ -196,6 +186,19 @@ export function SiteNav({
                   </SiteLink>
                 </li>
               ))}
+              {/* The section's own page, as the last cell of the grid. */}
+              {panel.footer && (
+                <li>
+                  <SiteLink
+                    href={panel.footer.href}
+                    onClick={close}
+                    className="group flex h-full flex-col items-start gap-3 border-t border-ink/25 pt-4 pb-6 type-body-strong text-ink-strong transition-colors duration-300 hover:border-rule"
+                  >
+                    {panel.footer.label}
+                    <ArrowCircle className="transition-transform group-hover:translate-x-1" />
+                  </SiteLink>
+                </li>
+              )}
             </ul>
           </div>
         </div>
