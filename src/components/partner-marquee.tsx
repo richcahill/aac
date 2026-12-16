@@ -32,6 +32,9 @@ export function PartnerMarquee({
             tabIndex={hidden ? -1 : undefined}
             className="group flex h-full flex-col px-6 pt-6 pb-7 text-ink"
           >
+            <span className="mb-5 type-label">
+              {partner.tier === "company" ? "AAC company" : "Strategic partner"}
+            </span>
             <span className="flex h-12 items-center">
               {brandLogos[partner.name] ? (
                 <Image

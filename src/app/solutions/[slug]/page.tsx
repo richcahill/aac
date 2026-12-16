@@ -10,7 +10,7 @@ import { ClosingCta } from "@/components/closing-cta";
 import { PageBackdrop } from "@/components/page-backdrop";
 import { getSolution, solutions } from "@/lib/solutions";
 import { BrandGroups } from "@/components/brand-feature";
-import { brandsFor } from "@/lib/brands";
+import { brandLogos, brandsFor } from "@/lib/brands";
 
 /*
  * Solution page, from the five Figma "Solution Pages" frames (Automotive,
@@ -48,16 +48,21 @@ export default async function SolutionPage({
   /*
    * Trial: a market's companies and partners sit in a band of logos, which
    * drifts when there are enough to fill it, and only AAC's own brands
-   * stay in the list below.
+   * stay in the list below. The band holds only those the client's own
+   * site shows, which are the ones there is a logo for.
    */
-  const partners = marketBrands.filter((brand) => brand.tier !== "brand");
+  const partners = marketBrands.filter(
+    (brand) => brand.tier !== "brand" && brand.name in brandLogos,
+  );
   const groupBrands = marketBrands.filter((brand) => brand.tier === "brand");
   const heading = [
-    partners.length > 0 && "Partners",
+    partners.some((brand) => brand.tier === "company") && "companies",
+    partners.some((brand) => brand.tier === "partner") && "partners",
     groupBrands.length > 0 && "brands",
   ]
     .filter(Boolean)
-    .join(" and ");
+    .join(", ")
+    .replace(/, (\w+)$/, " and $1");
 
   return (
     <PageShell
@@ -182,7 +187,7 @@ export default async function SolutionPage({
          * The group's companies and brands for this market,
          * sorted by how they relate to AAC.
          */}
-        {marketBrands.length > 0 && (
+        {(partners.length > 0 || groupBrands.length > 0) && (
           <section
             id="brands"
             aria-labelledby="brands-heading"
