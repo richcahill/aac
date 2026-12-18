@@ -43,9 +43,9 @@ export default async function D2SolutionPage({
 
   return (
     <D2Shell theme="optics" backdrop="neutral">
-      <div className="relative h-[16rem] overflow-hidden sm:h-[22rem] lg:h-[34rem]">
+      <div className="parallax-frame relative h-[16rem] overflow-hidden sm:h-[22rem] lg:h-[34rem]">
         <div
-          className={`absolute inset-0 ${hero.mirrored ? "-scale-x-100" : ""}`}
+          className={`parallax absolute inset-0 ${hero.mirrored ? "-scale-x-100" : ""}`}
         >
           <Image
             src={hero.src}
@@ -97,15 +97,17 @@ export default async function D2SolutionPage({
               className={`grid items-center gap-8 lg:gap-0 ${right ? "lg:grid-cols-[1fr_54%]" : "lg:grid-cols-[54%_1fr]"}`}
             >
               <div
-                className={`relative aspect-[3/2] overflow-hidden lg:aspect-[1550/1090] ${right ? "lg:order-2" : ""}`}
+                className={`parallax-frame relative aspect-[3/2] overflow-hidden lg:aspect-[1550/1090] ${right ? "lg:order-2" : ""}`}
               >
-                <Image
-                  src={`/images/solutions/${solution.slug}-${index + 1}.jpg`}
-                  alt=""
-                  fill
-                  sizes="(min-width: 64rem) 54vw, 100vw"
-                  className="object-cover"
-                />
+                <div className="parallax absolute inset-0">
+                  <Image
+                    src={`/images/solutions/${solution.slug}-${index + 1}.jpg`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 64rem) 54vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
               <div
                 className={`px-inset text-ink-strong ${right ? "lg:pr-[3.6rem] lg:pl-[3.75rem]" : "lg:pr-[3.75rem] lg:pl-[3.6rem]"}`}
