@@ -196,7 +196,7 @@ export function HeroSlider() {
           {words.map((word, index) => (
             <span
               key={word}
-              className="absolute top-0 left-0 block whitespace-nowrap [translate:calc(var(--spacing-inset)_+_var(--indent)_*_2.75rem)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_9rem)_+_var(--line)_*_var(--pitch))] lg:[translate:var(--left)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_9rem)_+_var(--line)_*_var(--pitch))]"
+              className="absolute top-0 left-0 block whitespace-nowrap [translate:calc(var(--spacing-inset)_+_var(--indent)_*_2.75rem)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_12.5rem)_+_var(--line)_*_var(--pitch))] lg:[translate:var(--left)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_14rem)_+_var(--line)_*_var(--pitch))]"
               style={
                 {
                   "--left": `${slide.left[index]}rem`,
@@ -233,6 +233,13 @@ export function HeroSlider() {
                 <span className="type-h3">{solution.name}</span>
                 <span className="type-body underline-offset-[0.25em] group-hover:underline">
                   {solution.heading}
+                </span>
+                {/* The market's opening lines: the first sentence on a phone, all of them on a desktop. */}
+                <span className="mt-1.5 type-small text-pretty lg:hidden">
+                  {solution.lead.split(/(?<=\.)\s/)[0]}
+                </span>
+                <span className="mt-1.5 hidden max-w-[40rem] type-body text-pretty lg:block">
+                  {solution.lead}
                 </span>
               </SiteLink>
             </div>
