@@ -8,7 +8,6 @@ import {
   D2Column,
   D2Shell,
 } from "@/components/d2/kit";
-import { Parallax } from "@/components/parallax";
 import { PartnerMarquee } from "@/components/partner-marquee";
 import { SiteLink } from "@/components/site-link";
 import { brandLogos, brands } from "@/lib/brands";
@@ -44,7 +43,6 @@ export default async function D2SolutionPage({
 
   return (
     <D2Shell theme="optics" backdrop="neutral">
-      <Parallax />
       <div className="parallax-frame relative h-[16rem] overflow-hidden sm:h-[22rem] lg:h-[34rem]">
         <div
           className={`parallax absolute inset-0 ${hero.mirrored ? "-scale-x-100" : ""}`}
