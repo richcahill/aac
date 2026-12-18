@@ -8,6 +8,7 @@ import {
   D2Column,
   D2Shell,
 } from "@/components/d2/kit";
+import { Parallax } from "@/components/parallax";
 import { PartnerMarquee } from "@/components/partner-marquee";
 import { SiteLink } from "@/components/site-link";
 import { brandLogos, brands } from "@/lib/brands";
@@ -43,6 +44,7 @@ export default async function D2SolutionPage({
 
   return (
     <D2Shell theme="optics" backdrop="neutral">
+      <Parallax />
       <div className="relative h-[16rem] overflow-hidden sm:h-[22rem] lg:h-[34rem]">
         <div
           className={`absolute inset-0 ${hero.mirrored ? "-scale-x-100" : ""}`}
@@ -97,7 +99,7 @@ export default async function D2SolutionPage({
               className={`grid items-center gap-8 lg:gap-0 ${right ? "lg:grid-cols-[1fr_54%]" : "lg:grid-cols-[54%_1fr]"}`}
             >
               <div
-                className={`relative aspect-[3/2] overflow-hidden lg:aspect-[1550/1090] ${right ? "lg:order-2" : ""}`}
+                className={`parallax-drift relative aspect-[3/2] overflow-hidden lg:aspect-[1550/1090] ${right ? "lg:order-2" : ""}`}
               >
                 <Image
                   src={`/images/solutions/${solution.slug}-${index + 1}.jpg`}

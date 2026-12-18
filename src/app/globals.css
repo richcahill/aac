@@ -118,3 +118,16 @@
     display: none;
   }
 }
+
+/* A gentle parallax: the element lags the scroll by up to --drift either
+   way. --parallax comes from the Parallax component (0 without it). */
+.parallax-drift {
+  --drift: 0.75rem;
+  translate: 0 calc(var(--parallax, 0) * var(--drift));
+  will-change: translate;
+}
+@media (min-width: 64rem) {
+  .parallax-drift {
+    --drift: 1.5rem;
+  }
+}
