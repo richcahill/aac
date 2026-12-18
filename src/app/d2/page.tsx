@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 /*
  * Direction 2 homepage (Figma "AAC_Brand - Split Layout"): the staggered
- * "sensing what's next" and the opening words on the left, a tall photo on
- * the right; then the two numbered sections of the homepage, as a list of
+ * "sensing what's next" on the left and the opening words a step below it
+ * on the right; then the two numbered sections of the homepage, as a list of
  * markets beside a photo and a row of technology cards.
  */
 
@@ -82,14 +82,15 @@ export default function D2Home() {
   return (
     <D2Shell theme="optics" backdrop="neutral">
       <D2Column>
-        <section className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-[4rem]">
-          <div className="flex flex-col text-ink-strong">
-            <h1 className="flex flex-col gap-[0.35em] pt-6 font-mono text-[2.6rem] leading-none font-medium tracking-mono lg:pt-[2.6rem] lg:text-[3.6rem]">
-              <span className="pl-[1.75em]">sensing</span>
-              <span>what’s</span>
-              <span className="pl-[1.75em]">next</span>
-            </h1>
-            <div className="mt-12 font-mono text-small leading-[1.25] tracking-mono lg:mt-auto lg:max-w-[23rem]">
+        <section className="grid gap-12 text-ink-strong lg:grid-cols-[1fr_1fr] lg:gap-[4rem]">
+          <h1 className="flex flex-col gap-[0.35em] pt-6 font-mono text-[2.6rem] leading-none font-medium tracking-mono lg:pt-[2.6rem] lg:text-[3.6rem]">
+            <span className="pl-[1.75em]">sensing</span>
+            <span>what’s</span>
+            <span className="pl-[1.75em]">next</span>
+          </h1>
+          {/* The opening words sit in the right column, a step below the headline. */}
+          <div className="lg:pt-[13.5rem]">
+            <div className="font-mono text-small leading-[1.25] tracking-mono lg:max-w-[23rem]">
               <p>
                 We see changes coming. With ambitious innovators, we turn
                 undefined problems into tangible products and experiences that
@@ -103,17 +104,6 @@ export default function D2Home() {
                 label="Bring us your engineering problem"
               />
             </div>
-          </div>
-          <div className="relative order-first aspect-[4/3] overflow-hidden lg:order-none lg:aspect-[905/1065]">
-            <Image
-              src="/images/home/hero.png"
-              alt="A passenger sits back in a quiet car cabin."
-              fill
-              priority
-              sizes="(min-width: 64rem) 46vw, 100vw"
-              className="object-cover"
-              style={{ objectPosition: "88% 25%" }}
-            />
           </div>
         </section>
 
