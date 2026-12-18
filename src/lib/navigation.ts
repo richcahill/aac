@@ -75,14 +75,12 @@ export const primaryNav: NavItem[] = [
 ];
 
 /*
- * Direction 2's navigation, as its Figma frames draw it: About, Solutions,
- * Technologies, Partners, Investors, News. About and Partners have no
- * pages yet, so they stay greyed out.
+ * Direction 2's navigation: Solutions, Technologies, Partners, Investors,
+ * News. Partners has no page yet, so it stays greyed out.
  */
 const toD2 = (link: NavLink): NavLink => ({ ...link, href: d2(link.href) });
 
 export const d2Nav: NavItem[] = [
-  { label: "About", href: "/d2/about" },
   ...primaryNav
     .filter(
       (item) => item.label === "Solutions" || item.label === "Technologies",
