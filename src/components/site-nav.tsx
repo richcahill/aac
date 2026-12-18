@@ -161,7 +161,7 @@ export function SiteNav({
            */}
           <div
             key={shown}
-            className={`mx-auto w-full max-w-page animate-[nav-panel_240ms_ease-out] pt-6 pb-12 ${inset}`}
+            className={`mx-auto w-full max-w-page animate-[nav-panel_240ms_ease-out] pt-6 pb-5 ${inset}`}
           >
             <ul
               className={`grid gap-x-8 ${links.length + (panel.footer ? 1 : 0) === 6 ? "grid-cols-6" : "grid-cols-5"}`}
@@ -171,7 +171,7 @@ export function SiteNav({
                   <SiteLink
                     href={link.href}
                     onClick={close}
-                    className="group flex h-full items-start justify-between gap-4 border-t border-ink/25 pt-4 pb-6 whitespace-normal transition-colors duration-300 hover:border-rule"
+                    className="group flex h-full items-start justify-between gap-4 border-t border-ink/25 pt-4 pb-3 whitespace-normal transition-colors duration-300 hover:border-rule"
                   >
                     <span>
                       <span className="block type-body-strong text-ink-strong">
@@ -198,7 +198,7 @@ export function SiteNav({
                   <SiteLink
                     href={panel.footer.href}
                     onClick={close}
-                    className="group flex h-full flex-col items-start gap-3 border-t border-ink/25 pt-4 pb-6 type-body-strong text-ink-strong transition-colors duration-300 hover:border-rule"
+                    className="group flex h-full flex-col items-start gap-3 border-t border-ink/25 pt-4 pb-3 type-body-strong text-ink-strong transition-colors duration-300 hover:border-rule"
                   >
                     {panel.footer.label}
                     <ArrowCircle className="transition-transform group-hover:translate-x-1" />
