@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { SiteLink } from "@/components/site-link";
 import { getSolution } from "@/lib/solutions";
 
 /*
@@ -10,14 +9,14 @@ import { getSolution } from "@/lib/solutions";
  * (2879 x 1424 each): one photo per market, with "sensing what's next" set
  * where each photo leaves room for it. The photos cross-fade on a timer
  * and drift slowly while they show; the three words travel to the next
- * frame's arrangement and take its colour. Each photo names the market it
- * shows at the hero's foot, as a link to that market's page; a light veil
+ * frame's arrangement and take its colour. Each photo carries its market's
+ * opening lines at the hero's foot; a light veil
  * over the photo keeps the words readable without hard contrast.
  */
 type Slide = {
   src: string;
   alt: string;
-  /** The market this photo shows; its name and line caption the photo. */
+  /** The market this photo shows; its opening lines caption the photo. */
   solution: string;
   /** Colour of the words on this photo. */
   ink: string;
@@ -196,7 +195,7 @@ export function HeroSlider() {
           {words.map((word, index) => (
             <span
               key={word}
-              className="absolute top-0 left-0 block whitespace-nowrap [translate:calc(var(--spacing-inset)_+_var(--indent)_*_2.75rem)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_12.5rem)_+_var(--line)_*_var(--pitch))] lg:[translate:var(--left)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_14rem)_+_var(--line)_*_var(--pitch))]"
+              className="absolute top-0 left-0 block whitespace-nowrap [translate:calc(var(--spacing-inset)_+_var(--indent)_*_2.75rem)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_9rem)_+_var(--line)_*_var(--pitch))] lg:[translate:var(--left)_calc(min(var(--top)_*_100cqh,100cqh_-_3_*_var(--pitch)_-_10rem)_+_var(--line)_*_var(--pitch))]"
               style={
                 {
                   "--left": `${slide.left[index]}rem`,
@@ -214,35 +213,25 @@ export function HeroSlider() {
           ))}
         </h1>
 
-        {/* The market each photo shows, stacked in one place; only the current one can be reached. */}
+        {/* Each photo's market in a few lines, stacked in one place: the first sentence on a phone, all of them on a desktop. */}
         {slides.map((item, index) => {
           const solution = getSolution(item.solution);
           if (!solution) return null;
           const shown = index === active;
           return (
-            <div
+            <p
               key={item.solution}
-              inert={!shown}
-              className={`absolute bottom-12 left-(--spacing-inset) max-w-[calc(100%_-_2.5rem)] transition-opacity ease-in-out lg:bottom-8 lg:left-[3.5rem] lg:max-w-[calc(100%_-_20rem)] ${shown ? "opacity-100" : "opacity-0"}`}
+              aria-hidden={!shown}
+              className={`absolute bottom-12 left-(--spacing-inset) max-w-[calc(100%_-_2.5rem)] text-pretty transition-opacity ease-in-out lg:bottom-8 lg:left-[3.5rem] lg:max-w-[40rem] ${shown ? "opacity-100" : "opacity-0"}`}
               style={{ color: item.ink, transitionDuration: `${FADE}ms` }}
             >
-              <SiteLink
-                href={`/solutions/${solution.slug}`}
-                className="group flex flex-col gap-1.5"
-              >
-                <span className="type-h3">{solution.name}</span>
-                <span className="type-body underline-offset-[0.25em] group-hover:underline">
-                  {solution.heading}
-                </span>
-                {/* The market's opening lines: the first sentence on a phone, all of them on a desktop. */}
-                <span className="mt-1.5 type-small text-pretty lg:hidden">
-                  {solution.lead.split(/(?<=\.)\s/)[0]}
-                </span>
-                <span className="mt-1.5 hidden max-w-[40rem] type-body text-pretty lg:block">
-                  {solution.lead}
-                </span>
-              </SiteLink>
-            </div>
+              <span className="type-small lg:hidden">
+                {solution.lead.split(/(?<=\.)\s/)[0]}
+              </span>
+              <span className="hidden type-body lg:inline">
+                {solution.lead}
+              </span>
+            </p>
           );
         })}
       </div>
