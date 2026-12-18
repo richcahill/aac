@@ -22,7 +22,7 @@ export function ClosingCta({
       >
         Bring us your
         <br />
-        {problem} problem.
+        {problem} problem
       </h2>
       <TextLink
         href={href}

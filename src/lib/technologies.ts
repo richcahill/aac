@@ -149,7 +149,7 @@ export const technologies: Technology[] = [
   {
     slug: "acoustics",
     name: "Acoustics",
-    strapline: "Sound, at every scale.",
+    strapline: "Sound, at every scale",
     lead: "Micro speakers, coaxial speakers, MEMS microphones and tuning algorithms, engineered from component to system to help phones, earphones and cars hear and be heard. Built for a future where we talk to our devices as naturally as to each other.",
     problem: "sound",
     portrait: {
@@ -1109,7 +1109,7 @@ export const technologies: Technology[] = [
       bandSrc: "/images/optics/texture.png",
     },
     name: "Optics",
-    strapline: "Vision, at every scale.",
+    strapline: "Vision, at every scale",
     lead: "WLG glass lenses, plastic and glass-plastic hybrid lenses, camera modules and optical actuators, engineered from wafer to module to help phones, cars and headsets see. Built for a future where AI understands the world through vision.",
     problem: "optics",
     portrait: {
@@ -1578,7 +1578,7 @@ export const technologies: Technology[] = [
       bandSrc: "/images/haptics/hardware-texture.png",
     },
     name: "Haptics",
-    strapline: "Feedback, at every scale.",
+    strapline: "Feedback, at every scale",
     lead: "Haptic actuators, haptic ICs and RichTap® design tools and SDK, engineered from signal to sensation to help phones, game controllers and car cabins respond to touch. Built for a future where people feel what happens on a screen as well as see it.",
     problem: "haptic",
     portrait: {
@@ -2072,7 +2072,7 @@ export const technologies: Technology[] = [
     slug: "thermal",
     spec: { band: ["#8a3a10", 0.95], lower: ["#7a2a05", 0] },
     name: "Thermal",
-    strapline: "Heat, at every scale.",
+    strapline: "Heat, at every scale",
     lead: "Ultra-thin liquid cooling, MEMS piezoelectric active cooling chips, cold plates and coolant distribution units, engineered from chip to rack to keep phones, laptops and servers running cool. Built for a future where AI runs everywhere, from the pocket to the data centre.",
     problem: "heat",
     portrait: {

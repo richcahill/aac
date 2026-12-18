@@ -167,7 +167,7 @@ export default async function SolutionPage({
               id="brands-heading"
               className="mt-3 type-h2 text-ink-strong lg:mt-4"
             >
-              Companies and strategic partners.
+              Companies and strategic partners
             </h2>
             <PartnerMarquee
               partners={partners}

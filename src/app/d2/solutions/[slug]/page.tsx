@@ -71,7 +71,7 @@ export default async function D2SolutionPage({
         <div className="mt-6 grid gap-8 lg:mt-[1.4rem] lg:grid-cols-[1fr_27.5rem] lg:gap-[4rem]">
           <div>
             <h1 className="font-mono text-[3rem] leading-none font-medium tracking-mono lg:text-[4.6rem]">
-              {solution.name}.
+              {solution.name}
             </h1>
             <p className="mt-4 font-sans text-title font-medium tracking-sans lg:mt-[1.3rem]">
               {solution.heading}
@@ -149,7 +149,7 @@ export default async function D2SolutionPage({
         </div>
       </D2Column>
 
-      <Closing heading="Bring us your engineering problem." />
+      <Closing heading="Bring us your engineering problem" />
     </D2Shell>
   );
 }

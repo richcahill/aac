@@ -33,7 +33,7 @@ export default function ContactPage() {
           <h1 className="type-h1">
             Bring us your
             <br />
-            engineering problem.
+            engineering problem
           </h1>
           <p className="mt-5 max-w-[40rem] type-lead lg:max-w-[49.7rem]">
             Tell us what you are building and we will put you in touch with the

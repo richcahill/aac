@@ -63,7 +63,7 @@ export const solutions: Solution[] = [
       {
         technology: "acoustics",
         label: "Acoustics",
-        title: "A car that hears.",
+        title: "A car that hears",
         description:
           "Speakers, amplifiers and tuning algorithms co-developed into one signature cabin sound, with MEMS microphone arrays for voice control, noise cancellation and detecting critical sounds.",
         bar: "#8f6a26",
@@ -72,7 +72,7 @@ export const solutions: Solution[] = [
       {
         technology: "haptics",
         label: "Haptics",
-        title: "Interaction you can feel.",
+        title: "Interaction you can feel",
         description:
           "Haptic actuators turn signals into precise motion: smart surfaces that respond to touch, safety warnings drivers can feel, and 4D entertainment for drivers and passengers.",
         bar: "#56575a",
@@ -81,7 +81,7 @@ export const solutions: Solution[] = [
       {
         technology: "optics",
         label: "Optics",
-        title: "A car that sees.",
+        title: "A car that sees",
         description:
           "Camera lenses, LiDAR optics, optomechanics and AR-HUD components read the cabin and the road, while sensors add high-precision positioning for navigation and autonomous driving.",
         bar: "#babec5",
@@ -112,7 +112,7 @@ export const solutions: Solution[] = [
       {
         technology: "acoustics",
         label: "Acoustics",
-        title: "A phone that sounds full.",
+        title: "A phone that sounds full",
         description:
           "Super-Linear Structure speakers, the Ultimate coaxial speaker and back-to-back designs for hi-fi range and private calls, with drivers down to 1.7mm for earphones.",
         bar: "#926c2b",
@@ -121,7 +121,7 @@ export const solutions: Solution[] = [
       {
         technology: "thermal",
         label: "Thermal",
-        title: "Performance that holds.",
+        title: "Performance that holds",
         description:
           "Ultra-thin liquid cooling and MEMS piezoelectric active cooling chips, keeping faster chips at full speed in thinner frames.",
         bar: "#a13803",
@@ -130,7 +130,7 @@ export const solutions: Solution[] = [
       {
         technology: "optics",
         label: "Optics",
-        title: "A camera that sees more.",
+        title: "A camera that sees more",
         description:
           "WLG glass-plastic hybrid lenses, plastic lenses from 2 to 200 megapixels and camera modules, for more light and sharper detail in thinner phones.",
         bar: "#babec5",
@@ -161,7 +161,7 @@ export const solutions: Solution[] = [
       {
         technology: "acoustics",
         label: "Acoustics",
-        title: "A robot that hears.",
+        title: "A robot that hears",
         description:
           "Microphone arrays, speakers, audio processing modules and software algorithms that let a robot analyse the sound around it and talk with people.",
         bar: "#926c2b",
@@ -170,7 +170,7 @@ export const solutions: Solution[] = [
       {
         technology: "haptics",
         label: "Haptics",
-        title: "A robot that moves.",
+        title: "A robot that moves",
         description:
           "Dexterous hands, finger linear joints, upper and lower limb linear actuators and rotary joints that give humanoid robots fine manipulation and complex motion.",
         bar: "#54575b",
@@ -179,7 +179,7 @@ export const solutions: Solution[] = [
       {
         technology: "optics",
         label: "Optics",
-        title: "A robot that sees.",
+        title: "A robot that sees",
         description:
           "Camera lenses, compact camera modules and LiDAR optics that give robots clear vision for navigating spaces and handling objects, built on WLG glass that stays stable through heat and constant motion.",
         bar: "#babec5",
@@ -210,7 +210,7 @@ export const solutions: Solution[] = [
       {
         technology: "thermal",
         label: "Thermal",
-        title: "Cool against the skin.",
+        title: "Cool against the skin",
         description:
           "MEMS piezoelectric active cooling chips that move heat out of compact devices without adding bulk.",
         bar: "#a13803",
@@ -219,7 +219,7 @@ export const solutions: Solution[] = [
       {
         technology: "acoustics",
         label: "Acoustics",
-        title: "Sound only you hear.",
+        title: "Sound only you hear",
         description:
           "Super-linear high-excursion speakers for AR and VR, ultra-slim and low power, with quality sound across the frequency range.",
         bar: "#946f2d",
@@ -228,7 +228,7 @@ export const solutions: Solution[] = [
       {
         technology: "optics",
         label: "Optics",
-        title: "In front of the eye.",
+        title: "In front of the eye",
         description:
           "Waveguide displays by Dispelix, an AAC company, and micro-nano optical components that put clear images into lightweight lenses.",
         bar: "#babec5",
@@ -259,7 +259,7 @@ export const solutions: Solution[] = [
       {
         technology: "thermal",
         label: "Thermal",
-        title: "Liquid cooling.",
+        title: "Liquid cooling",
         description:
           "Coolant distribution units, single- and two-phase cold plates and immersion cooling: the secondary-side hub that links AI servers to the cold source.",
         bar: "#662007",
@@ -268,7 +268,7 @@ export const solutions: Solution[] = [
       {
         technology: "thermal",
         label: "Thermal",
-        title: "Primary side.",
+        title: "Primary side",
         description:
           "The external loop that carries heat outdoors: cold source, primary piping and circulation pumps.",
         bar: "#a13803",
@@ -277,7 +277,7 @@ export const solutions: Solution[] = [
       {
         technology: "thermal",
         label: "Thermal",
-        title: "Integrated products.",
+        title: "Integrated products",
         description:
           "Air-liquid hybrid micro-modules, liquid-cooling integrated cabinets and power distribution cabinets, for rack-level rapid deployment.",
         bar: "#d0713f",

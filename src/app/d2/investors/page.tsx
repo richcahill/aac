@@ -98,7 +98,7 @@ export default function D2InvestorsPage() {
       </D2Column>
 
       <Closing
-        heading="Investor enquiries."
+        heading="Investor enquiries"
         link={{ label: "Get in touch", href: "/contact" }}
       />
     </D2Shell>

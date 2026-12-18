@@ -101,7 +101,7 @@ export default async function TechnologyLanding({
           }
         >
           <h1 className="type-h1 lg:h-[7.4rem]">
-            AAC {technology.name}.
+            AAC {technology.name}
             <br />
             {technology.strapline}
           </h1>

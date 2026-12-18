@@ -480,7 +480,7 @@ export default async function D2SpecPage({
         )}
       </PageHead>
       <Body technology={technology} page={page} />
-      <Closing heading={`Bring us your ${technology.problem} problem.`} />
+      <Closing heading={`Bring us your ${technology.problem} problem`} />
     </D2Shell>
   );
 }

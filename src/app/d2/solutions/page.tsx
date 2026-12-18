@@ -29,7 +29,7 @@ export default function D2SolutionsPage() {
           }))}
         />
       </D2Column>
-      <Closing heading="Bring us your engineering problem." />
+      <Closing heading="Bring us your engineering problem" />
     </D2Shell>
   );
 }

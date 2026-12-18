@@ -53,7 +53,7 @@ export default function D2TechnologiesPage() {
           ))}
         </ul>
       </D2Column>
-      <Closing heading="Bring us your engineering problem." />
+      <Closing heading="Bring us your engineering problem" />
     </D2Shell>
   );
 }

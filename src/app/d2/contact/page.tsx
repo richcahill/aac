@@ -25,7 +25,7 @@ export default function D2ContactPage() {
     <D2Shell theme="optics" backdrop="neutral">
       <PageHead
         trail={[{ label: "Contact" }]}
-        title="Bring us your engineering problem."
+        title="Bring us your engineering problem"
         intro="Tell us what you are building and we will put you in touch with the engineers who work on it, across sound, vision, touch and heat."
       />
       <D2Column className="mt-12 grid gap-16 lg:mt-[3.4rem] lg:grid-cols-[35rem_1fr] lg:gap-[7.4rem]">

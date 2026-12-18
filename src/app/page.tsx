@@ -101,7 +101,7 @@ export default function Home() {
         <section className="mt-20 lg:mt-24">
           <SectionIntro
             number="1."
-            title="Start with what you're building."
+            title="Start with what you're building"
             numberColumn="14.9275rem"
             paddingTop="2.3175rem"
             numberOffset="0.124rem"
@@ -147,7 +147,7 @@ export default function Home() {
         <section className="mt-24 lg:mt-36">
           <SectionIntro
             number="2."
-            title="Where disciplines meet."
+            title="Where disciplines meet"
             numberColumn="14.9275rem"
             paddingTop="2.2706rem"
             leadWidth="48.32rem"

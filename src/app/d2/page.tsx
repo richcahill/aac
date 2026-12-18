@@ -120,7 +120,7 @@ export default function D2Home() {
             <div className="text-ink-strong">
               <p className="type-h3">1.</p>
               <h2 className="mt-3 type-h2 lg:mt-[1rem] lg:max-w-[18rem]">
-                Start with what you&apos;re building.
+                Start with what you&apos;re building
               </h2>
               <p className="mt-5 type-small text-ink lg:max-w-[26rem]">
                 Cars, glasses, phones, robots and the machines that run AI each
@@ -132,7 +132,7 @@ export default function D2Home() {
         </section>
 
         <section className="mt-24 lg:mt-[9rem]">
-          <Numbered number="2." title="Where disciplines meet.">
+          <Numbered number="2." title="Where disciplines meet">
             The hardest problems in a product sit where sound, sight, touch and
             heat compete for the same small space. We design across all of them.
             <br />
@@ -183,7 +183,7 @@ export default function D2Home() {
         </section>
       </D2Column>
 
-      <Closing heading="Bring us your engineering problem." />
+      <Closing heading="Bring us your engineering problem" />
     </D2Shell>
   );
 }

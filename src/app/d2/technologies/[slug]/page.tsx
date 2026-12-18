@@ -49,7 +49,7 @@ export default async function D2TechnologyPage({
         <div className="mt-6 grid gap-8 lg:mt-[1.2rem] lg:grid-cols-[1fr_27.5rem] lg:gap-[4rem]">
           <div>
             <h1 className="font-mono text-[3.25rem] leading-none font-medium tracking-mono lg:text-[4.6rem]">
-              {technology.name}.
+              {technology.name}
             </h1>
             <p className="mt-3 type-h2 lg:mt-[1rem]">{technology.strapline}</p>
           </div>
@@ -114,7 +114,7 @@ export default async function D2TechnologyPage({
         </ul>
       </D2Column>
 
-      <Closing heading={`Bring us your ${technology.problem} problem.`} />
+      <Closing heading={`Bring us your ${technology.problem} problem`} />
     </D2Shell>
   );
 }

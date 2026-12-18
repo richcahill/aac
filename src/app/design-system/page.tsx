@@ -282,9 +282,9 @@ export default function DesignSystemPage() {
           <Specimen name="Hero intro: type-h1, type-body, ArrowLink">
             <div className="flex max-w-[34rem] flex-col gap-5 p-inset">
               <h1 className="type-h1">
-                AAC Acoustics.
+                AAC Acoustics
                 <br />
-                Sound, at every scale.
+                Sound, at every scale
               </h1>
               <p className="type-body">
                 Micro speakers, coaxial speakers, MEMS microphones and tuning
