@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowCircle } from "@/components/arrow";
 import { SiteLink } from "@/components/site-link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { NavItem } from "@/lib/navigation";
@@ -198,10 +197,9 @@ export function SiteNav({
                   <SiteLink
                     href={panel.footer.href}
                     onClick={close}
-                    className="group flex h-full flex-col items-start gap-3 border-t border-ink/25 pt-4 pb-3 type-body-strong text-ink-strong transition-colors duration-300 hover:border-rule"
+                    className="block h-full border-t border-ink/25 pt-4 pb-3 type-body-strong text-ink-strong transition-colors duration-300 hover:border-rule"
                   >
                     {panel.footer.label}
-                    <ArrowCircle className="transition-transform group-hover:translate-x-1" />
                   </SiteLink>
                 </li>
               )}
