@@ -78,7 +78,7 @@ const solutions = [
 
 export default function Home() {
   return (
-    <PageShell theme="optics" backdrop={<Backdrop />}>
+    <PageShell theme="optics">
       <HeroSlider />
 
       <PageColumn>
@@ -241,62 +241,6 @@ export default function Home() {
         </section>
       </PageColumn>
     </PageShell>
-  );
-}
-
-/*
- * Full-page texture layers behind everything. The layer sits outside the
- * 1440 frame and spans the viewport. Each band is placed as a share of the
- * page (the Figma offsets over 2880 x 7936). Every image covers its band
- * and is cropped to it rather than stretched, so the grain keeps its
- * shape whatever the window's proportions.
- */
-function Backdrop() {
-  return (
-    <div aria-hidden className="absolute inset-0 -z-10">
-      <div className="absolute inset-x-0 top-[-0.526%] h-[122.913%]">
-        <Image
-          src="/images/home/background.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="absolute top-[80.453%] left-[-0.931%] h-[19.585%] w-[101.207%] mix-blend-lighten">
-        <Image
-          src="/images/acoustics/texture-overlay.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      <div className="absolute inset-x-0 top-0 h-[40.696%] rotate-180 overflow-hidden mix-blend-lighten">
-        <div className="absolute top-[-2.41%] left-0 h-[115.82%] w-full">
-          <Image
-            src="/images/optics/footer-texture.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-      </div>
-      <div className="absolute top-[35.371%] left-[-0.208%] h-[37.728%] w-[100.208%] [mask-image:linear-gradient(transparent,black_12%,black_88%,transparent)] mix-blend-overlay [container-type:size]">
-        <div className="absolute top-1/2 left-1/2 h-[100cqw] w-[100cqh] -translate-1/2 rotate-90 -scale-y-100 overflow-hidden">
-          <div className="absolute top-[-13.65%] left-[-10.15%] h-[114.52%] w-[110.18%]">
-            <Image
-              src="/images/home/texture-cards.png"
-              alt=""
-              fill
-              sizes="100vh"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
 
