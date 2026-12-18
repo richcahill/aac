@@ -120,29 +120,10 @@
 }
 
 /* A gentle parallax: the picture is a little taller than its frame and
-   drifts a few percent while its frame crosses the screen. Browsers
-   without scroll-driven animation simply show the picture still. */
-@keyframes parallax-drift {
-  from {
-    translate: 0 calc(var(--drift) * -1);
-  }
-  to {
-    translate: 0 var(--drift);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (view-timeline-name: --frame) {
-    /* The frame clips its picture, which makes it a scroll container, so
-       the picture follows the frame's own journey across the screen. */
-    .parallax-frame {
-      view-timeline: --parallax-frame block;
-    }
-    .parallax {
-      --drift: 4%;
-      inset-block: -5%;
-      animation: parallax-drift linear both;
-      animation-timeline: --parallax-frame;
-      will-change: translate;
-    }
-  }
+   drifts as the frame crosses the screen. `--parallax` runs from -1 to 1
+   and is set by the Parallax component; without it the picture sits still. */
+.parallax {
+  inset-block: -7%;
+  translate: 0 calc(var(--parallax, 0) * 6%);
+  will-change: translate;
 }

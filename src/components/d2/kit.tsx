@@ -73,7 +73,7 @@ export function D2Shell({
   return (
     <div
       data-theme={theme}
-      className="relative isolate flex w-full flex-1 flex-col overflow-clip"
+      className="relative isolate flex w-full flex-1 flex-col overflow-hidden"
     >
       <div
         aria-hidden
