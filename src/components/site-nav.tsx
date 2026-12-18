@@ -161,7 +161,7 @@ export function SiteNav({
            */}
           <div
             key={shown}
-            className={`mx-auto w-full max-w-page animate-[nav-panel_240ms_ease-out] pt-6 pb-5 ${inset}`}
+            className={`mx-auto w-full max-w-page animate-[nav-panel_240ms_ease-out] pt-3 pb-5 ${inset}`}
           >
             <ul
               className={`grid gap-x-8 ${links.length + (panel.footer ? 1 : 0) === 6 ? "grid-cols-6" : "grid-cols-5"}`}
