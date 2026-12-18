@@ -213,7 +213,7 @@ export function HeroSlider() {
           ))}
         </h1>
 
-        {/* Each photo's market in a few lines, stacked in one place: the first sentence on a phone, all of them on a desktop. */}
+        {/* Each photo's market in a few lines, stacked in one place: the first sentence of its opening lines. */}
         {slides.map((item, index) => {
           const solution = getSolution(item.solution);
           if (!solution) return null;
@@ -222,15 +222,10 @@ export function HeroSlider() {
             <p
               key={item.solution}
               aria-hidden={!shown}
-              className={`absolute bottom-12 left-(--spacing-inset) max-w-[calc(100%_-_2.5rem)] text-pretty transition-opacity ease-in-out lg:bottom-8 lg:left-[3.5rem] lg:max-w-[40rem] ${shown ? "opacity-100" : "opacity-0"}`}
+              className={`absolute bottom-12 left-(--spacing-inset) max-w-[calc(100%_-_2.5rem)] type-small text-pretty transition-opacity lg:type-body ease-in-out lg:bottom-8 lg:left-[3.5rem] lg:max-w-[40rem] ${shown ? "opacity-100" : "opacity-0"}`}
               style={{ color: item.ink, transitionDuration: `${FADE}ms` }}
             >
-              <span className="type-small lg:hidden">
-                {solution.lead.split(/(?<=\.)\s/)[0]}
-              </span>
-              <span className="hidden type-body lg:inline">
-                {solution.lead}
-              </span>
+              {solution.lead.split(/(?<=\.)\s/)[0]}
             </p>
           );
         })}
