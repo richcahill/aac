@@ -222,7 +222,7 @@ export function HeroSlider() {
             <p
               key={item.solution}
               aria-hidden={!shown}
-              className={`absolute bottom-12 left-(--spacing-inset) max-w-[calc(100%_-_2.5rem)] type-small text-pretty transition-opacity lg:type-body ease-in-out lg:bottom-8 lg:left-[3.5rem] lg:max-w-[40rem] ${shown ? "opacity-100" : "opacity-0"}`}
+              className={`absolute bottom-12 left-(--spacing-inset) max-w-[min(calc(100%_-_2.5rem),23rem)] type-small text-balance transition-opacity lg:type-body ease-in-out lg:bottom-8 lg:left-[3.5rem] lg:max-w-[31rem] ${shown ? "opacity-100" : "opacity-0"}`}
               style={{ color: item.ink, transitionDuration: `${FADE}ms` }}
             >
               {solution.lead.split(/(?<=\.)\s/)[0]}
