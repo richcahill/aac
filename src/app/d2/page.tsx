@@ -80,7 +80,7 @@ function Numbered({
 
 export default function D2Home() {
   return (
-    <D2Shell theme="optics" backdrop="faint">
+    <D2Shell theme="optics" backdrop="neutral">
       <D2Column>
         <section className="grid gap-12 text-ink-strong lg:grid-cols-[1fr_1fr] lg:gap-[4rem]">
           <h1 className="flex flex-col gap-[0.35em] pt-6 font-mono text-[2.6rem] leading-none font-medium tracking-mono lg:pt-[2.6rem] lg:text-[3.6rem]">

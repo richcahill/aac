@@ -66,8 +66,8 @@ export function D2Shell({
   children,
 }: {
   theme: ThemeName;
-  /** "theme": the technology's own texture; "neutral": the corporate page texture; "faint": that texture at a fifth of its strength over flat grey. */
-  backdrop?: "theme" | "neutral" | "faint";
+  /** "theme": the technology's own texture; "neutral": the corporate page texture at a fifth of its strength over flat grey. */
+  backdrop?: "theme" | "neutral";
   children: React.ReactNode;
 }) {
   return (
@@ -77,14 +77,12 @@ export function D2Shell({
     >
       <div
         aria-hidden
-        className={`absolute inset-0 -z-10 ${backdrop === "faint" ? "bg-surface" : ""}`}
+        className={`absolute inset-0 -z-10 ${backdrop === "neutral" ? "bg-surface" : ""}`}
       >
-        {backdrop === "faint" ? (
+        {backdrop === "neutral" ? (
           <div className="absolute inset-0 opacity-20">
             <PageBackdrop />
           </div>
-        ) : backdrop === "neutral" ? (
-          <PageBackdrop />
         ) : (
           <Image
             src={`/images/${theme}/background.png`}
