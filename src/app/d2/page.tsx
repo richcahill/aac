@@ -26,22 +26,22 @@ const cards: Record<
 > = {
   acoustics: {
     background: "/images/acoustics/background.png",
-    product: "/images/home/acoustics-product.png",
+    product: "/images/home/acoustics-tile.jpg",
     caption: "bg-[#ede8da]",
   },
   optics: {
     background: "/images/home/optics-background.png",
-    product: "/images/optics/hardware.png",
+    product: "/images/home/optics-tile.jpg",
     caption: "bg-[#d9e1e6]",
   },
   thermal: {
     background: "/images/thermal/background.png",
-    product: "/images/home/thermal-product.png",
+    product: "/images/home/thermal-tile.jpg",
     caption: "bg-[#e4c7a4]",
   },
   haptics: {
     background: "/images/haptics/background.png",
-    product: "/images/home/haptics-product.png",
+    product: "/images/home/haptics-tile.jpg",
     caption: "bg-[#dcdedc]",
   },
 };
@@ -155,13 +155,16 @@ export default function D2Home() {
                         sizes="(min-width: 64rem) 22vw, 50vw"
                         className="object-cover"
                       />
-                      <Image
-                        src={card.product}
-                        alt=""
-                        fill
-                        sizes="(min-width: 64rem) 22vw, 50vw"
-                        className="object-contain p-[18%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      />
+                      {/* The same square piece on every card, as on the main homepage. */}
+                      <div className="absolute inset-[23%] transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                        <Image
+                          src={card.product}
+                          alt=""
+                          fill
+                          sizes="(min-width: 64rem) 12vw, 27vw"
+                          className={`object-cover ${technology.slug === "haptics" ? "mix-blend-multiply" : ""}`}
+                        />
+                      </div>
                     </div>
                     <div className="flex flex-1 flex-col gap-3 px-4 pt-4 pb-5 text-ink-strong lg:px-[0.8rem] lg:pt-[1rem] lg:pb-[1.1rem]">
                       <span className="flex items-center gap-3 type-h3">
