@@ -122,7 +122,7 @@ export function HeroSlider() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative [container-type:size] h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_14rem),var(--hero-height))] overflow-hidden [--hero-height:26rem] [--pitch:3.1rem] sm:[--hero-height:30rem] lg:h-[clamp(22rem,calc(100svh_-_var(--spacing-header)_-_12.5rem),var(--hero-height))] lg:[--hero-height:44.49rem] lg:[--pitch:4.06rem]"
+      className="relative [container-type:size] h-[clamp(18rem,calc(100svh_-_var(--spacing-header)_-_8rem),var(--hero-height))] overflow-hidden [--hero-height:32rem] [--pitch:3.1rem] sm:[--hero-height:36rem] lg:h-[clamp(22rem,calc(100svh_-_var(--spacing-header)_-_6rem),var(--hero-height))] lg:[--hero-height:54rem] lg:[--pitch:4.06rem]"
     >
       {slides.map((item, index) => {
         const shown = index === active;

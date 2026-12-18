@@ -82,7 +82,7 @@ export default function Home() {
       <HeroSlider />
 
       <PageColumn>
-        <section className="mt-9 px-inset lg:mt-8 lg:pr-gutter lg:pl-content">
+        <section className="mt-14 px-inset lg:mt-20 lg:pr-gutter lg:pl-content">
           <p className="max-w-[40rem] type-intro text-pretty text-ink lg:max-w-[67.4rem]">
             We see changes coming. With ambitious innovators, we turn undefined
             problems into tangible products and experiences that shape how
