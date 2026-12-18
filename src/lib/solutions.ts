@@ -44,7 +44,7 @@ export const solutions: Solution[] = [
     name: "Automotive",
     team: "automotive",
     heading: "Multi mode smart cabin",
-    lead: "With AI assistance handles more of the drive, the cabin is being redesigned around people who are not driving. The same small space now has to sound, look and feel right for each person in it.",
+    lead: "With AI assistance handling more of the drive, the cabin is being redesigned around people who are not driving. The same small space now has to sound, look and feel right for each person in it.",
     hero: {
       src: "/images/home/hero.png",
       alt: "A passenger sits back in a quiet car cabin.",
